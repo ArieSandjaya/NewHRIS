@@ -1,0 +1,12 @@
+{
+  "profiles": {
+    "Ohrm.Api": {
+      "commandName": "Project",
+      "launchBrowser": true,
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      },
+      "applicationUrl": "https://localhost:27596;http://localhost:27597"
+    }
+  }
+}
