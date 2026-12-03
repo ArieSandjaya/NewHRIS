@@ -1,0 +1,11461 @@
+{
+"roles": [
+{
+"id": 1,
+"name": "Admin"
+},
+{
+"id": 2,
+"name": "ESS"
+},
+{
+"id": 3,
+"name": "Supervisor"
+},
+{
+"id": 4,
+"name": "ProjectAdmin"
+},
+{
+"id": 5,
+"name": "Interviewer"
+},
+{
+"id": 6,
+"name": "HiringManager"
+},
+{
+"id": 7,
+"name": "Reviewer"
+}
+],
+"modules": [
+{
+"id": 1,
+"name": "core"
+},
+{
+"id": 2,
+"name": "admin"
+},
+{
+"id": 3,
+"name": "pim"
+},
+{
+"id": 4,
+"name": "leave"
+},
+{
+"id": 5,
+"name": "time"
+},
+{
+"id": 6,
+"name": "attendance"
+},
+{
+"id": 7,
+"name": "recruitment"
+},
+{
+"id": 8,
+"name": "recruitmentApply"
+},
+{
+"id": 9,
+"name": "communication"
+},
+{
+"id": 10,
+"name": "dashboard"
+},
+{
+"id": 11,
+"name": "performance"
+},
+{
+"id": 12,
+"name": "directory"
+},
+{
+"id": 13,
+"name": "maintenance"
+},
+{
+"id": 14,
+"name": "marketPlace"
+},
+{
+"id": 15,
+"name": "buzz"
+},
+{
+"id": 16,
+"name": "auth"
+},
+{
+"id": 17,
+"name": "mobile"
+},
+{
+"id": 18,
+"name": "claim"
+}
+],
+"screens": [
+{
+"id": 1,
+"moduleId": 2,
+"actionUrl": "viewSystemUsers"
+},
+{
+"id": 2,
+"moduleId": 2,
+"actionUrl": "saveSystemUser"
+},
+{
+"id": 3,
+"moduleId": 2,
+"actionUrl": "deleteSystemUsers"
+},
+{
+"id": 4,
+"moduleId": 3,
+"actionUrl": "addEmployee"
+},
+{
+"id": 5,
+"moduleId": 3,
+"actionUrl": "viewEmployeeList"
+},
+{
+"id": 6,
+"moduleId": 3,
+"actionUrl": "deleteEmployees"
+},
+{
+"id": 7,
+"moduleId": 4,
+"actionUrl": "leaveTypeList"
+},
+{
+"id": 8,
+"moduleId": 4,
+"actionUrl": "defineLeaveType"
+},
+{
+"id": 9,
+"moduleId": 4,
+"actionUrl": "undeleteLeaveType"
+},
+{
+"id": 10,
+"moduleId": 4,
+"actionUrl": "deleteLeaveType"
+},
+{
+"id": 11,
+"moduleId": 4,
+"actionUrl": "viewHolidayList"
+},
+{
+"id": 12,
+"moduleId": 4,
+"actionUrl": "defineHoliday"
+},
+{
+"id": 13,
+"moduleId": 4,
+"actionUrl": "deleteHoliday"
+},
+{
+"id": 14,
+"moduleId": 4,
+"actionUrl": "defineWorkWeek"
+},
+{
+"id": 16,
+"moduleId": 4,
+"actionUrl": "viewLeaveList"
+},
+{
+"id": 17,
+"moduleId": 4,
+"actionUrl": "assignLeave"
+},
+{
+"id": 18,
+"moduleId": 4,
+"actionUrl": "viewLeaveSummary"
+},
+{
+"id": 19,
+"moduleId": 4,
+"actionUrl": "saveLeaveEntitlements"
+},
+{
+"id": 20,
+"moduleId": 2,
+"actionUrl": "viewOrganizationGeneralInformation"
+},
+{
+"id": 21,
+"moduleId": 2,
+"actionUrl": "viewLocations"
+},
+{
+"id": 22,
+"moduleId": 2,
+"actionUrl": "viewCompanyStructure"
+},
+{
+"id": 23,
+"moduleId": 2,
+"actionUrl": "viewJobTitleList"
+},
+{
+"id": 24,
+"moduleId": 2,
+"actionUrl": "viewPayGrades"
+},
+{
+"id": 25,
+"moduleId": 2,
+"actionUrl": "employmentStatus"
+},
+{
+"id": 26,
+"moduleId": 2,
+"actionUrl": "jobCategory"
+},
+{
+"id": 27,
+"moduleId": 2,
+"actionUrl": "workShift"
+},
+{
+"id": 28,
+"moduleId": 2,
+"actionUrl": "viewSkills"
+},
+{
+"id": 29,
+"moduleId": 2,
+"actionUrl": "viewEducation"
+},
+{
+"id": 30,
+"moduleId": 2,
+"actionUrl": "viewLicenses"
+},
+{
+"id": 31,
+"moduleId": 2,
+"actionUrl": "viewLanguages"
+},
+{
+"id": 32,
+"moduleId": 2,
+"actionUrl": "membership"
+},
+{
+"id": 33,
+"moduleId": 2,
+"actionUrl": "nationality"
+},
+{
+"id": 34,
+"moduleId": 2,
+"actionUrl": "listMailConfiguration"
+},
+{
+"id": 35,
+"moduleId": 2,
+"actionUrl": "viewEmailNotification"
+},
+{
+"id": 36,
+"moduleId": 5,
+"actionUrl": "viewCustomers"
+},
+{
+"id": 37,
+"moduleId": 5,
+"actionUrl": "viewProjects"
+},
+{
+"id": 38,
+"moduleId": 2,
+"actionUrl": "localization"
+},
+{
+"id": 39,
+"moduleId": 2,
+"actionUrl": "viewModules"
+},
+{
+"id": 40,
+"moduleId": 3,
+"actionUrl": "configurePim"
+},
+{
+"id": 41,
+"moduleId": 3,
+"actionUrl": "listCustomFields"
+},
+{
+"id": 42,
+"moduleId": 3,
+"actionUrl": "pimCsvImport"
+},
+{
+"id": 43,
+"moduleId": 3,
+"actionUrl": "viewReportingMethods"
+},
+{
+"id": 44,
+"moduleId": 3,
+"actionUrl": "viewTerminationReasons"
+},
+{
+"id": 45,
+"moduleId": 3,
+"actionUrl": "viewDefinedPredefinedReports"
+},
+{
+"id": 46,
+"moduleId": 3,
+"actionUrl": "viewMyDetails"
+},
+{
+"id": 47,
+"moduleId": 4,
+"actionUrl": "defineLeavePeriod"
+},
+{
+"id": 48,
+"moduleId": 4,
+"actionUrl": "viewMyLeaveList"
+},
+{
+"id": 49,
+"moduleId": 4,
+"actionUrl": "applyLeave"
+},
+{
+"id": 50,
+"moduleId": 5,
+"actionUrl": "defineTimesheetPeriod"
+},
+{
+"id": 51,
+"moduleId": 5,
+"actionUrl": "viewMyTimesheet"
+},
+{
+"id": 52,
+"moduleId": 5,
+"actionUrl": "viewEmployeeTimesheet"
+},
+{
+"id": 53,
+"moduleId": 6,
+"actionUrl": "viewMyAttendanceRecord"
+},
+{
+"id": 54,
+"moduleId": 6,
+"actionUrl": "punchIn"
+},
+{
+"id": 55,
+"moduleId": 6,
+"actionUrl": "viewAttendanceRecord"
+},
+{
+"id": 56,
+"moduleId": 6,
+"actionUrl": "configure"
+},
+{
+"id": 57,
+"moduleId": 5,
+"actionUrl": "displayProjectReportCriteria"
+},
+{
+"id": 58,
+"moduleId": 5,
+"actionUrl": "displayEmployeeReportCriteria"
+},
+{
+"id": 59,
+"moduleId": 5,
+"actionUrl": "displayAttendanceSummaryReportCriteria"
+},
+{
+"id": 60,
+"moduleId": 7,
+"actionUrl": "viewCandidates"
+},
+{
+"id": 61,
+"moduleId": 7,
+"actionUrl": "viewJobVacancy"
+},
+{
+"id": 67,
+"moduleId": 5,
+"actionUrl": "viewTimeModule"
+},
+{
+"id": 68,
+"moduleId": 4,
+"actionUrl": "viewLeaveModule"
+},
+{
+"id": 69,
+"moduleId": 4,
+"actionUrl": "viewLeaveEntitlements"
+},
+{
+"id": 70,
+"moduleId": 4,
+"actionUrl": "viewMyLeaveEntitlements"
+},
+{
+"id": 71,
+"moduleId": 4,
+"actionUrl": "deleteLeaveEntitlements"
+},
+{
+"id": 72,
+"moduleId": 4,
+"actionUrl": "addLeaveEntitlement"
+},
+{
+"id": 73,
+"moduleId": 4,
+"actionUrl": "editLeaveEntitlement"
+},
+{
+"id": 74,
+"moduleId": 2,
+"actionUrl": "viewAdminModule"
+},
+{
+"id": 75,
+"moduleId": 3,
+"actionUrl": "viewPimModule"
+},
+{
+"id": 76,
+"moduleId": 7,
+"actionUrl": "viewRecruitmentModule"
+},
+{
+"id": 78,
+"moduleId": 4,
+"actionUrl": "viewLeaveBalanceReport"
+},
+{
+"id": 79,
+"moduleId": 4,
+"actionUrl": "viewMyLeaveBalanceReport"
+},
+{
+"id": 80,
+"moduleId": 2,
+"actionUrl": "saveJobTitle"
+},
+{
+"id": 81,
+"moduleId": 2,
+"actionUrl": "deleteJobTitle"
+},
+{
+"id": 82,
+"moduleId": 2,
+"actionUrl": "payGrade"
+},
+{
+"id": 83,
+"moduleId": 2,
+"actionUrl": "deletePayGrades"
+},
+{
+"id": 84,
+"moduleId": 2,
+"actionUrl": "savePayGradeCurrency"
+},
+{
+"id": 85,
+"moduleId": 2,
+"actionUrl": "deletePayGradeCurrency"
+},
+{
+"id": 86,
+"moduleId": 5,
+"actionUrl": "addCustomer"
+},
+{
+"id": 87,
+"moduleId": 2,
+"actionUrl": "deleteCustomer"
+},
+{
+"id": 88,
+"moduleId": 5,
+"actionUrl": "saveProject"
+},
+{
+"id": 89,
+"moduleId": 2,
+"actionUrl": "deleteProject"
+},
+{
+"id": 90,
+"moduleId": 2,
+"actionUrl": "addProjectActivity"
+},
+{
+"id": 91,
+"moduleId": 2,
+"actionUrl": "deleteProjectActivity"
+},
+{
+"id": 92,
+"moduleId": 3,
+"actionUrl": "definePredefinedReport"
+},
+{
+"id": 93,
+"moduleId": 3,
+"actionUrl": "displayPredefinedReport"
+},
+{
+"id": 94,
+"moduleId": 7,
+"actionUrl": "addJobVacancy"
+},
+{
+"id": 95,
+"moduleId": 7,
+"actionUrl": "deleteJobVacancy"
+},
+{
+"id": 96,
+"moduleId": 7,
+"actionUrl": "addCandidate"
+},
+{
+"id": 97,
+"moduleId": 7,
+"actionUrl": "deleteCandidateVacancies"
+},
+{
+"id": 98,
+"moduleId": 4,
+"actionUrl": "viewLeaveRequest"
+},
+{
+"id": 99,
+"moduleId": 4,
+"actionUrl": "changeLeaveStatus"
+},
+{
+"id": 100,
+"moduleId": 3,
+"actionUrl": "terminateEmployement"
+},
+{
+"id": 101,
+"moduleId": 5,
+"actionUrl": "displayAttendanceSummaryReport"
+},
+{
+"id": 102,
+"moduleId": 5,
+"actionUrl": "displayProjectActivityDetailsReport"
+},
+{
+"id": 103,
+"moduleId": 10,
+"actionUrl": "index"
+},
+{
+"id": 104,
+"moduleId": 11,
+"actionUrl": "saveKpi"
+},
+{
+"id": 105,
+"moduleId": 11,
+"actionUrl": "searchKpi"
+},
+{
+"id": 106,
+"moduleId": 11,
+"actionUrl": "myPerformanceReview"
+},
+{
+"id": 107,
+"moduleId": 11,
+"actionUrl": "saveReview"
+},
+{
+"id": 108,
+"moduleId": 11,
+"actionUrl": "reviewEvaluate"
+},
+{
+"id": 109,
+"moduleId": 11,
+"actionUrl": "reviewEvaluateByAdmin"
+},
+{
+"id": 110,
+"moduleId": 11,
+"actionUrl": "searchEvaluatePerformanceReview"
+},
+{
+"id": 111,
+"moduleId": 11,
+"actionUrl": "searchPerformanceReview"
+},
+{
+"id": 112,
+"moduleId": 11,
+"actionUrl": "viewPerformanceTracker"
+},
+{
+"id": 113,
+"moduleId": 11,
+"actionUrl": "viewEmployeePerformanceTrackerList"
+},
+{
+"id": 114,
+"moduleId": 11,
+"actionUrl": "viewMyPerformanceTrackerList"
+},
+{
+"id": 115,
+"moduleId": 11,
+"actionUrl": "addPerformanceTrackerLog"
+},
+{
+"id": 116,
+"moduleId": 12,
+"actionUrl": "viewDirectory"
+},
+{
+"id": 117,
+"moduleId": 2,
+"actionUrl": "openIdProvider"
+},
+{
+"id": 118,
+"moduleId": 2,
+"actionUrl": "registerOAuthClient"
+},
+{
+"id": 119,
+"moduleId": 13,
+"actionUrl": "purgeEmployee"
+},
+{
+"id": 120,
+"moduleId": 13,
+"actionUrl": "purgeCandidateData"
+},
+{
+"id": 121,
+"moduleId": 13,
+"actionUrl": "accessEmployeeData"
+},
+{
+"id": 122,
+"moduleId": 14,
+"actionUrl": "ohrmAddons"
+},
+{
+"id": 123,
+"moduleId": 15,
+"actionUrl": "viewBuzz"
+},
+{
+"id": 124,
+"moduleId": 2,
+"actionUrl": "languagePackage"
+},
+{
+"id": 125,
+"moduleId": 2,
+"actionUrl": "languageCustomization"
+},
+{
+"id": 126,
+"moduleId": 2,
+"actionUrl": "saveLanguageCustomization"
+},
+{
+"id": 127,
+"moduleId": 2,
+"actionUrl": "exportLanguagePackage"
+},
+{
+"id": 128,
+"moduleId": 2,
+"actionUrl": "addTheme"
+},
+{
+"id": 129,
+"moduleId": 2,
+"actionUrl": "saveLocation"
+},
+{
+"id": 130,
+"moduleId": 11,
+"actionUrl": "viewPerformanceModule"
+},
+{
+"id": 131,
+"moduleId": 2,
+"actionUrl": "saveEmploymentStatus"
+},
+{
+"id": 132,
+"moduleId": 2,
+"actionUrl": "saveJobCategory"
+},
+{
+"id": 133,
+"moduleId": 2,
+"actionUrl": "saveWorkShifts"
+},
+{
+"id": 134,
+"moduleId": 2,
+"actionUrl": "saveSkills"
+},
+{
+"id": 135,
+"moduleId": 2,
+"actionUrl": "saveEducation"
+},
+{
+"id": 136,
+"moduleId": 2,
+"actionUrl": "saveLicenses"
+},
+{
+"id": 137,
+"moduleId": 2,
+"actionUrl": "saveLanguages"
+},
+{
+"id": 138,
+"moduleId": 2,
+"actionUrl": "saveMemberships"
+},
+{
+"id": 139,
+"moduleId": 2,
+"actionUrl": "saveNationality"
+},
+{
+"id": 140,
+"moduleId": 2,
+"actionUrl": "saveSubscriber"
+},
+{
+"id": 141,
+"moduleId": 3,
+"actionUrl": "saveCustomFields"
+},
+{
+"id": 142,
+"moduleId": 3,
+"actionUrl": "saveReportingMethod"
+},
+{
+"id": 143,
+"moduleId": 3,
+"actionUrl": "saveTerminationReasons"
+},
+{
+"id": 144,
+"moduleId": 4,
+"actionUrl": "saveHolidays"
+},
+{
+"id": 145,
+"moduleId": 5,
+"actionUrl": "editTimesheet"
+},
+{
+"id": 146,
+"moduleId": 5,
+"actionUrl": "viewTimesheet"
+},
+{
+"id": 147,
+"moduleId": 6,
+"actionUrl": "punchOut"
+},
+{
+"id": 148,
+"moduleId": 6,
+"actionUrl": "editAttendanceRecord"
+},
+{
+"id": 149,
+"moduleId": 6,
+"actionUrl": "editEmployeeAttendanceRecord"
+},
+{
+"id": 150,
+"moduleId": 6,
+"actionUrl": "proxyPunchInPunchOut"
+},
+{
+"id": 151,
+"moduleId": 11,
+"actionUrl": "addPerformanceTracker"
+},
+{
+"id": 152,
+"moduleId": 2,
+"actionUrl": "theme"
+},
+{
+"id": 153,
+"moduleId": 13,
+"actionUrl": "viewMaintenanceModule"
+},
+{
+"id": 154,
+"moduleId": 7,
+"actionUrl": "changeCandidateVacancyStatus"
+},
+{
+"id": 155,
+"moduleId": 7,
+"actionUrl": "candidateHistory"
+},
+{
+"id": 156,
+"moduleId": 7,
+"actionUrl": "interviewAttachments"
+},
+{
+"id": 157,
+"moduleId": 3,
+"actionUrl": "viewPersonalDetails"
+},
+{
+"id": 158,
+"moduleId": 3,
+"actionUrl": "contactDetails"
+},
+{
+"id": 159,
+"moduleId": 3,
+"actionUrl": "viewEmergencyContacts"
+},
+{
+"id": 160,
+"moduleId": 3,
+"actionUrl": "viewDependents"
+},
+{
+"id": 161,
+"moduleId": 3,
+"actionUrl": "viewImmigration"
+},
+{
+"id": 162,
+"moduleId": 3,
+"actionUrl": "viewJobDetails"
+},
+{
+"id": 163,
+"moduleId": 3,
+"actionUrl": "viewSalaryList"
+},
+{
+"id": 164,
+"moduleId": 3,
+"actionUrl": "viewUsTaxExemptions"
+},
+{
+"id": 165,
+"moduleId": 3,
+"actionUrl": "viewReportToDetails"
+},
+{
+"id": 166,
+"moduleId": 3,
+"actionUrl": "viewQualifications"
+},
+{
+"id": 167,
+"moduleId": 3,
+"actionUrl": "viewMemberships"
+},
+{
+"id": 168,
+"moduleId": 3,
+"actionUrl": "viewPhotograph"
+},
+{
+"id": 169,
+"moduleId": 2,
+"actionUrl": "ldapConfiguration"
+},
+{
+"id": 170,
+"moduleId": 18,
+"actionUrl": "viewClaimModule"
+},
+{
+"id": 171,
+"moduleId": 18,
+"actionUrl": "viewEvents"
+},
+{
+"id": 172,
+"moduleId": 18,
+"actionUrl": "saveEvents"
+},
+{
+"id": 173,
+"moduleId": 18,
+"actionUrl": "viewExpense"
+},
+{
+"id": 174,
+"moduleId": 18,
+"actionUrl": "saveExpense"
+},
+{
+"id": 175,
+"moduleId": 18,
+"actionUrl": "submitClaim"
+},
+{
+"id": 176,
+"moduleId": 18,
+"actionUrl": "submitClaim/id/{id}"
+},
+{
+"id": 177,
+"moduleId": 18,
+"actionUrl": "viewClaim"
+},
+{
+"id": 178,
+"moduleId": 18,
+"actionUrl": "assignClaim"
+},
+{
+"id": 179,
+"moduleId": 18,
+"actionUrl": "assignClaim/id/{id}"
+},
+{
+"id": 180,
+"moduleId": 18,
+"actionUrl": "viewAssignClaim"
+},
+{
+"id": 181,
+"moduleId": 2,
+"actionUrl": "fixLanguageStringErrors"
+},
+{
+"id": 182,
+"moduleId": 2,
+"actionUrl": "languageImport"
+},
+{
+"id": 183,
+"moduleId": 2,
+"actionUrl": "workspaceNotificationConfiguration"
+}
+],
+"screenPermissions": [
+{
+"screenId": 1,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 2,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 2,
+"roleId": 2,
+"r": false,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"screenId": 2,
+"roleId": 3,
+"r": false,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"screenId": 3,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 3,
+"roleId": 2,
+"r": false,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"screenId": 3,
+"roleId": 3,
+"r": false,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"screenId": 4,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 5,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 5,
+"roleId": 3,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"screenId": 6,
+"roleId": 1,
+"r": true,
+"c": false,
+"u": false,
+"d": true
+},
+{
+"screenId": 7,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 8,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 9,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 10,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 11,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 12,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 13,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 14,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 16,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": true,
+"d": false
+},
+{
+"screenId": 16,
+"roleId": 3,
+"r": true,
+"c": true,
+"u": true,
+"d": false
+},
+{
+"screenId": 17,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": true,
+"d": false
+},
+{
+"screenId": 17,
+"roleId": 3,
+"r": true,
+"c": true,
+"u": true,
+"d": false
+},
+{
+"screenId": 18,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": true,
+"d": false
+},
+{
+"screenId": 18,
+"roleId": 2,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"screenId": 18,
+"roleId": 3,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"screenId": 19,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 20,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 21,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 22,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 23,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 24,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 25,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 26,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 27,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 28,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 29,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 30,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 31,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 32,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 33,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 34,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 35,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 36,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 37,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 37,
+"roleId": 4,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"screenId": 38,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 39,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 40,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 41,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 42,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 43,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 44,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 45,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 46,
+"roleId": 2,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 47,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 48,
+"roleId": 2,
+"r": true,
+"c": true,
+"u": true,
+"d": false
+},
+{
+"screenId": 49,
+"roleId": 2,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 50,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 51,
+"roleId": 2,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 52,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 52,
+"roleId": 3,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 53,
+"roleId": 2,
+"r": true,
+"c": true,
+"u": false,
+"d": false
+},
+{
+"screenId": 54,
+"roleId": 2,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 55,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": false,
+"d": true
+},
+{
+"screenId": 55,
+"roleId": 3,
+"r": true,
+"c": true,
+"u": false,
+"d": false
+},
+{
+"screenId": 56,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 57,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 57,
+"roleId": 4,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 58,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 58,
+"roleId": 3,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 59,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 59,
+"roleId": 3,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 60,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 60,
+"roleId": 6,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 60,
+"roleId": 5,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"screenId": 61,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 67,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 67,
+"roleId": 2,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"screenId": 67,
+"roleId": 3,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"screenId": 68,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 68,
+"roleId": 2,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"screenId": 68,
+"roleId": 3,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"screenId": 69,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 69,
+"roleId": 3,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"screenId": 70,
+"roleId": 2,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"screenId": 71,
+"roleId": 1,
+"r": true,
+"c": false,
+"u": false,
+"d": true
+},
+{
+"screenId": 72,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": true,
+"d": false
+},
+{
+"screenId": 73,
+"roleId": 1,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"screenId": 74,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 75,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 75,
+"roleId": 3,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 76,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 76,
+"roleId": 5,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 76,
+"roleId": 6,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 78,
+"roleId": 1,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"screenId": 78,
+"roleId": 3,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"screenId": 79,
+"roleId": 2,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"screenId": 80,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 81,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 82,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 83,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 84,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 85,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 86,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 87,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 88,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 88,
+"roleId": 4,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 89,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 90,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 90,
+"roleId": 4,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 91,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 91,
+"roleId": 4,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 92,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 93,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 94,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 95,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 96,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 96,
+"roleId": 5,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 96,
+"roleId": 6,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 97,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 97,
+"roleId": 6,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 98,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 98,
+"roleId": 2,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 98,
+"roleId": 3,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 99,
+"roleId": 1,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"screenId": 99,
+"roleId": 2,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"screenId": 99,
+"roleId": 3,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"screenId": 100,
+"roleId": 1,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"screenId": 101,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 101,
+"roleId": 3,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 102,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 102,
+"roleId": 4,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 103,
+"roleId": 1,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"screenId": 103,
+"roleId": 2,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"screenId": 104,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": true,
+"d": false
+},
+{
+"screenId": 105,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 107,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": true,
+"d": false
+},
+{
+"screenId": 109,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": true,
+"d": false
+},
+{
+"screenId": 111,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 110,
+"roleId": 3,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"screenId": 108,
+"roleId": 2,
+"r": true,
+"c": true,
+"u": true,
+"d": false
+},
+{
+"screenId": 106,
+"roleId": 2,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"screenId": 109,
+"roleId": 3,
+"r": true,
+"c": true,
+"u": true,
+"d": false
+},
+{
+"screenId": 109,
+"roleId": 2,
+"r": true,
+"c": true,
+"u": true,
+"d": false
+},
+{
+"screenId": 112,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 112,
+"roleId": 2,
+"r": false,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"screenId": 113,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 113,
+"roleId": 7,
+"r": true,
+"c": true,
+"u": true,
+"d": false
+},
+{
+"screenId": 114,
+"roleId": 1,
+"r": false,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"screenId": 114,
+"roleId": 2,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"screenId": 115,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": true,
+"d": false
+},
+{
+"screenId": 115,
+"roleId": 2,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"screenId": 116,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 116,
+"roleId": 2,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 117,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": true,
+"d": false
+},
+{
+"screenId": 119,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 120,
+"roleId": 1,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"screenId": 121,
+"roleId": 1,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"screenId": 122,
+"roleId": 1,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"screenId": 122,
+"roleId": 2,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"screenId": 122,
+"roleId": 3,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"screenId": 123,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 123,
+"roleId": 2,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 123,
+"roleId": 3,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 124,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": true,
+"d": false
+},
+{
+"screenId": 125,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": true,
+"d": false
+},
+{
+"screenId": 126,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": true,
+"d": false
+},
+{
+"screenId": 127,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": true,
+"d": false
+},
+{
+"screenId": 128,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 129,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 130,
+"roleId": 1,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"screenId": 130,
+"roleId": 2,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"screenId": 131,
+"roleId": 1,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"screenId": 132,
+"roleId": 1,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"screenId": 133,
+"roleId": 1,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"screenId": 134,
+"roleId": 1,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"screenId": 135,
+"roleId": 1,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"screenId": 136,
+"roleId": 1,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"screenId": 137,
+"roleId": 1,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"screenId": 138,
+"roleId": 1,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"screenId": 139,
+"roleId": 1,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"screenId": 140,
+"roleId": 1,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"screenId": 141,
+"roleId": 1,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"screenId": 142,
+"roleId": 1,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"screenId": 143,
+"roleId": 1,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"screenId": 144,
+"roleId": 1,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"screenId": 145,
+"roleId": 2,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"screenId": 146,
+"roleId": 2,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"screenId": 147,
+"roleId": 2,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"screenId": 148,
+"roleId": 2,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"screenId": 149,
+"roleId": 1,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"screenId": 149,
+"roleId": 3,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"screenId": 150,
+"roleId": 1,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"screenId": 150,
+"roleId": 3,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"screenId": 118,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"screenId": 151,
+"roleId": 1,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"screenId": 152,
+"roleId": 1,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"screenId": 153,
+"roleId": 1,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"screenId": 154,
+"roleId": 1,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"screenId": 154,
+"roleId": 6,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"screenId": 154,
+"roleId": 5,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"screenId": 155,
+"roleId": 1,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"screenId": 155,
+"roleId": 6,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"screenId": 155,
+"roleId": 5,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"screenId": 156,
+"roleId": 1,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"screenId": 156,
+"roleId": 6,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"screenId": 156,
+"roleId": 5,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"screenId": 110,
+"roleId": 1,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"screenId": 157,
+"roleId": 1,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"screenId": 157,
+"roleId": 2,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"screenId": 158,
+"roleId": 1,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"screenId": 158,
+"roleId": 2,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"screenId": 159,
+"roleId": 1,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"screenId": 159,
+"roleId": 2,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"screenId": 160,
+"roleId": 1,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"screenId": 160,
+"roleId": 2,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"screenId": 161,
+"roleId": 1,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"screenId": 161,
+"roleId": 2,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"screenId": 162,
+"roleId": 1,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"screenId": 162,
+"roleId": 2,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"screenId": 163,
+"roleId": 1,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"screenId": 163,
+"roleId": 2,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"screenId": 164,
+"roleId": 1,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"screenId": 164,
+"roleId": 2,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"screenId": 165,
+"roleId": 1,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"screenId": 165,
+"roleId": 2,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"screenId": 166,
+"roleId": 1,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"screenId": 166,
+"roleId": 2,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"screenId": 167,
+"roleId": 1,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"screenId": 167,
+"roleId": 2,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"screenId": 168,
+"roleId": 1,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"screenId": 168,
+"roleId": 2,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"screenId": 169,
+"roleId": 1,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"screenId": 170,
+"roleId": 1,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"screenId": 170,
+"roleId": 2,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"screenId": 171,
+"roleId": 1,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"screenId": 171,
+"roleId": 2,
+"r": false,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"screenId": 172,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": true,
+"d": false
+},
+{
+"screenId": 172,
+"roleId": 2,
+"r": false,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"screenId": 173,
+"roleId": 1,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"screenId": 173,
+"roleId": 2,
+"r": false,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"screenId": 174,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": true,
+"d": false
+},
+{
+"screenId": 174,
+"roleId": 2,
+"r": false,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"screenId": 175,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": false,
+"d": false
+},
+{
+"screenId": 175,
+"roleId": 2,
+"r": true,
+"c": true,
+"u": false,
+"d": false
+},
+{
+"screenId": 176,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": true,
+"d": false
+},
+{
+"screenId": 176,
+"roleId": 2,
+"r": true,
+"c": true,
+"u": true,
+"d": false
+},
+{
+"screenId": 177,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": true,
+"d": false
+},
+{
+"screenId": 177,
+"roleId": 2,
+"r": true,
+"c": true,
+"u": true,
+"d": false
+},
+{
+"screenId": 178,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": false,
+"d": false
+},
+{
+"screenId": 178,
+"roleId": 3,
+"r": true,
+"c": true,
+"u": false,
+"d": false
+},
+{
+"screenId": 178,
+"roleId": 2,
+"r": false,
+"c": true,
+"u": false,
+"d": false
+},
+{
+"screenId": 179,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": false,
+"d": false
+},
+{
+"screenId": 179,
+"roleId": 3,
+"r": true,
+"c": true,
+"u": false,
+"d": false
+},
+{
+"screenId": 179,
+"roleId": 2,
+"r": false,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"screenId": 180,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": true,
+"d": false
+},
+{
+"screenId": 180,
+"roleId": 3,
+"r": true,
+"c": true,
+"u": true,
+"d": false
+},
+{
+"screenId": 180,
+"roleId": 2,
+"r": false,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"screenId": 181,
+"roleId": 1,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"screenId": 182,
+"roleId": 1,
+"r": true,
+"c": true,
+"u": false,
+"d": false
+},
+{
+"screenId": 183,
+"roleId": 1,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+}
+],
+"dataGroups": [
+{
+"id": 1,
+"name": "personal_information"
+},
+{
+"id": 2,
+"name": "personal_attachment"
+},
+{
+"id": 3,
+"name": "personal_custom_fields"
+},
+{
+"id": 4,
+"name": "contact_details"
+},
+{
+"id": 5,
+"name": "contact_attachment"
+},
+{
+"id": 6,
+"name": "contact_custom_fields"
+},
+{
+"id": 7,
+"name": "emergency_contacts"
+},
+{
+"id": 8,
+"name": "emergency_attachment"
+},
+{
+"id": 9,
+"name": "emergency_custom_fields"
+},
+{
+"id": 10,
+"name": "dependents"
+},
+{
+"id": 11,
+"name": "dependents_attachment"
+},
+{
+"id": 12,
+"name": "dependents_custom_fields"
+},
+{
+"id": 13,
+"name": "immigration"
+},
+{
+"id": 14,
+"name": "immigration_attachment"
+},
+{
+"id": 15,
+"name": "immigration_custom_fields"
+},
+{
+"id": 16,
+"name": "job_details"
+},
+{
+"id": 17,
+"name": "job_attachment"
+},
+{
+"id": 18,
+"name": "job_custom_fields"
+},
+{
+"id": 19,
+"name": "salary_details"
+},
+{
+"id": 20,
+"name": "salary_attachment"
+},
+{
+"id": 21,
+"name": "salary_custom_fields"
+},
+{
+"id": 22,
+"name": "tax_exemptions"
+},
+{
+"id": 23,
+"name": "tax_attachment"
+},
+{
+"id": 24,
+"name": "tax_custom_fields"
+},
+{
+"id": 25,
+"name": "supervisor"
+},
+{
+"id": 26,
+"name": "subordinates"
+},
+{
+"id": 27,
+"name": "report-to_attachment"
+},
+{
+"id": 28,
+"name": "report-to_custom_fields"
+},
+{
+"id": 29,
+"name": "qualification_work"
+},
+{
+"id": 30,
+"name": "qualification_education"
+},
+{
+"id": 31,
+"name": "qualification_skills"
+},
+{
+"id": 32,
+"name": "qualification_languages"
+},
+{
+"id": 33,
+"name": "qualification_license"
+},
+{
+"id": 34,
+"name": "qualifications_attachment"
+},
+{
+"id": 35,
+"name": "qualifications_custom_fields"
+},
+{
+"id": 36,
+"name": "membership"
+},
+{
+"id": 37,
+"name": "membership_attachment"
+},
+{
+"id": 38,
+"name": "membership_custom_fields"
+},
+{
+"id": 39,
+"name": "photograph"
+},
+{
+"id": 40,
+"name": "leave_entitlements"
+},
+{
+"id": 41,
+"name": "leave_entitlements_usage_report"
+},
+{
+"id": 42,
+"name": "job_titles"
+},
+{
+"id": 43,
+"name": "pay_grades"
+},
+{
+"id": 44,
+"name": "time_customers"
+},
+{
+"id": 45,
+"name": "time_projects"
+},
+{
+"id": 46,
+"name": "pim_reports"
+},
+{
+"id": 47,
+"name": "attendance_configuration"
+},
+{
+"id": 48,
+"name": "attendance_records"
+},
+{
+"id": 49,
+"name": "time_project_reports"
+},
+{
+"id": 50,
+"name": "time_employee_reports"
+},
+{
+"id": 51,
+"name": "attendance_summary"
+},
+{
+"id": 52,
+"name": "leave_period"
+},
+{
+"id": 53,
+"name": "leave_types"
+},
+{
+"id": 54,
+"name": "work_week"
+},
+{
+"id": 55,
+"name": "holidays"
+},
+{
+"id": 56,
+"name": "recruitment_vacancies"
+},
+{
+"id": 57,
+"name": "recruitment_candidates"
+},
+{
+"id": 58,
+"name": "time_employee_timesheets"
+},
+{
+"id": 59,
+"name": "leave_list"
+},
+{
+"id": 60,
+"name": "leave_list_comments"
+},
+{
+"id": 61,
+"name": "GDPR Employee"
+},
+{
+"id": 62,
+"name": "Marketplace"
+},
+{
+"id": 63,
+"name": "buzz_link"
+},
+{
+"id": 64,
+"name": "buzz_link_admin"
+},
+{
+"id": 65,
+"name": "apiv2_core_data_groups"
+},
+{
+"id": 66,
+"name": "apiv2_core_about_organization"
+},
+{
+"id": 67,
+"name": "apiv2_admin_education"
+},
+{
+"id": 68,
+"name": "apiv2_admin_employment_status"
+},
+{
+"id": 69,
+"name": "apiv2_admin_job_category"
+},
+{
+"id": 70,
+"name": "apiv2_admin_job_specification"
+},
+{
+"id": 71,
+"name": "apiv2_admin_job_title"
+},
+{
+"id": 72,
+"name": "apiv2_admin_language"
+},
+{
+"id": 73,
+"name": "apiv2_admin_license"
+},
+{
+"id": 74,
+"name": "apiv2_admin_membership"
+},
+{
+"id": 75,
+"name": "apiv2_admin_nationality"
+},
+{
+"id": 76,
+"name": "apiv2_admin_organization"
+},
+{
+"id": 77,
+"name": "apiv2_admin_paygrade_currency"
+},
+{
+"id": 78,
+"name": "apiv2_admin_paygrade_allowed_currency"
+},
+{
+"id": 79,
+"name": "apiv2_admin_skill"
+},
+{
+"id": 80,
+"name": "apiv2_admin_subunit"
+},
+{
+"id": 81,
+"name": "apiv2_admin_user"
+},
+{
+"id": 82,
+"name": "apiv2_admin_email_configuration"
+},
+{
+"id": 83,
+"name": "apiv2_admin_oauth_client"
+},
+{
+"id": 84,
+"name": "apiv2_admin_location"
+},
+{
+"id": 85,
+"name": "apiv2_admin_pay_grade"
+},
+{
+"id": 86,
+"name": "apiv2_admin_modules"
+},
+{
+"id": 87,
+"name": "apiv2_admin_work_shift"
+},
+{
+"id": 88,
+"name": "apiv2_admin_work_shift_employee"
+},
+{
+"id": 89,
+"name": "apiv2_admin_email_subscriptions"
+},
+{
+"id": 90,
+"name": "apiv2_admin_email_subscribers"
+},
+{
+"id": 91,
+"name": "apiv2_admin_validation_user_name"
+},
+{
+"id": 92,
+"name": "apiv2_pim_custom_field"
+},
+{
+"id": 93,
+"name": "apiv2_pim_optional_field"
+},
+{
+"id": 94,
+"name": "apiv2_pim_reporting_method"
+},
+{
+"id": 95,
+"name": "apiv2_pim_termination_reason"
+},
+{
+"id": 96,
+"name": "apiv2_pim_employee"
+},
+{
+"id": 97,
+"name": "apiv2_pim_employee_emergency_contact"
+},
+{
+"id": 98,
+"name": "apiv2_pim_employee_contact_detail"
+},
+{
+"id": 99,
+"name": "apiv2_pim_employee_dependent"
+},
+{
+"id": 100,
+"name": "apiv2_pim_employee_education"
+},
+{
+"id": 101,
+"name": "apiv2_pim_employee_immigration"
+},
+{
+"id": 102,
+"name": "apiv2_pim_employee_job_detail"
+},
+{
+"id": 103,
+"name": "apiv2_pim_employee_language"
+},
+{
+"id": 104,
+"name": "apiv2_pim_employee_license"
+},
+{
+"id": 105,
+"name": "apiv2_pim_employee_personal_detail"
+},
+{
+"id": 106,
+"name": "apiv2_pim_employee_picture"
+},
+{
+"id": 107,
+"name": "apiv2_pim_employee_salary_component"
+},
+{
+"id": 108,
+"name": "apiv2_pim_employee_skill"
+},
+{
+"id": 109,
+"name": "apiv2_pim_employee_termination"
+},
+{
+"id": 110,
+"name": "apiv2_pim_employee_work_experience"
+},
+{
+"id": 111,
+"name": "apiv2_pim_employee_employment_contract"
+},
+{
+"id": 112,
+"name": "apiv2_pim_employee_attachment"
+},
+{
+"id": 113,
+"name": "apiv2_pim_employee_custom_field"
+},
+{
+"id": 114,
+"name": "apiv2_pim_employee_allowed_language"
+},
+{
+"id": 115,
+"name": "apiv2_pim_employee_allowed_license"
+},
+{
+"id": 116,
+"name": "apiv2_pim_employee_allowed_skill"
+},
+{
+"id": 117,
+"name": "apiv2_pim_report_to_supervisor"
+},
+{
+"id": 118,
+"name": "apiv2_pim_report_to_subordinate"
+},
+{
+"id": 119,
+"name": "apiv2_pim_report_to_allowed_employees"
+},
+{
+"id": 120,
+"name": "apiv2_pim_employee_memberships"
+},
+{
+"id": 121,
+"name": "apiv2_pim_tax_exemptions"
+},
+{
+"id": 122,
+"name": "apiv2_pim_employee_work_shift"
+},
+{
+"id": 123,
+"name": "apiv2_pim_employee_count"
+},
+{
+"id": 124,
+"name": "apiv2_pim_employee_csv_import"
+},
+{
+"id": 125,
+"name": "apiv2_pim_defined_reports"
+},
+{
+"id": 126,
+"name": "apiv2_pim_reports"
+},
+{
+"id": 127,
+"name": "apiv2_pim_reports_data"
+},
+{
+"id": 128,
+"name": "apiv2_pim_update_password"
+},
+{
+"id": 129,
+"name": "apiv2_pim_validation_work_email"
+},
+{
+"id": 130,
+"name": "apiv2_leave_holiday"
+},
+{
+"id": 131,
+"name": "apiv2_leave_workweek"
+},
+{
+"id": 132,
+"name": "apiv2_leave_eligible_leave_types"
+},
+{
+"id": 133,
+"name": "apiv2_leave_leave_types"
+},
+{
+"id": 134,
+"name": "apiv2_leave_leave_period"
+},
+{
+"id": 135,
+"name": "apiv2_leave_my_leave_requests"
+},
+{
+"id": 136,
+"name": "apiv2_leave_employee_leave_requests"
+},
+{
+"id": 137,
+"name": "apiv2_leave_employee_bulk_leave_requests"
+},
+{
+"id": 138,
+"name": "apiv2_leave_leave_entitlements"
+},
+{
+"id": 139,
+"name": "apiv2_leave_leave_balance"
+},
+{
+"id": 140,
+"name": "apiv2_leave_employee_leave_entitlements"
+},
+{
+"id": 141,
+"name": "apiv2_leave_leave_entitlements_validation"
+},
+{
+"id": 142,
+"name": "apiv2_leave_overlap_leaves"
+},
+{
+"id": 143,
+"name": "apiv2_leave_leave_request_comment"
+},
+{
+"id": 144,
+"name": "apiv2_leave_leave_comment"
+},
+{
+"id": 145,
+"name": "apiv2_leave_leaves"
+},
+{
+"id": 146,
+"name": "apiv2_leave_bulk_leaves"
+},
+{
+"id": 147,
+"name": "apiv2_leave_reports"
+},
+{
+"id": 148,
+"name": "apiv2_leave_reports_data"
+},
+{
+"id": 149,
+"name": "personal_sensitive_information"
+},
+{
+"id": 150,
+"name": "leave_report_employee_leave_entitlements_and_usage"
+},
+{
+"id": 151,
+"name": "leave_report_leave_type_leave_entitlements_and_usage"
+},
+{
+"id": 152,
+"name": "leave_report_my_leave_entitlements_and_usage"
+},
+{
+"id": 153,
+"name": "locations"
+},
+{
+"id": 154,
+"name": "apiv2_time_time_sheet_config"
+},
+{
+"id": 155,
+"name": "apiv2_time_customers"
+},
+{
+"id": 156,
+"name": "apiv2_time_validation_customer_name"
+},
+{
+"id": 157,
+"name": "apiv2_time_project_activities"
+},
+{
+"id": 158,
+"name": "apiv2_time_projects"
+},
+{
+"id": 159,
+"name": "apiv2_time_project_name_validator"
+},
+{
+"id": 160,
+"name": "apiv2_time_my_timesheets_entries"
+},
+{
+"id": 161,
+"name": "apiv2_time_employees_timesheets_entries"
+},
+{
+"id": 162,
+"name": "apiv2_time_my_timesheet"
+},
+{
+"id": 163,
+"name": "apiv2_time_timesheet_action_log"
+},
+{
+"id": 164,
+"name": "apiv2_time_timesheet_comment"
+},
+{
+"id": 165,
+"name": "apiv2_time_config_time_format"
+},
+{
+"id": 166,
+"name": "apiv2_time_validation_project_activity_name"
+},
+{
+"id": 167,
+"name": "apiv2_time_project_activity_unique_validation"
+},
+{
+"id": 168,
+"name": "apiv2_time_copy_activities"
+},
+{
+"id": 169,
+"name": "apiv2_time_employee_timesheets"
+},
+{
+"id": 170,
+"name": "apiv2_time_employee_timesheet_list"
+},
+{
+"id": 171,
+"name": "apiv2_time_default_timesheet"
+},
+{
+"id": 172,
+"name": "apiv2_time_reports"
+},
+{
+"id": 173,
+"name": "apiv2_time_reports_data"
+},
+{
+"id": 174,
+"name": "apiv2_time_project_admins"
+},
+{
+"id": 175,
+"name": "apiv2_attendance_configuration"
+},
+{
+"id": 176,
+"name": "apiv2_attendance_employee_latest_attendance_record"
+},
+{
+"id": 177,
+"name": "apiv2_attendance_punch_in_overlaps"
+},
+{
+"id": 178,
+"name": "apiv2_attendance_punch_out_overlaps"
+},
+{
+"id": 179,
+"name": "apiv2_attendance_my_attendance_record"
+},
+{
+"id": 180,
+"name": "apiv2_attendance_employee_attendance_record"
+},
+{
+"id": 181,
+"name": "apiv2_attendance_timezones"
+},
+{
+"id": 182,
+"name": "apiv2_attendance_current_date_time"
+},
+{
+"id": 183,
+"name": "apiv2_attendance_record"
+},
+{
+"id": 184,
+"name": "apiv2_attendance_edit_punch_in_overlaps"
+},
+{
+"id": 185,
+"name": "apiv2_attendance_edit_punch_out_overlaps"
+},
+{
+"id": 186,
+"name": "apiv2_attendance_employee_attendance_summary"
+},
+{
+"id": 187,
+"name": "apiv2_maintenance_purge_employee"
+},
+{
+"id": 188,
+"name": "apiv2_admin_localization"
+},
+{
+"id": 189,
+"name": "apiv2_pim_validation_other_email"
+},
+{
+"id": 190,
+"name": "time_project_activities"
+},
+{
+"id": 191,
+"name": "maintenance_employee_json"
+},
+{
+"id": 192,
+"name": "auth_admin_verify"
+},
+{
+"id": 193,
+"name": "apiv2_performance_kpi"
+},
+{
+"id": 194,
+"name": "apiv2_performance_review_supervisors"
+},
+{
+"id": 195,
+"name": "apiv2_performance_tracker"
+},
+{
+"id": 196,
+"name": "apiv2_performance_tracker_reviewers"
+},
+{
+"id": 197,
+"name": "apiv2_performance_my_trackers"
+},
+{
+"id": 198,
+"name": "apiv2_performance_my_reviews"
+},
+{
+"id": 199,
+"name": "apiv2_performance_employee_trackers"
+},
+{
+"id": 200,
+"name": "apiv2_performance_review_list"
+},
+{
+"id": 201,
+"name": "apiv2_performance_review"
+},
+{
+"id": 202,
+"name": "apiv2_performance_performance_tracker_logs"
+},
+{
+"id": 203,
+"name": "apiv2_performance_review_kpi_list"
+},
+{
+"id": 204,
+"name": "apiv2_performance_review_allowed_actions"
+},
+{
+"id": 205,
+"name": "apiv2_performance_review_supervisor_evaluation"
+},
+{
+"id": 206,
+"name": "apiv2_performance_review_employee_evaluation"
+},
+{
+"id": 207,
+"name": "apiv2_performance_review_final_evaluation"
+},
+{
+"id": 208,
+"name": "apiv2_recruitment_vacancy"
+},
+{
+"id": 209,
+"name": "apiv2_recruitment_vacancy_attachment"
+},
+{
+"id": 210,
+"name": "apiv2_recruitment_candidates"
+},
+{
+"id": 211,
+"name": "apiv2_recruitment_candidate_attachments"
+},
+{
+"id": 212,
+"name": "apiv2_recruitment_candidate_status"
+},
+{
+"id": 213,
+"name": "apiv2_recruitment_hiring_managers"
+},
+{
+"id": 214,
+"name": "apiv2_recruitment_candidate_allowed_actions"
+},
+{
+"id": 215,
+"name": "apiv2_recruitment_candidate_reject"
+},
+{
+"id": 216,
+"name": "apiv2_recruitment_candidate_shortlist"
+},
+{
+"id": 217,
+"name": "apiv2_recruitment_candidate_schedule_interview"
+},
+{
+"id": 218,
+"name": "apiv2_recruitment_candidate_interview_attachment"
+},
+{
+"id": 219,
+"name": "apiv2_recruitment_candidate_mark_interview_passed"
+},
+{
+"id": 220,
+"name": "apiv2_recruitment_candidate_mark_interview_failed"
+},
+{
+"id": 221,
+"name": "apiv2_recruitment_candidate_offer_job"
+},
+{
+"id": 222,
+"name": "apiv2_recruitment_candidate_decline_offer"
+},
+{
+"id": 223,
+"name": "apiv2_recruitment_candidate_hire"
+},
+{
+"id": 224,
+"name": "apiv2_recruitment_candidates_history"
+},
+{
+"id": 225,
+"name": "apiv2_recruitment_employee_list"
+},
+{
+"id": 226,
+"name": "apiv2_admin_localization_languages"
+},
+{
+"id": 227,
+"name": "apiv2_admin_localization_translations"
+},
+{
+"id": 228,
+"name": "apiv2_admin_localization_bulk_translations"
+},
+{
+"id": 229,
+"name": "apiv2_admin_localization_groups"
+},
+{
+"id": 230,
+"name": "apiv2_corporate_directory_employees"
+},
+{
+"id": 231,
+"name": "apiv2_corporate_branding_theme"
+},
+{
+"id": 232,
+"name": "apiv2_corporate_branding_theme_preview"
+},
+{
+"id": 233,
+"name": "apiv2_maintenance_purge_candidate"
+},
+{
+"id": 234,
+"name": "performance_tracker_log"
+},
+{
+"id": 235,
+"name": "apiv2_dashboard_employees_on_leave"
+},
+{
+"id": 236,
+"name": "apiv2_dashboard_employees_by_subunit"
+},
+{
+"id": 237,
+"name": "apiv2_dashboard_employees_by_location"
+},
+{
+"id": 238,
+"name": "apiv2_dashboard_quick_launch"
+},
+{
+"id": 239,
+"name": "apiv2_dashboard_employee_time_at_work"
+},
+{
+"id": 240,
+"name": "apiv2_dashboard_employee_action_summary"
+},
+{
+"id": 241,
+"name": "apiv2_dashboard_employees_on_leave_today_configuration"
+},
+{
+"id": 242,
+"name": "apiv2_admin_ldap_config"
+},
+{
+"id": 243,
+"name": "apiv2_admin_ldap_test_connection"
+},
+{
+"id": 244,
+"name": "apiv2_admin_ldap_user_sync"
+},
+{
+"id": 245,
+"name": "dashboard_subunit_widget"
+},
+{
+"id": 246,
+"name": "dashboard_location_widget"
+},
+{
+"id": 247,
+"name": "dashboard_leave_widget"
+},
+{
+"id": 248,
+"name": "dashboard_time_widget"
+},
+{
+"id": 249,
+"name": "dashboard_employees_on_leave_today_config"
+},
+{
+"id": 250,
+"name": "apiv2_buzz_upcoming_anniversaries"
+},
+{
+"id": 251,
+"name": "apiv2_buzz_feed"
+},
+{
+"id": 252,
+"name": "apiv2_buzz_posts"
+},
+{
+"id": 253,
+"name": "apiv2_buzz_shares"
+},
+{
+"id": 254,
+"name": "apiv2_buzz_comments"
+},
+{
+"id": 255,
+"name": "apiv2_buzz_like_on_share"
+},
+{
+"id": 256,
+"name": "apiv2_buzz_like_on_comment"
+},
+{
+"id": 257,
+"name": "apiv2_buzz_video_url_validation"
+},
+{
+"id": 258,
+"name": "apiv2_buzz_post_share"
+},
+{
+"id": 259,
+"name": "buzz_post"
+},
+{
+"id": 260,
+"name": "buzz_comment"
+},
+{
+"id": 261,
+"name": "apiv2_pim_my_info"
+},
+{
+"id": 262,
+"name": "apiv2_mobile_modules"
+},
+{
+"id": 263,
+"name": "apiv2_leave_employee_leave"
+},
+{
+"id": 264,
+"name": "apiv2_leave_employee_leave_balances"
+},
+{
+"id": 265,
+"name": "apiv2_claim_event"
+},
+{
+"id": 266,
+"name": "apiv2_claim_expense_types"
+},
+{
+"id": 267,
+"name": "apiv2_claim_my_claim_request"
+},
+{
+"id": 268,
+"name": "apiv2_claim_employee_claim_request"
+},
+{
+"id": 269,
+"name": "apiv2_claim_expense"
+},
+{
+"id": 270,
+"name": "apiv2_claim_attachment"
+},
+{
+"id": 271,
+"name": "apiv2_claim_claim_request_action"
+},
+{
+"id": 272,
+"name": "apiv2_core_validate_uniqueness"
+},
+{
+"id": 273,
+"name": "apiv2_auth_openid_provider"
+},
+{
+"id": 274,
+"name": "apiv2_admin_i18n_translation_import"
+},
+{
+"id": 275,
+"name": "apiv2_admin_i18n_translation_validation"
+},
+{
+"id": 276,
+"name": "apiv2_admin_i18n_language_translation_errors"
+},
+{
+"id": 277,
+"name": "dashboard_buzz_widget"
+},
+{
+"id": 278,
+"name": "apiv2_admin_workspace_notification_config"
+},
+{
+"id": 279,
+"name": "apiv2_admin_workspace_notification_registrations"
+},
+{
+"id": 280,
+"name": "apiv2_admin_workspace_notification_test"
+}
+],
+"dataGroupPermissions": [
+{
+"dgId": 1,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 2,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 3,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 4,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 5,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 6,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 7,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 8,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 9,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 10,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 11,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 12,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 13,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 14,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 15,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 16,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 17,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 18,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 19,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 20,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 21,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 22,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 23,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 24,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 25,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 26,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 27,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 28,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 29,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 30,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 31,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 32,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 33,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 34,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 35,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 36,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 37,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 38,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 39,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": true,
+"d": true
+},
+{
+"dgId": 40,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 41,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 40,
+"roleId": 1,
+"self": true,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 1,
+"roleId": 2,
+"self": true,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 2,
+"roleId": 2,
+"self": true,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 3,
+"roleId": 2,
+"self": true,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 4,
+"roleId": 2,
+"self": true,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 5,
+"roleId": 2,
+"self": true,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 6,
+"roleId": 2,
+"self": true,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 7,
+"roleId": 2,
+"self": true,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 8,
+"roleId": 2,
+"self": true,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 9,
+"roleId": 2,
+"self": true,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 10,
+"roleId": 2,
+"self": true,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 11,
+"roleId": 2,
+"self": true,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 12,
+"roleId": 2,
+"self": true,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 13,
+"roleId": 2,
+"self": true,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 14,
+"roleId": 2,
+"self": true,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 15,
+"roleId": 2,
+"self": true,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 16,
+"roleId": 2,
+"self": true,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 17,
+"roleId": 2,
+"self": true,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 18,
+"roleId": 2,
+"self": true,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 19,
+"roleId": 2,
+"self": true,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 20,
+"roleId": 2,
+"self": true,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 21,
+"roleId": 2,
+"self": true,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 22,
+"roleId": 2,
+"self": true,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 23,
+"roleId": 2,
+"self": true,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 24,
+"roleId": 2,
+"self": true,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 25,
+"roleId": 2,
+"self": true,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 26,
+"roleId": 2,
+"self": true,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 27,
+"roleId": 2,
+"self": true,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 28,
+"roleId": 2,
+"self": true,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 29,
+"roleId": 2,
+"self": true,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 30,
+"roleId": 2,
+"self": true,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 31,
+"roleId": 2,
+"self": true,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 32,
+"roleId": 2,
+"self": true,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 33,
+"roleId": 2,
+"self": true,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 34,
+"roleId": 2,
+"self": true,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 35,
+"roleId": 2,
+"self": true,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 36,
+"roleId": 2,
+"self": true,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 37,
+"roleId": 2,
+"self": true,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 38,
+"roleId": 2,
+"self": true,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 39,
+"roleId": 2,
+"self": true,
+"r": true,
+"c": false,
+"u": true,
+"d": true
+},
+{
+"dgId": 40,
+"roleId": 2,
+"self": true,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 41,
+"roleId": 2,
+"self": true,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 1,
+"roleId": 3,
+"self": false,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 2,
+"roleId": 3,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 3,
+"roleId": 3,
+"self": false,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 4,
+"roleId": 3,
+"self": false,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 5,
+"roleId": 3,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 6,
+"roleId": 3,
+"self": false,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 7,
+"roleId": 3,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 8,
+"roleId": 3,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 9,
+"roleId": 3,
+"self": false,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 10,
+"roleId": 3,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 11,
+"roleId": 3,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 12,
+"roleId": 3,
+"self": false,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 13,
+"roleId": 3,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 14,
+"roleId": 3,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 15,
+"roleId": 3,
+"self": false,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 16,
+"roleId": 3,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 17,
+"roleId": 3,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 18,
+"roleId": 3,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 19,
+"roleId": 3,
+"self": false,
+"r": false,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 20,
+"roleId": 3,
+"self": false,
+"r": false,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 21,
+"roleId": 3,
+"self": false,
+"r": false,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 22,
+"roleId": 3,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 23,
+"roleId": 3,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 24,
+"roleId": 3,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 25,
+"roleId": 3,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 26,
+"roleId": 3,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 27,
+"roleId": 3,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 28,
+"roleId": 3,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 29,
+"roleId": 3,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 30,
+"roleId": 3,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 31,
+"roleId": 3,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 32,
+"roleId": 3,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 33,
+"roleId": 3,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 34,
+"roleId": 3,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 35,
+"roleId": 3,
+"self": false,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 36,
+"roleId": 3,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 37,
+"roleId": 3,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 38,
+"roleId": 3,
+"self": false,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 39,
+"roleId": 3,
+"self": false,
+"r": true,
+"c": false,
+"u": true,
+"d": true
+},
+{
+"dgId": 40,
+"roleId": 3,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 41,
+"roleId": 3,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 1,
+"roleId": 3,
+"self": true,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 2,
+"roleId": 3,
+"self": true,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 3,
+"roleId": 3,
+"self": true,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 4,
+"roleId": 3,
+"self": true,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 5,
+"roleId": 3,
+"self": true,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 6,
+"roleId": 3,
+"self": true,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 7,
+"roleId": 3,
+"self": true,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 8,
+"roleId": 3,
+"self": true,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 9,
+"roleId": 3,
+"self": true,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 10,
+"roleId": 3,
+"self": true,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 11,
+"roleId": 3,
+"self": true,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 12,
+"roleId": 3,
+"self": true,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 13,
+"roleId": 3,
+"self": true,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 14,
+"roleId": 3,
+"self": true,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 15,
+"roleId": 3,
+"self": true,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 16,
+"roleId": 3,
+"self": true,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 17,
+"roleId": 3,
+"self": true,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 18,
+"roleId": 3,
+"self": true,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 19,
+"roleId": 3,
+"self": true,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 20,
+"roleId": 3,
+"self": true,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 21,
+"roleId": 3,
+"self": true,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 22,
+"roleId": 3,
+"self": true,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 23,
+"roleId": 3,
+"self": true,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 24,
+"roleId": 3,
+"self": true,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 25,
+"roleId": 3,
+"self": true,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 26,
+"roleId": 3,
+"self": true,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 27,
+"roleId": 3,
+"self": true,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 28,
+"roleId": 3,
+"self": true,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 29,
+"roleId": 3,
+"self": true,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 30,
+"roleId": 3,
+"self": true,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 31,
+"roleId": 3,
+"self": true,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 32,
+"roleId": 3,
+"self": true,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 33,
+"roleId": 3,
+"self": true,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 34,
+"roleId": 3,
+"self": true,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 35,
+"roleId": 3,
+"self": true,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 36,
+"roleId": 3,
+"self": true,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 37,
+"roleId": 3,
+"self": true,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 38,
+"roleId": 3,
+"self": true,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 39,
+"roleId": 3,
+"self": true,
+"r": true,
+"c": false,
+"u": true,
+"d": true
+},
+{
+"dgId": 40,
+"roleId": 3,
+"self": true,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 41,
+"roleId": 3,
+"self": true,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 42,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 42,
+"roleId": 2,
+"self": false,
+"r": false,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 42,
+"roleId": 3,
+"self": false,
+"r": false,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 43,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 43,
+"roleId": 2,
+"self": false,
+"r": false,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 43,
+"roleId": 3,
+"self": false,
+"r": false,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 44,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 44,
+"roleId": 2,
+"self": false,
+"r": false,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 44,
+"roleId": 3,
+"self": false,
+"r": false,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 45,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 45,
+"roleId": 2,
+"self": false,
+"r": false,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 45,
+"roleId": 3,
+"self": false,
+"r": false,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 45,
+"roleId": 4,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 46,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 46,
+"roleId": 2,
+"self": false,
+"r": false,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 46,
+"roleId": 3,
+"self": false,
+"r": false,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 47,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 47,
+"roleId": 2,
+"self": false,
+"r": false,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 47,
+"roleId": 3,
+"self": false,
+"r": false,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 48,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 48,
+"roleId": 2,
+"self": false,
+"r": false,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 48,
+"roleId": 2,
+"self": true,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 48,
+"roleId": 3,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 49,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 49,
+"roleId": 2,
+"self": false,
+"r": false,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 49,
+"roleId": 3,
+"self": false,
+"r": false,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 49,
+"roleId": 4,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 50,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 50,
+"roleId": 2,
+"self": false,
+"r": false,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 50,
+"roleId": 3,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 51,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 51,
+"roleId": 2,
+"self": false,
+"r": false,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 51,
+"roleId": 3,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 52,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 52,
+"roleId": 2,
+"self": false,
+"r": false,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 52,
+"roleId": 3,
+"self": false,
+"r": false,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 53,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 53,
+"roleId": 2,
+"self": false,
+"r": false,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 53,
+"roleId": 3,
+"self": false,
+"r": false,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 54,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 54,
+"roleId": 2,
+"self": false,
+"r": false,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 54,
+"roleId": 3,
+"self": false,
+"r": false,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 55,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 55,
+"roleId": 2,
+"self": false,
+"r": false,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 55,
+"roleId": 3,
+"self": false,
+"r": false,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 56,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 56,
+"roleId": 2,
+"self": false,
+"r": false,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 56,
+"roleId": 3,
+"self": false,
+"r": false,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 57,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 57,
+"roleId": 6,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 57,
+"roleId": 5,
+"self": false,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 58,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 58,
+"roleId": 2,
+"self": false,
+"r": false,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 58,
+"roleId": 2,
+"self": true,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 58,
+"roleId": 3,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 59,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 59,
+"roleId": 2,
+"self": true,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 59,
+"roleId": 3,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 60,
+"roleId": 1,
+"self": false,
+"r": false,
+"c": true,
+"u": false,
+"d": false
+},
+{
+"dgId": 60,
+"roleId": 2,
+"self": true,
+"r": false,
+"c": true,
+"u": false,
+"d": false
+},
+{
+"dgId": 60,
+"roleId": 3,
+"self": false,
+"r": false,
+"c": true,
+"u": false,
+"d": false
+},
+{
+"dgId": 61,
+"roleId": 1,
+"self": true,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 62,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": false,
+"d": true
+},
+{
+"dgId": 62,
+"roleId": 2,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 62,
+"roleId": 3,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 63,
+"roleId": 2,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": false
+},
+{
+"dgId": 63,
+"roleId": 3,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": false
+},
+{
+"dgId": 64,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": false
+},
+{
+"dgId": 65,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 65,
+"roleId": 2,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 66,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 66,
+"roleId": 2,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 67,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 67,
+"roleId": 2,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 68,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 68,
+"roleId": 3,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 69,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 70,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 70,
+"roleId": 2,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 71,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 71,
+"roleId": 3,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 72,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 73,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 74,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 75,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 76,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 77,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 78,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 79,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 80,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 80,
+"roleId": 3,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 81,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 82,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 83,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 84,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 85,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 86,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 87,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 88,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 89,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 90,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 91,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 92,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 93,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 94,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 95,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 96,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": false,
+"d": true
+},
+{
+"dgId": 96,
+"roleId": 2,
+"self": true,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 96,
+"roleId": 3,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 96,
+"roleId": 3,
+"self": true,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 97,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 97,
+"roleId": 2,
+"self": true,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 97,
+"roleId": 3,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 97,
+"roleId": 3,
+"self": true,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 98,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 98,
+"roleId": 2,
+"self": true,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 98,
+"roleId": 3,
+"self": false,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 98,
+"roleId": 3,
+"self": true,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 99,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 99,
+"roleId": 2,
+"self": true,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 99,
+"roleId": 3,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 99,
+"roleId": 3,
+"self": true,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 100,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 100,
+"roleId": 2,
+"self": true,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 100,
+"roleId": 3,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 100,
+"roleId": 3,
+"self": true,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 101,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 101,
+"roleId": 2,
+"self": true,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 101,
+"roleId": 3,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 101,
+"roleId": 3,
+"self": true,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 102,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 102,
+"roleId": 2,
+"self": true,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 102,
+"roleId": 3,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 102,
+"roleId": 3,
+"self": true,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 103,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 103,
+"roleId": 2,
+"self": true,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 103,
+"roleId": 3,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 103,
+"roleId": 3,
+"self": true,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 104,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 104,
+"roleId": 2,
+"self": true,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 104,
+"roleId": 3,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 104,
+"roleId": 3,
+"self": true,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 105,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 105,
+"roleId": 2,
+"self": true,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 105,
+"roleId": 3,
+"self": false,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 105,
+"roleId": 3,
+"self": true,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 106,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 106,
+"roleId": 2,
+"self": true,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 106,
+"roleId": 3,
+"self": false,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 106,
+"roleId": 3,
+"self": true,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 107,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 107,
+"roleId": 2,
+"self": true,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 107,
+"roleId": 3,
+"self": true,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 108,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 108,
+"roleId": 2,
+"self": true,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 108,
+"roleId": 3,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 108,
+"roleId": 3,
+"self": true,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 109,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 109,
+"roleId": 2,
+"self": true,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 109,
+"roleId": 3,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 109,
+"roleId": 3,
+"self": true,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 110,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 110,
+"roleId": 2,
+"self": true,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 110,
+"roleId": 3,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 110,
+"roleId": 3,
+"self": true,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 111,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 111,
+"roleId": 2,
+"self": true,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 111,
+"roleId": 3,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 111,
+"roleId": 3,
+"self": true,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 112,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 112,
+"roleId": 2,
+"self": true,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 112,
+"roleId": 3,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 112,
+"roleId": 3,
+"self": true,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 113,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 113,
+"roleId": 2,
+"self": true,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 113,
+"roleId": 3,
+"self": false,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 113,
+"roleId": 3,
+"self": true,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 114,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 114,
+"roleId": 2,
+"self": true,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 115,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 115,
+"roleId": 2,
+"self": true,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 116,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 116,
+"roleId": 2,
+"self": true,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 117,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 117,
+"roleId": 2,
+"self": true,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 117,
+"roleId": 3,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 117,
+"roleId": 3,
+"self": true,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 118,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 118,
+"roleId": 2,
+"self": true,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 118,
+"roleId": 3,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 118,
+"roleId": 3,
+"self": true,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 119,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 119,
+"roleId": 2,
+"self": true,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 120,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 120,
+"roleId": 2,
+"self": true,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 120,
+"roleId": 3,
+"self": true,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 120,
+"roleId": 3,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 121,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 121,
+"roleId": 1,
+"self": true,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 121,
+"roleId": 2,
+"self": true,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 121,
+"roleId": 2,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 122,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 122,
+"roleId": 3,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 123,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 124,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": false,
+"d": false
+},
+{
+"dgId": 125,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 126,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 127,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 128,
+"roleId": 1,
+"self": true,
+"r": false,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 128,
+"roleId": 2,
+"self": true,
+"r": false,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 129,
+"roleId": 1,
+"self": true,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 129,
+"roleId": 2,
+"self": true,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 130,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 130,
+"roleId": 2,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 131,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 131,
+"roleId": 2,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 132,
+"roleId": 1,
+"self": true,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 132,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 132,
+"roleId": 2,
+"self": true,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 132,
+"roleId": 3,
+"self": true,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 132,
+"roleId": 3,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 133,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 133,
+"roleId": 3,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 134,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 134,
+"roleId": 2,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 135,
+"roleId": 1,
+"self": true,
+"r": true,
+"c": true,
+"u": true,
+"d": false
+},
+{
+"dgId": 135,
+"roleId": 2,
+"self": true,
+"r": true,
+"c": true,
+"u": true,
+"d": false
+},
+{
+"dgId": 136,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": false
+},
+{
+"dgId": 136,
+"roleId": 2,
+"self": false,
+"r": false,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 136,
+"roleId": 3,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": false
+},
+{
+"dgId": 137,
+"roleId": 1,
+"self": false,
+"r": false,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 137,
+"roleId": 2,
+"self": false,
+"r": false,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 138,
+"roleId": 1,
+"self": true,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 138,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 138,
+"roleId": 2,
+"self": true,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 138,
+"roleId": 3,
+"self": true,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 138,
+"roleId": 3,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 139,
+"roleId": 1,
+"self": true,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 139,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 139,
+"roleId": 2,
+"self": true,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 139,
+"roleId": 3,
+"self": true,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 139,
+"roleId": 3,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 140,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 141,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 142,
+"roleId": 1,
+"self": true,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 142,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 142,
+"roleId": 2,
+"self": true,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 142,
+"roleId": 3,
+"self": true,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 142,
+"roleId": 3,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 143,
+"roleId": 1,
+"self": true,
+"r": true,
+"c": true,
+"u": false,
+"d": false
+},
+{
+"dgId": 143,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": false,
+"d": false
+},
+{
+"dgId": 143,
+"roleId": 2,
+"self": true,
+"r": true,
+"c": true,
+"u": false,
+"d": false
+},
+{
+"dgId": 143,
+"roleId": 3,
+"self": true,
+"r": true,
+"c": true,
+"u": false,
+"d": false
+},
+{
+"dgId": 143,
+"roleId": 3,
+"self": false,
+"r": true,
+"c": true,
+"u": false,
+"d": false
+},
+{
+"dgId": 144,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": false,
+"d": false
+},
+{
+"dgId": 144,
+"roleId": 1,
+"self": true,
+"r": true,
+"c": true,
+"u": false,
+"d": false
+},
+{
+"dgId": 144,
+"roleId": 2,
+"self": true,
+"r": true,
+"c": true,
+"u": false,
+"d": false
+},
+{
+"dgId": 144,
+"roleId": 3,
+"self": false,
+"r": true,
+"c": true,
+"u": false,
+"d": false
+},
+{
+"dgId": 144,
+"roleId": 3,
+"self": true,
+"r": true,
+"c": true,
+"u": false,
+"d": false
+},
+{
+"dgId": 145,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 145,
+"roleId": 1,
+"self": true,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 145,
+"roleId": 2,
+"self": true,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 145,
+"roleId": 3,
+"self": false,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 145,
+"roleId": 3,
+"self": true,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 146,
+"roleId": 1,
+"self": false,
+"r": false,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 146,
+"roleId": 2,
+"self": false,
+"r": false,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 147,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 147,
+"roleId": 1,
+"self": true,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 147,
+"roleId": 2,
+"self": true,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 147,
+"roleId": 3,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 147,
+"roleId": 3,
+"self": true,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 148,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 148,
+"roleId": 2,
+"self": true,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 148,
+"roleId": 3,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 149,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 149,
+"roleId": 1,
+"self": true,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 149,
+"roleId": 2,
+"self": true,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 149,
+"roleId": 3,
+"self": false,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 149,
+"roleId": 3,
+"self": true,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 150,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 150,
+"roleId": 3,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 151,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 151,
+"roleId": 3,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 152,
+"roleId": 2,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 153,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 153,
+"roleId": 2,
+"self": false,
+"r": false,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 153,
+"roleId": 3,
+"self": false,
+"r": false,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 154,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 155,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 155,
+"roleId": 4,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 156,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 157,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 157,
+"roleId": 2,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 157,
+"roleId": 4,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 158,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 158,
+"roleId": 2,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 158,
+"roleId": 4,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 159,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 160,
+"roleId": 1,
+"self": true,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 160,
+"roleId": 2,
+"self": true,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 161,
+"roleId": 1,
+"self": true,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 161,
+"roleId": 3,
+"self": true,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 162,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": false
+},
+{
+"dgId": 162,
+"roleId": 3,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": false
+},
+{
+"dgId": 162,
+"roleId": 2,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": false
+},
+{
+"dgId": 163,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 163,
+"roleId": 2,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 164,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": false
+},
+{
+"dgId": 164,
+"roleId": 2,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": false
+},
+{
+"dgId": 164,
+"roleId": 3,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": false
+},
+{
+"dgId": 165,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 165,
+"roleId": 2,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 166,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 166,
+"roleId": 4,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 167,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 167,
+"roleId": 2,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 168,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": false,
+"d": false
+},
+{
+"dgId": 168,
+"roleId": 4,
+"self": false,
+"r": true,
+"c": true,
+"u": false,
+"d": false
+},
+{
+"dgId": 169,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": false
+},
+{
+"dgId": 169,
+"roleId": 3,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": false
+},
+{
+"dgId": 170,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 170,
+"roleId": 3,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 171,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 171,
+"roleId": 2,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 172,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 172,
+"roleId": 4,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 172,
+"roleId": 3,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 173,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 173,
+"roleId": 4,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 173,
+"roleId": 3,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 174,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 174,
+"roleId": 4,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 175,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 176,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 176,
+"roleId": 2,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 177,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 177,
+"roleId": 2,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 178,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 178,
+"roleId": 2,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 179,
+"roleId": 1,
+"self": true,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 179,
+"roleId": 2,
+"self": true,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 180,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 180,
+"roleId": 1,
+"self": true,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 180,
+"roleId": 3,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 180,
+"roleId": 3,
+"self": true,
+"r": false,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 181,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 181,
+"roleId": 2,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 182,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 182,
+"roleId": 2,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 183,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 183,
+"roleId": 2,
+"self": false,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 184,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 184,
+"roleId": 2,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 185,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 185,
+"roleId": 2,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 186,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 186,
+"roleId": 1,
+"self": true,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 186,
+"roleId": 3,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 186,
+"roleId": 3,
+"self": true,
+"r": false,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 187,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": true
+},
+{
+"dgId": 188,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 189,
+"roleId": 1,
+"self": true,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 189,
+"roleId": 2,
+"self": true,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 190,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 190,
+"roleId": 4,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 191,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 192,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 51,
+"roleId": 1,
+"self": true,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 50,
+"roleId": 1,
+"self": true,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 50,
+"roleId": 3,
+"self": true,
+"r": false,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 193,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 194,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 195,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 196,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 196,
+"roleId": 2,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 197,
+"roleId": 1,
+"self": true,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 197,
+"roleId": 2,
+"self": true,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 198,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 198,
+"roleId": 2,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 199,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 199,
+"roleId": 2,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 200,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 200,
+"roleId": 3,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 201,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 202,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 202,
+"roleId": 2,
+"self": true,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 203,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 203,
+"roleId": 3,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 203,
+"roleId": 2,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 204,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 204,
+"roleId": 3,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 204,
+"roleId": 2,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 205,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 205,
+"roleId": 3,
+"self": false,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 205,
+"roleId": 2,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 206,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 206,
+"roleId": 3,
+"self": false,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 206,
+"roleId": 2,
+"self": false,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 207,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 207,
+"roleId": 3,
+"self": false,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 207,
+"roleId": 2,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 208,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 208,
+"roleId": 6,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 208,
+"roleId": 5,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 209,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 210,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 210,
+"roleId": 6,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 210,
+"roleId": 5,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 211,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 211,
+"roleId": 6,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 211,
+"roleId": 5,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 212,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 212,
+"roleId": 6,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 212,
+"roleId": 5,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 213,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 213,
+"roleId": 6,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 213,
+"roleId": 5,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 214,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 214,
+"roleId": 6,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 214,
+"roleId": 5,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 215,
+"roleId": 1,
+"self": false,
+"r": false,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 215,
+"roleId": 6,
+"self": false,
+"r": false,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 216,
+"roleId": 1,
+"self": false,
+"r": false,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 216,
+"roleId": 6,
+"self": false,
+"r": false,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 217,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": false
+},
+{
+"dgId": 217,
+"roleId": 6,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": false
+},
+{
+"dgId": 217,
+"roleId": 5,
+"self": false,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 218,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 218,
+"roleId": 6,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 218,
+"roleId": 5,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 219,
+"roleId": 1,
+"self": false,
+"r": false,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 219,
+"roleId": 6,
+"self": false,
+"r": false,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 219,
+"roleId": 5,
+"self": false,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 220,
+"roleId": 1,
+"self": false,
+"r": false,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 220,
+"roleId": 6,
+"self": false,
+"r": false,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 220,
+"roleId": 5,
+"self": false,
+"r": false,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 221,
+"roleId": 1,
+"self": false,
+"r": false,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 221,
+"roleId": 6,
+"self": false,
+"r": false,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 222,
+"roleId": 1,
+"self": false,
+"r": false,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 222,
+"roleId": 6,
+"self": false,
+"r": false,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 223,
+"roleId": 1,
+"self": false,
+"r": false,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 223,
+"roleId": 6,
+"self": false,
+"r": false,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 224,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 224,
+"roleId": 6,
+"self": false,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 224,
+"roleId": 5,
+"self": false,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 225,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 225,
+"roleId": 2,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 226,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": true,
+"d": true
+},
+{
+"dgId": 227,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 228,
+"roleId": 1,
+"self": false,
+"r": false,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 229,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 230,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 230,
+"roleId": 2,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 231,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": true,
+"d": true
+},
+{
+"dgId": 232,
+"roleId": 1,
+"self": false,
+"r": false,
+"c": true,
+"u": false,
+"d": false
+},
+{
+"dgId": 233,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": true
+},
+{
+"dgId": 234,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 234,
+"roleId": 1,
+"self": true,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 234,
+"roleId": 2,
+"self": true,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 71,
+"roleId": 5,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 71,
+"roleId": 6,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 235,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 235,
+"roleId": 2,
+"self": true,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 236,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 237,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 238,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 238,
+"roleId": 2,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 239,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 239,
+"roleId": 2,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 240,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 240,
+"roleId": 2,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 241,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 242,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 243,
+"roleId": 1,
+"self": false,
+"r": false,
+"c": true,
+"u": false,
+"d": false
+},
+{
+"dgId": 244,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": false,
+"d": false
+},
+{
+"dgId": 245,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 246,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 247,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 247,
+"roleId": 2,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 248,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 248,
+"roleId": 2,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 249,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 250,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 250,
+"roleId": 2,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 251,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 251,
+"roleId": 2,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 252,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 252,
+"roleId": 2,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 253,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 253,
+"roleId": 2,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 254,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 254,
+"roleId": 2,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 255,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": false,
+"d": true
+},
+{
+"dgId": 255,
+"roleId": 2,
+"self": false,
+"r": true,
+"c": true,
+"u": false,
+"d": true
+},
+{
+"dgId": 256,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": false,
+"d": true
+},
+{
+"dgId": 256,
+"roleId": 2,
+"self": false,
+"r": true,
+"c": true,
+"u": false,
+"d": true
+},
+{
+"dgId": 257,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 257,
+"roleId": 2,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 258,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 258,
+"roleId": 2,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 259,
+"roleId": 1,
+"self": false,
+"r": false,
+"c": false,
+"u": false,
+"d": true
+},
+{
+"dgId": 259,
+"roleId": 1,
+"self": true,
+"r": false,
+"c": false,
+"u": true,
+"d": true
+},
+{
+"dgId": 259,
+"roleId": 2,
+"self": false,
+"r": false,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 259,
+"roleId": 2,
+"self": true,
+"r": false,
+"c": false,
+"u": true,
+"d": true
+},
+{
+"dgId": 260,
+"roleId": 1,
+"self": false,
+"r": false,
+"c": false,
+"u": false,
+"d": true
+},
+{
+"dgId": 260,
+"roleId": 1,
+"self": true,
+"r": false,
+"c": false,
+"u": true,
+"d": true
+},
+{
+"dgId": 260,
+"roleId": 2,
+"self": false,
+"r": false,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 260,
+"roleId": 2,
+"self": true,
+"r": false,
+"c": false,
+"u": true,
+"d": true
+},
+{
+"dgId": 261,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 261,
+"roleId": 2,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 262,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 262,
+"roleId": 2,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 263,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 263,
+"roleId": 2,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 264,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 264,
+"roleId": 2,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 175,
+"roleId": 2,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 154,
+"roleId": 2,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 122,
+"roleId": 2,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 265,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 265,
+"roleId": 2,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 266,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 266,
+"roleId": 2,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 267,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": false,
+"d": false
+},
+{
+"dgId": 267,
+"roleId": 2,
+"self": false,
+"r": true,
+"c": true,
+"u": false,
+"d": false
+},
+{
+"dgId": 268,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": false,
+"d": false
+},
+{
+"dgId": 268,
+"roleId": 2,
+"self": false,
+"r": false,
+"c": true,
+"u": false,
+"d": false
+},
+{
+"dgId": 268,
+"roleId": 3,
+"self": false,
+"r": true,
+"c": true,
+"u": false,
+"d": false
+},
+{
+"dgId": 269,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 269,
+"roleId": 2,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 270,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 270,
+"roleId": 2,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 271,
+"roleId": 1,
+"self": false,
+"r": false,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 271,
+"roleId": 2,
+"self": false,
+"r": false,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 272,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 272,
+"roleId": 2,
+"self": false,
+"r": false,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 273,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 273,
+"roleId": 2,
+"self": false,
+"r": false,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 274,
+"roleId": 1,
+"self": false,
+"r": false,
+"c": true,
+"u": false,
+"d": false
+},
+{
+"dgId": 274,
+"roleId": 2,
+"self": false,
+"r": false,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 275,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 275,
+"roleId": 2,
+"self": false,
+"r": false,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 276,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 276,
+"roleId": 2,
+"self": false,
+"r": false,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 277,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 277,
+"roleId": 2,
+"self": false,
+"r": true,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 278,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": false,
+"u": true,
+"d": false
+},
+{
+"dgId": 278,
+"roleId": 2,
+"self": false,
+"r": false,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 279,
+"roleId": 1,
+"self": false,
+"r": true,
+"c": true,
+"u": true,
+"d": true
+},
+{
+"dgId": 279,
+"roleId": 2,
+"self": false,
+"r": false,
+"c": false,
+"u": false,
+"d": false
+},
+{
+"dgId": 280,
+"roleId": 1,
+"self": false,
+"r": false,
+"c": true,
+"u": false,
+"d": false
+},
+{
+"dgId": 280,
+"roleId": 2,
+"self": false,
+"r": false,
+"c": false,
+"u": false,
+"d": false
+}
+],
+"apiPermissions": [
+{
+"apiName": "OrangeHRM\\Core\\Api\\Rest\\DataGroupAPI",
+"dgId": 65
+},
+{
+"apiName": "OrangeHRM\\Core\\Api\\Rest\\AboutOrganizationAPI",
+"dgId": 66
+},
+{
+"apiName": "OrangeHRM\\Admin\\Api\\EducationAPI",
+"dgId": 67
+},
+{
+"apiName": "OrangeHRM\\Admin\\Api\\EmploymentStatusAPI",
+"dgId": 68
+},
+{
+"apiName": "OrangeHRM\\Admin\\Api\\JobCategoryAPI",
+"dgId": 69
+},
+{
+"apiName": "OrangeHRM\\Admin\\Api\\JobSpecificationAPI",
+"dgId": 70
+},
+{
+"apiName": "OrangeHRM\\Admin\\Api\\JobTitleAPI",
+"dgId": 71
+},
+{
+"apiName": "OrangeHRM\\Admin\\Api\\LanguageAPI",
+"dgId": 72
+},
+{
+"apiName": "OrangeHRM\\Admin\\Api\\LicenseAPI",
+"dgId": 73
+},
+{
+"apiName": "OrangeHRM\\Admin\\Api\\MembershipAPI",
+"dgId": 74
+},
+{
+"apiName": "OrangeHRM\\Admin\\Api\\NationalityAPI",
+"dgId": 75
+},
+{
+"apiName": "OrangeHRM\\Admin\\Api\\OrganizationAPI",
+"dgId": 76
+},
+{
+"apiName": "OrangeHRM\\Admin\\Api\\PayGradeCurrencyAPI",
+"dgId": 77
+},
+{
+"apiName": "OrangeHRM\\Admin\\Api\\PayGradeAllowedCurrencyAPI",
+"dgId": 78
+},
+{
+"apiName": "OrangeHRM\\Admin\\Api\\SkillAPI",
+"dgId": 79
+},
+{
+"apiName": "OrangeHRM\\Admin\\Api\\SubunitAPI",
+"dgId": 80
+},
+{
+"apiName": "OrangeHRM\\Admin\\Api\\UserAPI",
+"dgId": 81
+},
+{
+"apiName": "OrangeHRM\\Admin\\Api\\EmailConfigurationAPI",
+"dgId": 82
+},
+{
+"apiName": "OrangeHRM\\OAuth\\Api\\OAuthClientAPI",
+"dgId": 83
+},
+{
+"apiName": "OrangeHRM\\Admin\\Api\\LocationAPI",
+"dgId": 84
+},
+{
+"apiName": "OrangeHRM\\Admin\\Api\\PayGradeAPI",
+"dgId": 85
+},
+{
+"apiName": "OrangeHRM\\Admin\\Api\\ModulesAPI",
+"dgId": 86
+},
+{
+"apiName": "OrangeHRM\\Admin\\Api\\WorkShiftAPI",
+"dgId": 87
+},
+{
+"apiName": "OrangeHRM\\Admin\\Api\\WorkShiftEmployeeAPI",
+"dgId": 88
+},
+{
+"apiName": "OrangeHRM\\Admin\\Api\\EmailSubscriptionAPI",
+"dgId": 89
+},
+{
+"apiName": "OrangeHRM\\Admin\\Api\\EmailSubscriberAPI",
+"dgId": 90
+},
+{
+"apiName": "OrangeHRM\\Admin\\Api\\ValidationUserNameAPI",
+"dgId": 91
+},
+{
+"apiName": "OrangeHRM\\Pim\\Api\\CustomFieldAPI",
+"dgId": 92
+},
+{
+"apiName": "OrangeHRM\\Pim\\Api\\OptionalFieldAPI",
+"dgId": 93
+},
+{
+"apiName": "OrangeHRM\\Pim\\Api\\ReportingMethodConfigurationAPI",
+"dgId": 94
+},
+{
+"apiName": "OrangeHRM\\Pim\\Api\\TerminationReasonConfigurationAPI",
+"dgId": 95
+},
+{
+"apiName": "OrangeHRM\\Pim\\Api\\EmployeeAPI",
+"dgId": 96
+},
+{
+"apiName": "OrangeHRM\\Pim\\Api\\EmpEmergencyContactAPI",
+"dgId": 97
+},
+{
+"apiName": "OrangeHRM\\Pim\\Api\\EmployeeContactDetailsAPI",
+"dgId": 98
+},
+{
+"apiName": "OrangeHRM\\Pim\\Api\\EmployeeDependentAPI",
+"dgId": 99
+},
+{
+"apiName": "OrangeHRM\\Pim\\Api\\EmployeeEducationAPI",
+"dgId": 100
+},
+{
+"apiName": "OrangeHRM\\Pim\\Api\\EmployeeImmigrationRecordAPI",
+"dgId": 101
+},
+{
+"apiName": "OrangeHRM\\Pim\\Api\\EmployeeJobDetailAPI",
+"dgId": 102
+},
+{
+"apiName": "OrangeHRM\\Pim\\Api\\EmployeeLanguageAPI",
+"dgId": 103
+},
+{
+"apiName": "OrangeHRM\\Pim\\Api\\EmployeeLicenseAPI",
+"dgId": 104
+},
+{
+"apiName": "OrangeHRM\\Pim\\Api\\EmployeePersonalDetailAPI",
+"dgId": 105
+},
+{
+"apiName": "OrangeHRM\\Pim\\Api\\EmployeePictureAPI",
+"dgId": 106
+},
+{
+"apiName": "OrangeHRM\\Pim\\Api\\EmployeeSalaryComponentAPI",
+"dgId": 107
+},
+{
+"apiName": "OrangeHRM\\Pim\\Api\\EmployeeSkillAPI",
+"dgId": 108
+},
+{
+"apiName": "OrangeHRM\\Pim\\Api\\EmployeeTerminationAPI",
+"dgId": 109
+},
+{
+"apiName": "OrangeHRM\\Pim\\Api\\EmployeeWorkExperienceAPI",
+"dgId": 110
+},
+{
+"apiName": "OrangeHRM\\Pim\\Api\\EmploymentContractAPI",
+"dgId": 111
+},
+{
+"apiName": "OrangeHRM\\Pim\\Api\\EmployeeAttachmentAPI",
+"dgId": 112
+},
+{
+"apiName": "OrangeHRM\\Pim\\Api\\EmployeeCustomFieldAPI",
+"dgId": 113
+},
+{
+"apiName": "OrangeHRM\\Pim\\Api\\EmployeeAllowedLanguageAPI",
+"dgId": 114
+},
+{
+"apiName": "OrangeHRM\\Pim\\Api\\EmployeeAllowedLicenseAPI",
+"dgId": 115
+},
+{
+"apiName": "OrangeHRM\\Pim\\Api\\EmployeeAllowedSkillAPI",
+"dgId": 116
+},
+{
+"apiName": "OrangeHRM\\Pim\\Api\\EmployeeSupervisorAPI",
+"dgId": 117
+},
+{
+"apiName": "OrangeHRM\\Pim\\Api\\EmployeeSubordinateAPI",
+"dgId": 118
+},
+{
+"apiName": "OrangeHRM\\Pim\\Api\\EmployeeAllowedReportToEmployeeAPI",
+"dgId": 119
+},
+{
+"apiName": "OrangeHRM\\Pim\\Api\\EmployeeMembershipAPI",
+"dgId": 120
+},
+{
+"apiName": "OrangeHRM\\Pim\\Api\\EmpUsTaxExemptionAPI",
+"dgId": 121
+},
+{
+"apiName": "OrangeHRM\\Pim\\Api\\EmployeeWorkShiftAPI",
+"dgId": 122
+},
+{
+"apiName": "OrangeHRM\\Pim\\Api\\EmployeeCountAPI",
+"dgId": 123
+},
+{
+"apiName": "OrangeHRM\\Pim\\Api\\EmployeeCSVImportAPI",
+"dgId": 124
+},
+{
+"apiName": "OrangeHRM\\Pim\\Api\\PimDefinedReportAPI",
+"dgId": 125
+},
+{
+"apiName": "OrangeHRM\\Pim\\Api\\PimReportAPI",
+"dgId": 126
+},
+{
+"apiName": "OrangeHRM\\Pim\\Api\\PimReportDataAPI",
+"dgId": 127
+},
+{
+"apiName": "OrangeHRM\\Pim\\Api\\UpdatePasswordAPI",
+"dgId": 128
+},
+{
+"apiName": "OrangeHRM\\Pim\\Api\\ValidationEmployeeEmailAPI",
+"dgId": 129
+},
+{
+"apiName": "OrangeHRM\\Leave\\Api\\HolidayAPI",
+"dgId": 130
+},
+{
+"apiName": "OrangeHRM\\Leave\\Api\\WorkWeekAPI",
+"dgId": 131
+},
+{
+"apiName": "OrangeHRM\\Leave\\Api\\EligibleLeaveTypeAPI",
+"dgId": 132
+},
+{
+"apiName": "OrangeHRM\\Leave\\Api\\LeaveTypeAPI",
+"dgId": 133
+},
+{
+"apiName": "OrangeHRM\\Leave\\Api\\LeavePeriodAPI",
+"dgId": 134
+},
+{
+"apiName": "OrangeHRM\\Leave\\Api\\MyLeaveRequestAPI",
+"dgId": 135
+},
+{
+"apiName": "OrangeHRM\\Leave\\Api\\EmployeeLeaveRequestAPI",
+"dgId": 136
+},
+{
+"apiName": "OrangeHRM\\Leave\\Api\\EmployeeBulkLeaveRequestAPI",
+"dgId": 137
+},
+{
+"apiName": "OrangeHRM\\Leave\\Api\\LeaveEntitlementAPI",
+"dgId": 138
+},
+{
+"apiName": "OrangeHRM\\Leave\\Api\\LeaveBalanceAPI",
+"dgId": 139
+},
+{
+"apiName": "OrangeHRM\\Leave\\Api\\EmployeeLeaveEntitlementAPI",
+"dgId": 140
+},
+{
+"apiName": "OrangeHRM\\Leave\\Api\\ValidationLeaveEntitlementValueAPI",
+"dgId": 141
+},
+{
+"apiName": "OrangeHRM\\Leave\\Api\\LeaveOverlapAPI",
+"dgId": 142
+},
+{
+"apiName": "OrangeHRM\\Leave\\Api\\LeaveRequestCommentAPI",
+"dgId": 143
+},
+{
+"apiName": "OrangeHRM\\Leave\\Api\\LeaveCommentAPI",
+"dgId": 144
+},
+{
+"apiName": "OrangeHRM\\Leave\\Api\\LeaveAPI",
+"dgId": 145
+},
+{
+"apiName": "OrangeHRM\\Leave\\Api\\BulkLeaveAPI",
+"dgId": 146
+},
+{
+"apiName": "OrangeHRM\\Leave\\Api\\LeaveReportAPI",
+"dgId": 147
+},
+{
+"apiName": "OrangeHRM\\Leave\\Api\\LeaveReportDataAPI",
+"dgId": 148
+},
+{
+"apiName": "OrangeHRM\\Time\\Api\\TimeConfigPeriodAPI",
+"dgId": 154
+},
+{
+"apiName": "OrangeHRM\\Time\\Api\\CustomerAPI",
+"dgId": 155
+},
+{
+"apiName": "OrangeHRM\\Time\\Api\\ValidationCustomerNameAPI",
+"dgId": 156
+},
+{
+"apiName": "OrangeHRM\\Time\\Api\\ProjectActivityAPI",
+"dgId": 157
+},
+{
+"apiName": "OrangeHRM\\Time\\Api\\ProjectAPI",
+"dgId": 158
+},
+{
+"apiName": "OrangeHRM\\Time\\Api\\ValidateProjectNameAPI",
+"dgId": 159
+},
+{
+"apiName": "OrangeHRM\\Time\\Api\\MyTimesheetItemAPI",
+"dgId": 160
+},
+{
+"apiName": "OrangeHRM\\Time\\Api\\EmployeeTimesheetItemAPI",
+"dgId": 161
+},
+{
+"apiName": "OrangeHRM\\Time\\Api\\MyTimesheetAPI",
+"dgId": 162
+},
+{
+"apiName": "OrangeHRM\\Time\\Api\\TimesheetActionLogAPI",
+"dgId": 163
+},
+{
+"apiName": "OrangeHRM\\Time\\Api\\TimesheetCommentAPI",
+"dgId": 164
+},
+{
+"apiName": "OrangeHRM\\Time\\Api\\TimesheetTimeFormatAPI",
+"dgId": 165
+},
+{
+"apiName": "OrangeHRM\\Time\\Api\\ValidationProjectActivityNameAPI",
+"dgId": 166
+},
+{
+"apiName": "OrangeHRM\\Time\\Api\\TimesheetProjectActivityUniqueValidationAPI",
+"dgId": 167
+},
+{
+"apiName": "OrangeHRM\\Time\\Api\\CopyProjectActivityAPI",
+"dgId": 168
+},
+{
+"apiName": "OrangeHRM\\Time\\Api\\EmployeeTimesheetAPI",
+"dgId": 169
+},
+{
+"apiName": "OrangeHRM\\Time\\Api\\EmployeeTimesheetListAPI",
+"dgId": 170
+},
+{
+"apiName": "OrangeHRM\\Time\\Api\\DefaultTimesheetAPI",
+"dgId": 171
+},
+{
+"apiName": "OrangeHRM\\Time\\Api\\TimeReportAPI",
+"dgId": 172
+},
+{
+"apiName": "OrangeHRM\\Time\\Api\\TimeReportDataAPI",
+"dgId": 173
+},
+{
+"apiName": "OrangeHRM\\Time\\Api\\ProjectAdminAPI",
+"dgId": 174
+},
+{
+"apiName": "OrangeHRM\\Attendance\\Api\\AttendanceConfigurationAPI",
+"dgId": 175
+},
+{
+"apiName": "OrangeHRM\\Attendance\\Api\\EmployeeLatestAttendanceRecordAPI",
+"dgId": 176
+},
+{
+"apiName": "OrangeHRM\\Attendance\\Api\\AttendancePunchInRecordOverlapAPI",
+"dgId": 177
+},
+{
+"apiName": "OrangeHRM\\Attendance\\Api\\AttendancePunchOutRecordOverlapAPI",
+"dgId": 178
+},
+{
+"apiName": "OrangeHRM\\Attendance\\Api\\MyAttendanceRecordAPI",
+"dgId": 179
+},
+{
+"apiName": "OrangeHRM\\Attendance\\Api\\EmployeeAttendanceRecordAPI",
+"dgId": 180
+},
+{
+"apiName": "OrangeHRM\\Attendance\\Api\\TimezonesAPI",
+"dgId": 181
+},
+{
+"apiName": "OrangeHRM\\Attendance\\Api\\CurrentDateTimeAPI",
+"dgId": 182
+},
+{
+"apiName": "OrangeHRM\\Attendance\\Api\\AttendanceRecordAPI",
+"dgId": 183
+},
+{
+"apiName": "OrangeHRM\\Attendance\\Api\\AttendanceEditPunchInRecordOverlapAPI",
+"dgId": 184
+},
+{
+"apiName": "OrangeHRM\\Attendance\\Api\\AttendanceEditPunchOutRecordOverlapAPI",
+"dgId": 185
+},
+{
+"apiName": "OrangeHRM\\Attendance\\Api\\EmployeeAttendanceSummaryAPI",
+"dgId": 186
+},
+{
+"apiName": "OrangeHRM\\Maintenance\\Api\\PurgeEmployeeAPI",
+"dgId": 187
+},
+{
+"apiName": "OrangeHRM\\Admin\\Api\\LocalizationAPI",
+"dgId": 188
+},
+{
+"apiName": "OrangeHRM\\Pim\\Api\\ValidationEmployeeOtherEmailAPI",
+"dgId": 189
+},
+{
+"apiName": "OrangeHRM\\Performance\\Api\\KpiAPI",
+"dgId": 193
+},
+{
+"apiName": "OrangeHRM\\Performance\\Api\\ReviewEmployeeSupervisorAPI",
+"dgId": 194
+},
+{
+"apiName": "OrangeHRM\\Performance\\Api\\PerformanceTrackerAPI",
+"dgId": 195
+},
+{
+"apiName": "OrangeHRM\\Performance\\Api\\PerformanceTrackerReviewerAPI",
+"dgId": 196
+},
+{
+"apiName": "OrangeHRM\\Performance\\Api\\MyTrackerAPI",
+"dgId": 197
+},
+{
+"apiName": "OrangeHRM\\Performance\\Api\\MyReviewAPI",
+"dgId": 198
+},
+{
+"apiName": "OrangeHRM\\Performance\\Api\\EmployeeTrackerAPI",
+"dgId": 199
+},
+{
+"apiName": "OrangeHRM\\Performance\\Api\\ReviewListAPI",
+"dgId": 200
+},
+{
+"apiName": "OrangeHRM\\Performance\\Api\\PerformanceReviewAPI",
+"dgId": 201
+},
+{
+"apiName": "OrangeHRM\\Performance\\Api\\PerformanceTrackerLogAPI",
+"dgId": 202
+},
+{
+"apiName": "OrangeHRM\\Performance\\Api\\ReviewKpiAPI",
+"dgId": 203
+},
+{
+"apiName": "OrangeHRM\\Performance\\Api\\PerformanceReviewAllowedActionsAPI",
+"dgId": 204
+},
+{
+"apiName": "OrangeHRM\\Performance\\Api\\SupervisorEvaluationAPI",
+"dgId": 205
+},
+{
+"apiName": "OrangeHRM\\Performance\\Api\\EmployeeEvaluationAPI",
+"dgId": 206
+},
+{
+"apiName": "OrangeHRM\\Performance\\Api\\PerformanceReviewFinalEvaluationAPI",
+"dgId": 207
+},
+{
+"apiName": "OrangeHRM\\Recruitment\\Api\\VacancyAPI",
+"dgId": 208
+},
+{
+"apiName": "OrangeHRM\\Recruitment\\Api\\VacancyAttachmentAPI",
+"dgId": 209
+},
+{
+"apiName": "OrangeHRM\\Recruitment\\Api\\CandidateAPI",
+"dgId": 210
+},
+{
+"apiName": "OrangeHRM\\Recruitment\\Api\\CandidateAttachmentAPI",
+"dgId": 211
+},
+{
+"apiName": "OrangeHRM\\Recruitment\\Api\\CandidateStatusAPI",
+"dgId": 212
+},
+{
+"apiName": "OrangeHRM\\Recruitment\\Api\\HiringManagerAPI",
+"dgId": 213
+},
+{
+"apiName": "OrangeHRM\\Recruitment\\Api\\CandidateAllowedActionAPI",
+"dgId": 214
+},
+{
+"apiName": "OrangeHRM\\Recruitment\\Api\\CandidateRejectionAPI",
+"dgId": 215
+},
+{
+"apiName": "OrangeHRM\\Recruitment\\Api\\CandidateShortlistingAPI",
+"dgId": 216
+},
+{
+"apiName": "OrangeHRM\\Recruitment\\Api\\CandidateInterviewSchedulingAPI",
+"dgId": 217
+},
+{
+"apiName": "OrangeHRM\\Recruitment\\Api\\InterviewAttachmentAPI",
+"dgId": 218
+},
+{
+"apiName": "OrangeHRM\\Recruitment\\Api\\CandidateMarkingInterviewPassAPI",
+"dgId": 219
+},
+{
+"apiName": "OrangeHRM\\Recruitment\\Api\\CandidateMarkingInterviewFailAPI",
+"dgId": 220
+},
+{
+"apiName": "OrangeHRM\\Recruitment\\Api\\CandidateJobOfferingAPI",
+"dgId": 221
+},
+{
+"apiName": "OrangeHRM\\Recruitment\\Api\\CandidateOfferDecliningAPI",
+"dgId": 222
+},
+{
+"apiName": "OrangeHRM\\Recruitment\\Api\\CandidateHiringAPI",
+"dgId": 223
+},
+{
+"apiName": "OrangeHRM\\Recruitment\\Api\\CandidateHistoryAPI",
+"dgId": 224
+},
+{
+"apiName": "OrangeHRM\\Recruitment\\Api\\EmployeeListAPI",
+"dgId": 225
+},
+{
+"apiName": "OrangeHRM\\Admin\\Api\\I18NLanguageAPI",
+"dgId": 226
+},
+{
+"apiName": "OrangeHRM\\Admin\\Api\\I18NTranslationAPI",
+"dgId": 227
+},
+{
+"apiName": "OrangeHRM\\Admin\\Api\\I18NTranslationBulkAPI",
+"dgId": 228
+},
+{
+"apiName": "OrangeHRM\\Admin\\Api\\I18NGroupAPI",
+"dgId": 229
+},
+{
+"apiName": "OrangeHRM\\CorporateDirectory\\Api\\EmployeeDirectoryAPI",
+"dgId": 230
+},
+{
+"apiName": "OrangeHRM\\CorporateBranding\\Api\\ThemeAPI",
+"dgId": 231
+},
+{
+"apiName": "OrangeHRM\\CorporateBranding\\Api\\PreviewThemeAPI",
+"dgId": 232
+},
+{
+"apiName": "OrangeHRM\\Maintenance\\Api\\PurgeCandidateAPI",
+"dgId": 233
+},
+{
+"apiName": "OrangeHRM\\Dashboard\\Api\\EmployeeOnLeaveAPI",
+"dgId": 235
+},
+{
+"apiName": "OrangeHRM\\Dashboard\\Api\\EmployeeDistributionBySubunitAPI",
+"dgId": 236
+},
+{
+"apiName": "OrangeHRM\\Dashboard\\Api\\EmployeeDistributionByLocationAPI",
+"dgId": 237
+},
+{
+"apiName": "OrangeHRM\\Dashboard\\Api\\QuickLaunchAPI",
+"dgId": 238
+},
+{
+"apiName": "OrangeHRM\\Dashboard\\Api\\EmployeeTimeAtWorkAPI",
+"dgId": 239
+},
+{
+"apiName": "OrangeHRM\\Dashboard\\Api\\EmployeeActionSummaryAPI",
+"dgId": 240
+},
+{
+"apiName": "OrangeHRM\\Dashboard\\Api\\EmployeeOnLeaveTodayConfigAPI",
+"dgId": 241
+},
+{
+"apiName": "OrangeHRM\\LDAP\\Api\\LDAPConfigAPI",
+"dgId": 242
+},
+{
+"apiName": "OrangeHRM\\LDAP\\Api\\LDAPTestConnectionAPI",
+"dgId": 243
+},
+{
+"apiName": "OrangeHRM\\LDAP\\Api\\LDAPUserSyncAPI",
+"dgId": 244
+},
+{
+"apiName": "OrangeHRM\\Buzz\\Api\\EmployeeAnniversaryAPI",
+"dgId": 250
+},
+{
+"apiName": "OrangeHRM\\Buzz\\Api\\BuzzFeedAPI",
+"dgId": 251
+},
+{
+"apiName": "OrangeHRM\\Buzz\\Api\\BuzzPostAPI",
+"dgId": 252
+},
+{
+"apiName": "OrangeHRM\\Buzz\\Api\\BuzzShareAPI",
+"dgId": 253
+},
+{
+"apiName": "OrangeHRM\\Buzz\\Api\\BuzzCommentAPI",
+"dgId": 254
+},
+{
+"apiName": "OrangeHRM\\Buzz\\Api\\BuzzLikeOnShareAPI",
+"dgId": 255
+},
+{
+"apiName": "OrangeHRM\\Buzz\\Api\\BuzzLikeOnCommentAPI",
+"dgId": 256
+},
+{
+"apiName": "OrangeHRM\\Buzz\\Api\\BuzzVideoURLValidationAPI",
+"dgId": 257
+},
+{
+"apiName": "OrangeHRM\\Buzz\\Api\\BuzzPostShareAPI",
+"dgId": 258
+},
+{
+"apiName": "OrangeHRM\\Pim\\Api\\MyInfoAPI",
+"dgId": 261
+},
+{
+"apiName": "OrangeHRM\\Mobile\\Api\\MenuItemAPI",
+"dgId": 262
+},
+{
+"apiName": "OrangeHRM\\Leave\\Api\\EmployeeLeaveAPI",
+"dgId": 263
+},
+{
+"apiName": "OrangeHRM\\Leave\\Api\\EmployeeLeaveBalanceAPI",
+"dgId": 264
+},
+{
+"apiName": "OrangeHRM\\Claim\\Api\\ClaimEventAPI",
+"dgId": 265
+},
+{
+"apiName": "OrangeHRM\\Claim\\Api\\ClaimExpenseTypeAPI",
+"dgId": 266
+},
+{
+"apiName": "OrangeHRM\\Claim\\Api\\MyClaimRequestAPI",
+"dgId": 267
+},
+{
+"apiName": "OrangeHRM\\Claim\\Api\\EmployeeClaimRequestAPI",
+"dgId": 268
+},
+{
+"apiName": "OrangeHRM\\Claim\\Api\\ClaimExpenseAPI",
+"dgId": 269
+},
+{
+"apiName": "OrangeHRM\\Claim\\Api\\ClaimAttachmentAPI",
+"dgId": 270
+},
+{
+"apiName": "OrangeHRM\\Claim\\Api\\ClaimRequestActionAPI",
+"dgId": 271
+},
+{
+"apiName": "OrangeHRM\\Core\\Api\\Rest\\ValidationUniqueAPI",
+"dgId": 272
+},
+{
+"apiName": "OrangeHRM\\OpenidAuthentication\\Api\\ProviderAPI",
+"dgId": 273
+},
+{
+"apiName": "OrangeHRM\\Admin\\Api\\I18NTranslationImportAPI",
+"dgId": 274
+},
+{
+"apiName": "OrangeHRM\\Admin\\Api\\I18NTranslationValidationAPI",
+"dgId": 275
+},
+{
+"apiName": "OrangeHRM\\Admin\\Api\\I18NImportErrorAPI",
+"dgId": 276
+},
+{
+"apiName": "OrangeHRM\\WorkspaceNotifications\\Api\\WorkspaceNotificationConfigAPI",
+"dgId": 278
+},
+{
+"apiName": "OrangeHRM\\WorkspaceNotifications\\Api\\WorkspaceNotificationRegistrationAPI",
+"dgId": 279
+},
+{
+"apiName": "OrangeHRM\\WorkspaceNotifications\\Api\\WorkspaceNotificationTestWebhookAPI",
+"dgId": 280
+}
+]
+}

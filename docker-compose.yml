@@ -1,0 +1,16 @@
+# MySQL 8 dengan skema + seed OrangeHRM. Skrip di /docker-entrypoint-initdb.d dijalankan berurutan SEKALI saat volume baru dibuat.
+# Untuk mengulang dari nol: docker compose down -v
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: ohrm_root
+      MYSQL_DATABASE: ohrm
+    ports: ["3306:3306"]
+    volumes:
+      - ./db/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./db/seed/01_authorization.sql:/docker-entrypoint-initdb.d/02-authorization.sql:ro
+      - ./db/seed/02_reference.sql:/docker-entrypoint-initdb.d/03-reference.sql:ro
+      - ohrm_data:/var/lib/mysql
+volumes:
+  ohrm_data:

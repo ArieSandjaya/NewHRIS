@@ -1,0 +1,9 @@
+{
+  "_comment": "Corrections where Doctrine annotations under-specify the real primary key. Each entry was verified against installer/Migration/V3_3_3/dbscript-1.sql and later migrations.",
+  "primaryKeys": {
+    "ohrm_pay_grade_currency": ["pay_grade_id", "currency_id"],
+    "ohrm_selected_display_field": ["id", "display_field_id", "report_id"],
+    "ohrm_emp_license": ["emp_number", "license_id"],
+    "ohrm_selected_composite_display_field": ["id", "composite_display_field_id", "report_id"]
+  }
+}

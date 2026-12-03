@@ -1,0 +1,74 @@
+# Temuan dari analisis OrangeHRM 5.9.1 (untuk implementasi .NET)
+
+## 1. Semantik otorisasi (dibaca dari kode, wajib ditiru)
+Sumber: `ScreenPermissionService`, `ApiAuthorizationSubscriber`, `BasicUserRoleManager`.
+
+**Halaman (screen)** - dikunci oleh dua segmen pertama path: `/{module}/{screen}`.
+- Screen TIDAK terdaftar di `ohrm_screen` -> semua izin diberikan (terbuka untuk pengguna yang sudah login).
+- Screen terdaftar tetapi tidak ada baris untuk satu pun role pengguna -> DITOLAK.
+- Screen terdaftar -> izin = gabungan (OR) dari semua role pengguna.
+- Pengecualian: controller `PublicControllerInterface` (login dsb.) dan `auth/logout`.
+
+**API** - kunci = atribut route `_api` (nama kelas). Tanpa `_api` -> ditolak. Metode HTTP dipetakan ke
+can_read/create/update/delete; tidak ada baris izin untuk role -> ditolak.
+
+**Role dihitung, bukan satu nilai**: role dasar pengguna + `ESS` (bila punya employee, kecuali role dasar sudah ESS)
++ `ProjectAdmin` (bila admin proyek) + `Supervisor`/`HiringManager`/`Interviewer`/`Reviewer` (bila memenuhi syarat relasi).
+Izin akhir adalah OR atas seluruh role tersebut.
+
+**Flag `self`** pada `ohrm_user_role_data_group`: satu role bisa punya dua baris per data group, `self=1` (data milik sendiri)
+dan `self=0` (data orang lain). Kunci unik yang benar: `(data_group_id, user_role_id, self)`.
+
+**Observasi keamanan (tingkat rendah, dari pembacaan kode; belum dieksploitasi):** 8 route halaman admin/OAuth/help
+tidak terdaftar sebagai screen, jadi cangkang halamannya terbuka bagi semua pengguna login. API di belakangnya tetap
+dicek per-role, sehingga data tidak bocor, tetapi sebaiknya implementasi baru mendaftarkan screen-nya secara eksplisit.
+
+## 2. Seed otorisasi: apa yang dicakup (db/seed/01_authorization.sql)
+Hasil replay migrasi 3.3.3 -> 5.9.1 (17 langkah), 9 tabel:
+user_role 7, module 18, data_group 280, screen 176, user_role_screen 262, user_role_data_group 717,
+api_permission 199, workflow_state_machine 137, hs_hr_config 54.
+
+Verifikasi independen (`tools/seed/check_authz.py`):
+- 0 orphan referensi, 0 duplikat (kunci memakai `self`).
+- 199 API di route aplikasi == 199 baris `ohrm_api_permission` (0 hilang, 0 usang).
+- Kolom hasil replay == kolom entity final untuk semua 9 tabel.
+- Roundtrip: muat ulang SQL hasil ekspor -> 9/9 tabel identik dengan hasil replay.
+
+## 3. Skema: database sebagai sumber kebenaran (celah DEFAULT sudah ditutup)
+Anotasi Doctrine ternyata tidak setia pada DB. `tools/schema/derive_schema.py` memutar ulang DDL 3.3.3 + semua panggilan skema
+migrasi 4.x/5.x (0 item tak terselesaikan), lalu `merge_schema.py` menggabungkannya. Perbedaan yang ditemukan dan diterapkan
+(rincian per kolom di `build/merge_report.json` setelah build):
+- 83 kolom nullable di DB tetapi dianggap NOT NULL oleh entity; 96 kolom FK sebaliknya.
+- 41 default hanya ada di DB. Sebelumnya hanya 72 dari 751 kolom punya default.
+- 9 panjang string berbeda (mis. `ohrm_claim_request.description` 1000 vs 255: versi entity akan memotong data).
+- 31 tipe berbeda (mis. `ohrm_i18n_translate.value` TEXT vs VARCHAR(255); `ohrm_claim_request.id` INT vs BIGINT).
+- 9 kolom `UNSIGNED` (mis. `ohrm_leave_request.id`, `ohrm_leave_type.id`), yang menentukan tipe kolom FK.
+Verifikasi akhir: skema gabungan == DDL turunan untuk 923 kolom, kecuali 1 yang disengaja
+(`ohrm_claim_request.is_deleted`: DB tanpa default, entity mendeklarasikan 0; dipertahankan).
+Dua jebakan yang sempat membuat turunan saya salah, untuk diingat: (1) `ALTER ... MODIFY` tanpa NOT NULL tetap NOT NULL pada kolom PK;
+(2) auto-increment hanya sah untuk PK tunggal bertipe integer.
+
+**Kolom sensitif terenkripsi (migrasi 5.8.1, jadi STRING(512) nullable):** `hs_hr_emp_basicsalary.ebsal_basic_salary`,
+`hs_hr_employee.emp_ssn_num`, `ohrm_email_configuration.smtp_password`, `ohrm_auth_provider_extra_details.client_secret`.
+Aplikasi .NET harus mengenkripsi/mendekripsi kolom ini; jangan dibaca sebagai teks biasa.
+
+## 4. Data referensi (db/seed/02_reference.sql) dan langkah setup
+13 tabel dari `dbscript-2.sql`, tidak berubah sejak 3.3.3 (diverifikasi: tak ada migrasi yang memodifikasinya, kecuali
+`hs_hr_unique_id` yang disaring ke baris `hs_hr_employee` oleh 5.0.0): negara 239, provinsi 65, mata uang 159, kebangsaan 193,
+alasan terminasi 10, kategori pekerjaan 9, status cuti 7, tipe hak cuti 1, metode pelaporan 2, reviewer group 2, work week 1,
+subunit akar 1, unique id 1. `ohrm_datapoint_type` dihapus di 5.7.0 sehingga tidak diekspor.
+
+Data per-instans dibuat oleh wizard setup (bukan seed); `SetupService` di .NET harus melakukan urutan ini (dari `AppSetupUtility`):
+1. `ohrm_organization_gen_info` (nama organisasi, kode negara); 2. nama simpul akar `ohrm_subunit` (level 0) = nama organisasi;
+3. config `admin.localization.default_language` (bawaan `en_US`); 4. karyawan admin di `hs_hr_employee` (employee_id `0001`);
+5. user admin di `ohrm_user` (role Admin, hash bcrypt, `date_entered`); 6. `hs_hr_unique_id.last_id` untuk `hs_hr_employee` = 1;
+7. config identifier instans.
+
+## 5. Yang BELUM dicakup (keputusan sadar)
+- Menu (`ohrm_menu_item`), halaman beranda/default modul: UI baru merancang navigasinya sendiri.
+- Definisi laporan, template email, i18n berbasis DB, tema branding (`ohrm_theme`), klien OAuth mobile (`ohrm_oauth2_client`): fase 6.
+- `hs_hr_config` hanya berisi kunci yang ditranskripsi dari migrasi; sisanya dibuat setup.
+- Kandidat dibuang: modul `marketPlace` (addon mati; tabelnya di-drop di 5.5.0).
+- 36 screen tanpa route halaman (aksi legacy seperti `deleteJobTitle`): dipertahankan sampai dibuktikan tidak dipakai.
+- Tiga kolom `array` (`ohrm_mail_queue`) berisi `serialize()` PHP; disimpan LONGTEXT.
+- 19 tabel di migrasi tanpa entity: 17 sisa era 3.x, `ohrm_migration_log` (infrastruktur installer), dan satu join table yang dijadikan entity sintetis.

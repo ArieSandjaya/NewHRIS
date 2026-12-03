@@ -1,0 +1,13 @@
+# .NET
+bin/
+obj/
+.vs/
+*.user
+appsettings.Development.json
+# generated working files (recreated by tools/build_all.sh)
+build/
+__pycache__/
+*.sqlite
+# secrets / local config
+.env
+*.pfx

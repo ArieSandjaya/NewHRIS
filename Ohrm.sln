@@ -1,0 +1,39 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Ohrm.Domain", "src\Ohrm.Domain\Ohrm.Domain.csproj", "{1ADF8827-6BF6-5620-80BF-1C889F89ADCA}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Ohrm.Core", "src\Ohrm.Core\Ohrm.Core.csproj", "{6D622079-A91E-5D75-9D9C-B1C26AFF4B51}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Ohrm.Api", "src\Ohrm.Api\Ohrm.Api.csproj", "{2C462BB7-2FC1-53B7-81BA-95C7A80EED0C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Ohrm.Core.Tests", "src\Ohrm.Core.Tests\Ohrm.Core.Tests.csproj", "{06CF0857-60AE-5160-9249-4835ABE7C9B2}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{1ADF8827-6BF6-5620-80BF-1C889F89ADCA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1ADF8827-6BF6-5620-80BF-1C889F89ADCA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1ADF8827-6BF6-5620-80BF-1C889F89ADCA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1ADF8827-6BF6-5620-80BF-1C889F89ADCA}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6D622079-A91E-5D75-9D9C-B1C26AFF4B51}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6D622079-A91E-5D75-9D9C-B1C26AFF4B51}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6D622079-A91E-5D75-9D9C-B1C26AFF4B51}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6D622079-A91E-5D75-9D9C-B1C26AFF4B51}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2C462BB7-2FC1-53B7-81BA-95C7A80EED0C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2C462BB7-2FC1-53B7-81BA-95C7A80EED0C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2C462BB7-2FC1-53B7-81BA-95C7A80EED0C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2C462BB7-2FC1-53B7-81BA-95C7A80EED0C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{06CF0857-60AE-5160-9249-4835ABE7C9B2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{06CF0857-60AE-5160-9249-4835ABE7C9B2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{06CF0857-60AE-5160-9249-4835ABE7C9B2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{06CF0857-60AE-5160-9249-4835ABE7C9B2}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal
