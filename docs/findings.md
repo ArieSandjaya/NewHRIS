@@ -72,3 +72,13 @@ Data per-instans dibuat oleh wizard setup (bukan seed); `SetupService` di .NET h
 - 36 screen tanpa route halaman (aksi legacy seperti `deleteJobTitle`): dipertahankan sampai dibuktikan tidak dipakai.
 - Tiga kolom `array` (`ohrm_mail_queue`) berisi `serialize()` PHP; disimpan LONGTEXT.
 - 19 tabel di migrasi tanpa entity: 17 sisa era 3.x, `ohrm_migration_log` (infrastruktur installer), dan satu join table yang dijadikan entity sintetis.
+
+## 6. Master data Admin sisa Fase 2: yang belum diverifikasi terhadap PHP
+Service Subunit/JobTitle/User ditulis dari pembacaan kode PHP. Service di bagian ini (Nationality, Education, License, Language, Membership, Skill, Location, PayGrade, WorkShift, Organization)
+ditulis tanpa sumber PHP di tangan, dari panjang kolom skema dan pengetahuan perilaku OrangeHRM; nama API dicocokkan dengan seed. Asumsi yang perlu dicek terhadap PHP:
+- Panjang maks: nama WorkShift 50 (kolom 250), deskripsi Skill 400 (kolom longtext), nama PayGrade 60.
+- WorkShift: `hoursPerDay` dihitung server dari jam mulai/akhir (PHP menerima nilai dari klien); shift lintas tengah malam ditolak; apakah satu karyawan boleh di lebih dari satu shift belum dipastikan.
+- PayGrade currency: batas gaji 0..1.000.000.000, max >= min; rute `/pay-grades/{id}/currencies` dan `/allowed-currencies` adalah rancangan saya.
+- Location: nama unik dan tidak bisa dihapus bila punya karyawan. Organization: mengganti nama organisasi TIDAK ikut mengganti nama subunit akar.
+- Tidak ada API Admin untuk UserRole di seed; role dipilih lewat endpoint User.
+- Query generik `NamedService<T>` memakai `EF.Property`; terjemahan Pomelo belum diuji (belum ada `dotnet build`/MySQL).

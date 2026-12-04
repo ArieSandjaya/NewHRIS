@@ -37,6 +37,16 @@ builder.Services.AddScoped<SubunitService>();
 builder.Services.AddScoped<JobTitleService>();
 builder.Services.AddScoped<EmploymentStatusService>();
 builder.Services.AddScoped<JobCategoryService>();
+builder.Services.AddScoped<NationalityService>();
+builder.Services.AddScoped<EducationService>();
+builder.Services.AddScoped<LicenseService>();
+builder.Services.AddScoped<LanguageService>();
+builder.Services.AddScoped<MembershipService>();
+builder.Services.AddScoped<SkillService>();
+builder.Services.AddScoped<LocationService>();
+builder.Services.AddScoped<PayGradeService>();
+builder.Services.AddScoped<WorkShiftService>();
+builder.Services.AddScoped<OrganizationService>();
 builder.Services.AddScoped<UserService>();
 
 // ---- MVC: every endpoint passes through the API authorization gate; model errors use the standard 422 body ----------

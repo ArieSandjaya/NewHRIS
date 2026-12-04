@@ -1,7 +1,7 @@
 # OrangeHRM -> .NET 8 + MySQL
 
 Pembangunan ulang OrangeHRM 5.9.1 dengan ASP.NET Core dan MySQL. Urutan kerja mengikuti ketergantungan modul pada aplikasi asli:
-fondasi data -> platform Core -> master data/user -> PIM -> workflow -> modul bisnis. Status: **fondasi data dan platform Core selesai**,
+fondasi data -> platform Core -> master data/user -> PIM -> workflow -> modul bisnis. Status: **fondasi data, platform Core, dan master data Admin (Fase 2) selesai kecuali lampiran job specification**,
 dengan satu catatan besar: kode C# **belum pernah dikompilasi atau dijalankan** (lingkungan pembuatnya tidak punya .NET SDK/MySQL).
 
 ## Struktur
@@ -33,7 +33,9 @@ Untuk HTTP lokal tanpa TLS set `Session:SecureCookie` ke `false` (cookie `Secure
 - **Setup**: `SetupService` membuat organisasi, admin `0001`, user admin (perintah CLI di atas).
 - **Fase 2 (Admin)**: pohon organisasi `Subunit` (nested set; SQL-nya dibuktikan dengan 36.000 operasi acak di `tools/verify/nested_set_sim.py`),
   `JobTitle` (hapus lunak, nama bisa dipakai ulang setelah dihapus), `EmploymentStatus`, `JobCategory`, dan `User` (kebijakan password, role harus assignable,
-  hapus lunak, tidak bisa menghapus diri sendiri atau Admin aktif terakhir). Endpoint: `/api/v2/admin/{subunits,job-titles,employment-statuses,job-categories,users,nationalities}`.
+  hapus lunak, tidak bisa menghapus diri sendiri atau Admin aktif terakhir). Endpoint: `/api/v2/admin/{subunits,job-titles,employment-statuses,job-categories,users}`.
+- **Fase 2 (sisa master data)**: `nationalities`, `education`, `licenses`, `languages`, `memberships` (CRUD nama unik, `NamedService<T>`), `skills`, `locations` (filter name/city/countryCode, jumlah karyawan),
+  `pay-grades` (+ `/{id}/currencies`, `/{id}/allowed-currencies`), `work-shifts` (jam/hari dihitung server, penugasan karyawan), `organization` (GET/PUT).
 
 ## Pengerasan dibanding aplikasi PHP
 Perbandingan MD5 lama konstan-waktu dan eksak (PHP memakai `==` longgar); waktu login user tak dikenal disamakan; `sortField` whitelist dan `limit` dibatasi;
@@ -48,5 +50,5 @@ Di balik reverse proxy, atur `ForwardedHeaders` agar pembatas laju melihat IP kl
 - Tes paritas membandingkan C# dengan implementasi Python yang saya tulis dari pembacaan PHP yang sama, jadi menangkap kesalahan implementasi, bukan salah baca.
 
 ## Belum dikerjakan
-Sisa master data Admin (Location, Pay Grade, Work Shift, Skill/Education/License/Language/Membership, Organization info, Nationality tulis), lampiran spesifikasi job title, PIM (Employee, ReportTo, terminasi, pelingkupan data `self`), mesin workflow, Leave/Time/Attendance/Recruitment/Performance/Claim,
-Buzz/Dashboard/Directory, LDAP/OIDC/OAuth, frontend React. Lihat `docs/findings.md` bagian 5 untuk yang sengaja ditunda.
+Lampiran spesifikasi job title (`JobSpecificationAPI`, butuh penyimpanan file), PIM (Employee, ReportTo, terminasi, pelingkupan data `self`; di sini juga endpoint Country/Province karena `CountryAPI`/`ProvinceAPI` milik PIM),
+mesin workflow, Leave/Time/Attendance/Recruitment/Performance/Claim, Buzz/Dashboard/Directory, LDAP/OIDC/OAuth, frontend React. Lihat `docs/findings.md` bagian 5 untuk yang sengaja ditunda.
