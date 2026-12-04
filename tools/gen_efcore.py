@@ -118,7 +118,7 @@ def main():
 
         # configuration
         cfg = [f'using Microsoft.EntityFrameworkCore;', 'using Microsoft.EntityFrameworkCore.Metadata.Builders;', f'using {NS}.Entities;', '',
-               f'namespace {NS}.Configurations;', '', f'public class {cls}Configuration : IEntityTypeConfiguration<{cls}>', '{',
+               f'namespace {NS}.Configurations;', '', f'public class {cls}EntityConfiguration : IEntityTypeConfiguration<{cls}>', '{',
                f'    public void Configure(EntityTypeBuilder<{cls}> b)', '    {', f'        b.ToTable("{e["table"]}");']
         pk = [c['name'] for c in e['columns'] if c['pk']] + [r['column'] for r in e['relations'] if r['pk'] and r['column'] not in decl]
         pk += [r['column'] for r in e['relations'] if r['pk'] and r['column'] in decl and r['column'] not in pk]
@@ -163,7 +163,7 @@ def main():
             line += {'CASCADE': '.OnDelete(DeleteBehavior.Cascade)', 'SET NULL': '.OnDelete(DeleteBehavior.SetNull)'}.get(od, '.OnDelete(DeleteBehavior.NoAction)')
             cfg.append(line + ';')
         cfg += ['    }', '}', '']
-        open(os.path.join(cfg_dir, cls + 'Configuration.cs'), 'w').write('\n'.join(cfg))
+        open(os.path.join(cfg_dir, cls + 'EntityConfiguration.cs'), 'w').write('\n'.join(cfg))
         ctx_sets.append(cls)
 
     plural = lambda n: (n + 'es') if n.endswith(('s', 'x', 'ch', 'sh')) else (n[:-1] + 'ies') if (n.endswith('y') and n[-2] not in 'aeiou') else (n + 's')
