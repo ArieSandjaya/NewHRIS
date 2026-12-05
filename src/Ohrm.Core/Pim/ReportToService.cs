@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Ohrm.Core.Api;
+using Ohrm.Core.Authorization;
 using Ohrm.Domain;
 using Ohrm.Domain.Entities;
 

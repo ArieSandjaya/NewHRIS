@@ -6,14 +6,6 @@ using Ohrm.Domain;
 
 namespace Ohrm.Core.Pim;
 
-/// <summary>The signed-in user together with the full (computed) role set of the request.</summary>
-public sealed record Actor(AuthUser User, IReadOnlyList<string> Roles)
-{
-    public int? OwnEmpNumber => User.EmpNumber is > 0 ? User.EmpNumber : null;
-
-    public bool IsSelf(int empNumber) => OwnEmpNumber == empNumber;
-}
-
 /// <summary>The employees an actor may see: everybody (<see cref="All"/>) or an explicit set.</summary>
 public sealed record EmployeeScope(bool All, IReadOnlySet<int> EmpNumbers)
 {
@@ -94,61 +86,5 @@ public sealed class EmployeeAccessService
             return true;
         }
         return empNumbers.All(scope.EmpNumbers.Contains);
-    }
-}
-
-/// <summary>
-/// WorkflowStateMachine::isActionAllowed for the roles of the user: a row in ohrm_workflow_state_machine with the workflow, state,
-/// role and action. Role names are compared as the database does (case-insensitively); ESS is stored as "ESS User" except in the
-/// leave workflow, and HiringManager as "HIRING MANAGER" in the recruitment workflow. Only the lookup lives here (the state machine
-/// itself is phase 4).
-/// </summary>
-public sealed class WorkflowPermissionService
-{
-    public const string FlowLeave = "0";
-    public const string FlowRecruitment = "2";
-    public const string FlowEmployee = "3";
-
-    public const string StateNotExist = "NOT_EXIST";
-    public const string StateActive = "ACTIVE";
-    public const string StateTerminated = "TERMINATED";
-
-    public const string ActionAdd = "1";
-    public const string ActionDeleteActive = "2";
-    public const string ActionTerminate = "3";
-    public const string ActionReactivate = "4";
-    public const string ActionDeleteTerminated = "5";
-
-    private readonly OhrmDbContext _db;
-
-    public WorkflowPermissionService(OhrmDbContext db)
-    {
-        _db = db;
-    }
-
-    public static string StateMachineRoleName(string role, string workflow)
-    {
-        if (role == RoleNames.Ess && workflow != FlowLeave)
-        {
-            return "ESS User";
-        }
-        if (role == "HiringManager" && workflow == FlowRecruitment)
-        {
-            return "HIRING MANAGER";
-        }
-        return role;
-    }
-
-    public async Task<bool> IsActionAllowedAsync(IReadOnlyList<string> roles, string workflow, string state, string action, CancellationToken ct = default)
-    {
-        foreach (var role in roles)
-        {
-            var name = StateMachineRoleName(role, workflow);
-            if (await _db.WorkflowStateMachines.AnyAsync(w => w.Workflow == workflow && w.State == state && w.Role == name && w.Action == action, ct))
-            {
-                return true;
-            }
-        }
-        return false;
     }
 }

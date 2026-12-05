@@ -51,18 +51,3 @@ public class EmployeeRulesTests
         Assert.False(scope.Contains(3));
     }
 }
-
-public class WorkflowRoleNameTests
-{
-    [Theory]
-    [InlineData("ESS", "3", "ESS User")]
-    [InlineData("ESS", "0", "ESS")]
-    [InlineData("HiringManager", "2", "HIRING MANAGER")]
-    [InlineData("HiringManager", "3", "HiringManager")]
-    [InlineData("Admin", "3", "Admin")]
-    [InlineData("Supervisor", "0", "Supervisor")]
-    public void Role_names_are_fixed_like_the_original(string role, string workflow, string expected)
-    {
-        Assert.Equal(expected, WorkflowPermissionService.StateMachineRoleName(role, workflow));
-    }
-}

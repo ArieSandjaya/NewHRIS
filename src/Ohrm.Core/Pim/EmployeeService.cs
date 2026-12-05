@@ -1,7 +1,9 @@
 using System.Globalization;
 using Microsoft.EntityFrameworkCore;
 using Ohrm.Core.Api;
+using Ohrm.Core.Authorization;
 using Ohrm.Domain;
+using Ohrm.Core.Workflow;
 using Ohrm.Domain.Entities;
 
 namespace Ohrm.Core.Pim;
@@ -100,9 +102,9 @@ public sealed class EmployeeService
 {
     private readonly OhrmDbContext _db;
     private readonly EmployeeAccessService _access;
-    private readonly WorkflowPermissionService _workflow;
+    private readonly UserWorkflowService _workflow;
 
-    public EmployeeService(OhrmDbContext db, EmployeeAccessService access, WorkflowPermissionService workflow)
+    public EmployeeService(OhrmDbContext db, EmployeeAccessService access, UserWorkflowService workflow)
     {
         _db = db;
         _access = access;
@@ -323,7 +325,7 @@ public sealed class EmployeeService
         {
             throw new InvalidParamApiException("employeeId", "Already exists");
         }
-        if (!await _workflow.IsActionAllowedAsync(actor.Roles, WorkflowPermissionService.FlowEmployee, WorkflowPermissionService.StateNotExist, WorkflowPermissionService.ActionAdd, ct))
+        if (!await _workflow.IsActionAllowedAsync(actor, Flows.Employee, EmployeeStates.NotExist, FlowActions.Employee.Add, ct: ct))
         {
             throw new BadRequestApiException("Logged in User Not Allowed to Create an Employee");
         }
@@ -352,8 +354,8 @@ public sealed class EmployeeService
     /// <summary>DELETE /pim/employees: the user's own record cannot be deleted; the workflow must allow deleting active or terminated employees.</summary>
     public async Task<IReadOnlyList<int>> DeleteAsync(Actor actor, IReadOnlyList<int> empNumbers, CancellationToken ct = default)
     {
-        var allowed = await _workflow.IsActionAllowedAsync(actor.Roles, WorkflowPermissionService.FlowEmployee, WorkflowPermissionService.StateActive, WorkflowPermissionService.ActionDeleteActive, ct)
-            || await _workflow.IsActionAllowedAsync(actor.Roles, WorkflowPermissionService.FlowEmployee, WorkflowPermissionService.StateTerminated, WorkflowPermissionService.ActionDeleteTerminated, ct);
+        var allowed = await _workflow.IsActionAllowedAsync(actor, Flows.Employee, EmployeeStates.Active, FlowActions.Employee.DeleteActive, ct: ct)
+            || await _workflow.IsActionAllowedAsync(actor, Flows.Employee, EmployeeStates.Terminated, FlowActions.Employee.DeleteTerminated, ct: ct);
         if (!allowed)
         {
             throw new BadRequestApiException("Not allowed to delete employees");

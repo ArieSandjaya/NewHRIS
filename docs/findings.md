@@ -90,3 +90,12 @@ Perbedaan yang sengaja dipertahankan atau belum selesai:
   lampiran spesifikasi job title, endpoint PIM lainnya.
 - Counter `hs_hr_unique_id` dinaikkan satu per karyawan baru (meniru `incrementId`); kolom `emp_number` diasumsikan AUTO_INCREMENT.
 - Terjemahan LINQ Pomelo belum diuji (belum ada `dotnet build`/MySQL).
+
+## 7. WorkflowStateMachine (Fase 4)
+Port dari `AccessFlowStateMachineService`, `AccessFlowStateMachineDao` dan metode workflow `BasicUserRoleManager` (OrangeHRM 5.9.1).
+- Koreksi Fase 3: workflow Leave adalah `4` (bukan `0`), sehingga ESS dipetakan ke "ESS User" di semua workflow kecuali Leave. Seed memang memakai `ESS` untuk workflow 4.
+- Nama role dibandingkan oleh database (tidak peka huruf besar/kecil), seperti PHP; seed menyimpan `ADMIN`, `SUPERVISOR`, `ESS USER`, `HIRING MANAGER`.
+- Penyaringan role per karyawan: Supervisor hanya bila karyawan itu bawahan LANGSUNG pengguna, ESS hanya untuk catatan sendiri (seperti `filterRoles`).
+- Cache item workflow berlaku selama satu service (satu request), setara cache statis PHP; `ResetCache` dipanggil setelah menyimpan atau menghapus rekaman.
+- Tidak dibawa: helper "allowed candidate/vacancy/project list" (ditandai TODO di PHP, milik modul Recruitment/Time).
+- Belum diuji dengan database: kueri EF dan perbandingan role tanpa membedakan huruf besar/kecil bergantung pada collation tabel.

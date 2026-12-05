@@ -1,7 +1,7 @@
 # OrangeHRM -> .NET 8 + MySQL
 
 Pembangunan ulang OrangeHRM 5.9.1 dengan ASP.NET Core dan MySQL. Urutan kerja mengikuti ketergantungan modul pada aplikasi asli:
-fondasi data -> platform Core -> master data/user -> PIM -> workflow -> modul bisnis. Status: **fondasi data, platform Core, dan master data Admin (Fase 2) selesai kecuali lampiran job specification, dan PIM inti (Fase 3) sudah ditulis**,
+fondasi data -> platform Core -> master data/user -> PIM -> workflow -> modul bisnis. Status: **fondasi data, platform Core, dan master data Admin (Fase 2) selesai kecuali lampiran job specification, PIM inti (Fase 3), dan WorkflowStateMachine (Fase 4) sudah ditulis**,
 dengan satu catatan besar: kode C# **belum pernah dikompilasi atau dijalankan** (lingkungan pembuatnya tidak punya .NET SDK/MySQL).
 
 ## Struktur
@@ -53,8 +53,11 @@ Di balik reverse proxy, atur `ForwardedHeaders` agar pembatas laju melihat IP kl
   `/{empNumber}/terminations` (POST terminasi, DELETE aktifkan kembali, GET/PUT `/{id}`), `/{empNumber}/supervisors` dan `/subordinates` (CRUD), `/{empNumber}/report-to/allowed`, `/employees/count`,
   `reporting-methods`, `termination-reasons`. Pelingkupan data: diri sendiri selalu boleh, Admin semua karyawan, Supervisor bawahan langsung, ESS tidak ada (422 bila ditolak). Sudah dibandingkan dengan OrangeHRM 5.9.1, lihat `docs/findings.md` bagian 6.
 - **Irisan vertikal pertama** (login -> daftar karyawan terfilter role): `POST /api/v2/auth/login` lalu `GET /api/v2/pim/employees`. Sudah tersambung di kode, belum pernah dijalankan.
+- **Fase 4 (WorkflowStateMachine)**: `Ohrm.Core/Workflow`. `WorkflowStateMachineService` (port `AccessFlowStateMachineService`/`Dao` OrangeHRM 5.9.1: aksi yang diizinkan, `IsActionAllowed`, `GetNextState`, state yang dapat ditindak,
+  simpan/hapus rekaman, ganti nama role) dan `UserWorkflowService` (port bagian workflow `BasicUserRoleManager`: gabungan semua role pengguna, penyaringan role per karyawan, prioritas aksi).
+  Konstanta workflow dan aksi dicocokkan dengan entity PHP. Tidak ada endpoint HTTP (aslinya juga tidak ada); modul Leave/Time/Attendance/Recruitment/Claim memakainya nanti.
 
 ## Belum dikerjakan
 Lampiran spesifikasi job title (`JobSpecificationAPI`, butuh penyimpanan file), sisa PIM (kontak, kontak darurat, tanggungan, imigrasi, pendidikan, skill, dll.),
 Country/Province (tidak ada API-nya di seed), daftar "allowed supervisors/subordinates", pelingkupan role selain Admin/Supervisor/ESS,
-mesin workflow, Leave/Time/Attendance/Recruitment/Performance/Claim, Buzz/Dashboard/Directory, LDAP/OIDC/OAuth, frontend React. Lihat `docs/findings.md` bagian 5 untuk yang sengaja ditunda.
+Leave/Time/Attendance/Recruitment/Performance/Claim, Buzz/Dashboard/Directory, LDAP/OIDC/OAuth, frontend React. Lihat `docs/findings.md` bagian 5 untuk yang sengaja ditunda.
