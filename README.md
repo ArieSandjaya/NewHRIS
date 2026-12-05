@@ -50,8 +50,8 @@ Di balik reverse proxy, atur `ForwardedHeaders` agar pembatas laju melihat IP kl
 - Tes paritas membandingkan C# dengan implementasi Python yang saya tulis dari pembacaan PHP yang sama, jadi menangkap kesalahan implementasi, bukan salah baca.
 
 - **Fase 3 (PIM inti)**: `/api/v2/pim/employees` (daftar terfilter role, detail, buat, hapus), `/{empNumber}/personal-details`, `/{empNumber}/job-details`,
-  `/{empNumber}/employee-termination` (GET/POST terminasi/DELETE aktifkan kembali), `/{empNumber}/supervisors` dan `/subordinates` (CRUD, deteksi loop),
-  `reporting-methods`, `termination-reasons`. Pelingkupan data: Admin semua karyawan, Supervisor diri sendiri + seluruh rantai bawahan, ESS diri sendiri.
+  `/{empNumber}/terminations` (POST terminasi, DELETE aktifkan kembali, GET/PUT `/{id}`), `/{empNumber}/supervisors` dan `/subordinates` (CRUD), `/{empNumber}/report-to/allowed`, `/employees/count`,
+  `reporting-methods`, `termination-reasons`. Pelingkupan data: diri sendiri selalu boleh, Admin semua karyawan, Supervisor bawahan langsung, ESS tidak ada (422 bila ditolak). Sudah dibandingkan dengan OrangeHRM 5.9.1, lihat `docs/findings.md` bagian 6.
 - **Irisan vertikal pertama** (login -> daftar karyawan terfilter role): `POST /api/v2/auth/login` lalu `GET /api/v2/pim/employees`. Sudah tersambung di kode, belum pernah dijalankan.
 
 ## Belum dikerjakan

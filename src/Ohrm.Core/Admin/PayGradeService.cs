@@ -6,20 +6,27 @@ using Ohrm.Domain.Entities;
 namespace Ohrm.Core.Admin;
 
 // ------------------------------------------------------------------------------------------------------------------------
-// Pay grades (name <= 60, unique) and the currencies with a salary range allowed for each grade.
-// Currency range: both ends optional, 0..1,000,000,000, and max >= min when both are given. One row per (grade, currency).
-// Deleting a grade removes its currency rows; a grade that is referenced elsewhere (employee salaries) cannot be deleted.
+// Pay grades (OrangeHRM 5.9.1 PayGradeAPI): name required <= 100 and unique, sortable by pg.name.
+// Currencies of a grade (PayGradeCurrencyAPI): POST and PUT are both an UPSERT on (grade, currency); salaries are optional numbers below
+// 1,000,000,000 with at most 2 decimals; when minSalary is given and is not 0, maxSalary must be greater than it (400
+// "Min salary should be less than max salary"). Allowed currencies = currency types not yet used by the grade (sort ct.id / ct.name).
+// Deleting a grade also removes its currency rows; a grade still referenced elsewhere (employee salaries) cannot be deleted.
 // ------------------------------------------------------------------------------------------------------------------------
 public sealed record PayGradeCurrencyInput(string? CurrencyId, double? MinSalary, double? MaxSalary);
 
-public sealed record PayGradeCurrencyView(string CurrencyId, string CurrencyName, double? MinSalary, double? MaxSalary);
+public sealed record CurrencyTypeRef(string Id, string Name);
+
+public sealed record PayGradeCurrencyView(double? MinSalary, double? MaxSalary, CurrencyTypeRef CurrencyType);
+
+public sealed record CurrencyTypeView(string Id, int Code, string Name);
 
 public sealed class PayGradeService
 {
-    public const int NameMax = 60;
+    public const int NameMax = 100;
     public const double SalaryMax = 1_000_000_000;
-    public static readonly IReadOnlyCollection<string> SortFields = new[] { "name" };
-    public static readonly IReadOnlyCollection<string> CurrencySortFields = new[] { "name" };
+    public static readonly IReadOnlyCollection<string> SortFields = new[] { "pg.name" };
+    public static readonly IReadOnlyCollection<string> CurrencySortFields = new[] { "ct.name" };
+    public static readonly IReadOnlyCollection<string> AllowedCurrencySortFields = new[] { "ct.id", "ct.name" };
 
     private readonly OhrmDbContext _db;
 
@@ -148,42 +155,31 @@ public sealed class PayGradeService
         return ToView(row);
     }
 
-    public async Task<PayGradeCurrencyView> AddCurrencyAsync(int payGradeId, PayGradeCurrencyInput input, CancellationToken ct = default)
+    /// <summary>POST and PUT of the original API: create the (grade, currency) row, or update its salaries when it already exists.</summary>
+    public async Task<PayGradeCurrencyView> SaveCurrencyAsync(int payGradeId, string? currencyId, PayGradeCurrencyInput input, CancellationToken ct = default)
     {
-        await RequireGradeAsync(payGradeId, ct);
         var errors = ValidateRange(input);
-        errors.RequireString("currencyId", input.CurrencyId, 3);
+        errors.RequireString("currencyId", currencyId, 3);
         errors.ThrowIfAny();
-
-        var currencyId = input.CurrencyId!.Trim();
-        if (!await _db.CurrencyTypes.AnyAsync(c => c.Id == currencyId, ct))
+        if (input.MinSalary != null && input.MinSalary != 0 && (input.MaxSalary == null || input.MaxSalary <= input.MinSalary))
         {
-            errors.Add("currencyId", "Invalid");
+            throw new BadRequestApiException("Min salary should be less than max salary");
         }
-        else if (await _db.PayGradeCurrencies.AnyAsync(c => c.PayGradeId == payGradeId && c.CurrencyId == currencyId, ct))
-        {
-            errors.Add("currencyId", "Already exists");
-        }
-        errors.ThrowIfAny();
-
-        _db.PayGradeCurrencies.Add(new PayGradeCurrency { PayGradeId = payGradeId, CurrencyId = currencyId, MinSalary = input.MinSalary, MaxSalary = input.MaxSalary });
-        await _db.SaveChangesAsync(ct);
-        return await GetCurrencyAsync(payGradeId, currencyId, ct);
-    }
-
-    /// <summary>Changes the salary range; the currency itself is the key and cannot be changed.</summary>
-    public async Task<PayGradeCurrencyView> UpdateCurrencyAsync(int payGradeId, string currencyId, PayGradeCurrencyInput input, CancellationToken ct = default)
-    {
-        var row = await _db.PayGradeCurrencies.FirstOrDefaultAsync(c => c.PayGradeId == payGradeId && c.CurrencyId == currencyId, ct);
-        if (row == null)
+        var id = currencyId!;
+        if (!await _db.PayGrades.AnyAsync(p => p.Id == payGradeId, ct) || !await _db.CurrencyTypes.AnyAsync(c => c.Id == id, ct))
         {
             throw new NotFoundApiException();
         }
-        ValidateRange(input).ThrowIfAny();
+        var row = await _db.PayGradeCurrencies.FirstOrDefaultAsync(c => c.PayGradeId == payGradeId && c.CurrencyId == id, ct);
+        if (row == null)
+        {
+            row = new PayGradeCurrency { PayGradeId = payGradeId, CurrencyId = id };
+            _db.PayGradeCurrencies.Add(row);
+        }
         row.MinSalary = input.MinSalary;
         row.MaxSalary = input.MaxSalary;
         await _db.SaveChangesAsync(ct);
-        return await GetCurrencyAsync(payGradeId, currencyId, ct);
+        return await GetCurrencyAsync(payGradeId, id, ct);
     }
 
     public async Task<IReadOnlyList<string>> DeleteCurrenciesAsync(int payGradeId, IReadOnlyList<string> currencyIds, CancellationToken ct = default)
@@ -207,12 +203,21 @@ public sealed class PayGradeService
     }
 
     /// <summary>Currencies that can still be added to the grade (PayGradeAllowedCurrencyAPI).</summary>
-    public async Task<IReadOnlyList<NameStringView>> AllowedCurrenciesAsync(int payGradeId, CancellationToken ct = default)
+    public async Task<PagedResult<CurrencyTypeView>> AllowedCurrenciesAsync(int payGradeId, ListQuery q, CancellationToken ct = default)
     {
-        await RequireGradeAsync(payGradeId, ct);
-        var used = _db.PayGradeCurrencies.Where(c => c.PayGradeId == payGradeId).Select(c => c.CurrencyId);
-        var rows = await _db.CurrencyTypes.AsNoTracking().Where(c => !used.Contains(c.Id)).OrderBy(c => c.Name).ToListAsync(ct);
-        return rows.Select(c => new NameStringView(c.Id, c.Name)).ToList();
+        IQueryable<CurrencyType> query = _db.CurrencyTypes.AsNoTracking()
+            .Where(c => !_db.PayGradeCurrencies.Any(p => p.PayGradeId == payGradeId && p.CurrencyId == c.Id));
+        var total = await query.CountAsync(ct);
+        query = q.SortField == "ct.id"
+            ? (q.Descending ? query.OrderByDescending(c => c.Id) : query.OrderBy(c => c.Id))
+            : (q.Descending ? query.OrderByDescending(c => c.Name) : query.OrderBy(c => c.Name));
+        query = query.Skip(q.Offset);
+        if (!q.Unlimited)
+        {
+            query = query.Take(q.Limit);
+        }
+        var rows = await query.ToListAsync(ct);
+        return new PagedResult<CurrencyTypeView>(rows.Select(c => new CurrencyTypeView(c.Id, c.Code, c.Name)).ToList(), total);
     }
 
     private static FieldErrors ValidateRange(PayGradeCurrencyInput i)
@@ -220,10 +225,6 @@ public sealed class PayGradeService
         var errors = new FieldErrors();
         CheckSalary(errors, "minSalary", i.MinSalary);
         CheckSalary(errors, "maxSalary", i.MaxSalary);
-        if (!errors.Any && i.MinSalary != null && i.MaxSalary != null && i.MaxSalary < i.MinSalary)
-        {
-            errors.Add("maxSalary", "Should be greater than or equal to the minimum salary");
-        }
         return errors;
     }
 
@@ -233,17 +234,19 @@ public sealed class PayGradeService
         {
             return;
         }
-        if (double.IsNaN(value.Value) || value < 0 || value > SalaryMax)
+        if (double.IsNaN(value.Value) || double.IsInfinity(value.Value) || value >= SalaryMax)
         {
-            errors.Add(field, "Should be between 0 and " + SalaryMax.ToString("0", System.Globalization.CultureInfo.InvariantCulture));
+            errors.Add(field, "Should be less than " + SalaryMax.ToString("0", System.Globalization.CultureInfo.InvariantCulture));
+        }
+        else if ((decimal)value.Value != Math.Round((decimal)value.Value, 2))
+        {
+            errors.Add(field, "Should have at most 2 decimal places");
         }
     }
 
     private static PayGradeCurrencyView ToView(PayGradeCurrency c)
     {
-        return new PayGradeCurrencyView(c.CurrencyId, c.CurrencyType?.Name ?? string.Empty, c.MinSalary, c.MaxSalary);
+        return new PayGradeCurrencyView(c.MinSalary, c.MaxSalary, new CurrencyTypeRef(c.CurrencyId, c.CurrencyType?.Name ?? string.Empty));
     }
 }
 
-/// <summary>An id that is a string (currency code) with its name.</summary>
-public sealed record NameStringView(string Id, string Name);

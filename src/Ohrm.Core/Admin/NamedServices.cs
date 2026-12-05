@@ -15,13 +15,15 @@ namespace Ohrm.Core.Admin;
 // ------------------------------------------------------------------------------------------------------------------------
 public abstract class NamedService<T> where T : class, new()
 {
-    public static readonly IReadOnlyCollection<string> SortFields = new[] { "name", "id" };
-
-    protected NamedService(OhrmDbContext db, int nameMax)
+    protected NamedService(OhrmDbContext db, int nameMax, string sortAlias)
     {
         Db = db;
         NameMax = nameMax;
+        SortFields = new[] { sortAlias };
     }
+
+    /// <summary>The sort fields the original API accepts: a single DQL alias such as <c>n.name</c> (only the name is sortable).</summary>
+    public IReadOnlyCollection<string> SortFields { get; }
 
     protected OhrmDbContext Db { get; }
 
@@ -40,14 +42,7 @@ public abstract class NamedService<T> where T : class, new()
         IQueryable<T> query = Db.Set<T>().AsNoTracking();
         var total = await query.CountAsync(ct);
 
-        if (q.SortField == "id")
-        {
-            query = q.Descending ? query.OrderByDescending(e => EF.Property<int>(e, "Id")) : query.OrderBy(e => EF.Property<int>(e, "Id"));
-        }
-        else
-        {
-            query = q.Descending ? query.OrderByDescending(e => EF.Property<string>(e, "Name")) : query.OrderBy(e => EF.Property<string>(e, "Name"));
-        }
+        query = q.Descending ? query.OrderByDescending(e => EF.Property<string>(e, "Name")) : query.OrderBy(e => EF.Property<string>(e, "Name"));
         query = query.Skip(q.Offset);
         if (!q.Unlimited)
         {
@@ -128,7 +123,7 @@ public abstract class NamedService<T> where T : class, new()
 
 public sealed class EducationService : NamedService<Education>
 {
-    public EducationService(OhrmDbContext db) : base(db, 100) { }
+    public EducationService(OhrmDbContext db) : base(db, 100, "e.name") { }
     protected override int GetId(Education e) => e.Id;
     protected override string GetName(Education e) => e.Name;
     protected override void SetName(Education e, string name) => e.Name = name;
@@ -136,7 +131,7 @@ public sealed class EducationService : NamedService<Education>
 
 public sealed class LicenseService : NamedService<License>
 {
-    public LicenseService(OhrmDbContext db) : base(db, 100) { }
+    public LicenseService(OhrmDbContext db) : base(db, 100, "l.name") { }
     protected override int GetId(License e) => e.Id;
     protected override string GetName(License e) => e.Name;
     protected override void SetName(License e, string name) => e.Name = name;
@@ -144,7 +139,7 @@ public sealed class LicenseService : NamedService<License>
 
 public sealed class LanguageService : NamedService<Language>
 {
-    public LanguageService(OhrmDbContext db) : base(db, 120) { }
+    public LanguageService(OhrmDbContext db) : base(db, 120, "l.name") { }
     protected override int GetId(Language e) => e.Id;
     protected override string GetName(Language e) => e.Name ?? string.Empty;
     protected override void SetName(Language e, string name) => e.Name = name;
@@ -152,7 +147,7 @@ public sealed class LanguageService : NamedService<Language>
 
 public sealed class MembershipService : NamedService<Membership>
 {
-    public MembershipService(OhrmDbContext db) : base(db, 100) { }
+    public MembershipService(OhrmDbContext db) : base(db, 100, "m.name") { }
     protected override int GetId(Membership e) => e.Id;
     protected override string GetName(Membership e) => e.Name;
     protected override void SetName(Membership e, string name) => e.Name = name;
@@ -160,7 +155,7 @@ public sealed class MembershipService : NamedService<Membership>
 
 public sealed class NationalityService : NamedService<Nationality>
 {
-    public NationalityService(OhrmDbContext db) : base(db, 100) { }
+    public NationalityService(OhrmDbContext db) : base(db, 100, "n.name") { }
     protected override int GetId(Nationality e) => e.Id;
     protected override string GetName(Nationality e) => e.Name;
     protected override void SetName(Nationality e, string name) => e.Name = name;
@@ -177,7 +172,7 @@ public sealed class SkillService
 {
     public const int NameMax = 120;
     public const int DescriptionMax = 400;
-    public static readonly IReadOnlyCollection<string> SortFields = new[] { "name", "description" };
+    public static readonly IReadOnlyCollection<string> SortFields = new[] { "s.name", "s.description" };
 
     private readonly OhrmDbContext _db;
 
@@ -192,7 +187,7 @@ public sealed class SkillService
     {
         IQueryable<Skill> query = _db.Skills.AsNoTracking();
         var total = await query.CountAsync(ct);
-        if (q.SortField == "description")
+        if (q.SortField == "s.description")
         {
             query = q.Descending ? query.OrderByDescending(s => s.Description) : query.OrderBy(s => s.Description);
         }

@@ -49,6 +49,7 @@ builder.Services.AddScoped<PayGradeService>();
 builder.Services.AddScoped<WorkShiftService>();
 builder.Services.AddScoped<OrganizationService>();
 builder.Services.AddScoped<EmployeeAccessService>();
+builder.Services.AddScoped<WorkflowPermissionService>();
 builder.Services.AddScoped<EmployeeService>();
 builder.Services.AddScoped<TerminationService>();
 builder.Services.AddScoped<ReportToService>();

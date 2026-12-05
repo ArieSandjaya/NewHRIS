@@ -24,7 +24,7 @@ public abstract class NamedController<T> : ControllerBase where T : class, new()
     [HttpGet]
     public async Task<IActionResult> List([FromQuery] string? limit, [FromQuery] string? offset, [FromQuery] string? sortField, [FromQuery] string? sortOrder, CancellationToken ct)
     {
-        var q = ListQuery.Parse(limit, offset, sortField, sortOrder, NamedService<T>.SortFields, "name", allowUnlimited: true);
+        var q = ListQuery.Parse(limit, offset, sortField, sortOrder, _service.SortFields, _service.SortFields.First(), allowUnlimited: true);
         var page = await _service.ListAsync(q, ct);
         return Ok(ApiResponse.List<NameView>(page.Items, page.Total));
     }
@@ -63,7 +63,7 @@ public sealed class NationalitiesController : NamedController<Nationality>
 }
 
 [ApiController]
-[Route("api/v2/admin/education")]
+[Route("api/v2/admin/educations")]
 [LegacyApi(@"OrangeHRM\Admin\Api\EducationAPI")]
 public sealed class EducationController : NamedController<Education>
 {
@@ -112,7 +112,7 @@ public sealed class SkillsController : ControllerBase
     [HttpGet]
     public async Task<IActionResult> List([FromQuery] string? limit, [FromQuery] string? offset, [FromQuery] string? sortField, [FromQuery] string? sortOrder, CancellationToken ct)
     {
-        var q = ListQuery.Parse(limit, offset, sortField, sortOrder, SkillService.SortFields, "name", allowUnlimited: true);
+        var q = ListQuery.Parse(limit, offset, sortField, sortOrder, SkillService.SortFields, "s.name", allowUnlimited: true);
         var page = await _service.ListAsync(q, ct);
         return Ok(ApiResponse.List<SkillView>(page.Items, page.Total));
     }
@@ -156,7 +156,7 @@ public sealed class LocationsController : ControllerBase
         [FromQuery] string? limit, [FromQuery] string? offset, [FromQuery] string? sortField, [FromQuery] string? sortOrder,
         [FromQuery] string? name, [FromQuery] string? city, [FromQuery] string? countryCode, CancellationToken ct)
     {
-        var q = ListQuery.Parse(limit, offset, sortField, sortOrder, LocationService.SortFields, "name", allowUnlimited: true);
+        var q = ListQuery.Parse(limit, offset, sortField, sortOrder, LocationService.SortFields, "location.name", allowUnlimited: true);
         var page = await _service.ListAsync(q, name, city, countryCode, ct);
         return Ok(ApiResponse.List<LocationView>(page.Items, page.Total));
     }
@@ -196,7 +196,7 @@ public sealed class PayGradesController : ControllerBase
     [LegacyApi(GradeApi)]
     public async Task<IActionResult> List([FromQuery] string? limit, [FromQuery] string? offset, [FromQuery] string? sortField, [FromQuery] string? sortOrder, CancellationToken ct)
     {
-        var q = ListQuery.Parse(limit, offset, sortField, sortOrder, PayGradeService.SortFields, "name", allowUnlimited: true);
+        var q = ListQuery.Parse(limit, offset, sortField, sortOrder, PayGradeService.SortFields, "pg.name", allowUnlimited: true);
         var page = await _service.ListAsync(q, ct);
         return Ok(ApiResponse.List<NameView>(page.Items, page.Total));
     }
@@ -221,9 +221,19 @@ public sealed class PayGradesController : ControllerBase
     [LegacyApi(CurrencyApi)]
     public async Task<IActionResult> ListCurrencies(int payGradeId, [FromQuery] string? limit, [FromQuery] string? offset, [FromQuery] string? sortField, [FromQuery] string? sortOrder, CancellationToken ct)
     {
-        var q = ListQuery.Parse(limit, offset, sortField, sortOrder, PayGradeService.CurrencySortFields, "name", allowUnlimited: true);
+        var q = ListQuery.Parse(limit, offset, sortField, sortOrder, PayGradeService.CurrencySortFields, "ct.name", allowUnlimited: true);
         var page = await _service.ListCurrenciesAsync(payGradeId, q, ct);
         return Ok(ApiResponse.List<PayGradeCurrencyView>(page.Items, page.Total));
+    }
+
+    // Declared before {currencyId} so that "allowed" is not taken as a currency id.
+    [HttpGet("{payGradeId:int}/currencies/allowed")]
+    [LegacyApi(AllowedApi)]
+    public async Task<IActionResult> AllowedCurrencies(int payGradeId, [FromQuery] string? limit, [FromQuery] string? offset, [FromQuery] string? sortField, [FromQuery] string? sortOrder, CancellationToken ct)
+    {
+        var q = ListQuery.Parse(limit, offset, sortField, sortOrder, PayGradeService.AllowedCurrencySortFields, "ct.name", allowUnlimited: true);
+        var page = await _service.AllowedCurrenciesAsync(payGradeId, q, ct);
+        return Ok(ApiResponse.List<CurrencyTypeView>(page.Items, page.Total));
     }
 
     [HttpGet("{payGradeId:int}/currencies/{currencyId}")]
@@ -234,12 +244,12 @@ public sealed class PayGradesController : ControllerBase
     [HttpPost("{payGradeId:int}/currencies")]
     [LegacyApi(CurrencyApi)]
     public async Task<IActionResult> AddCurrency(int payGradeId, [FromBody] CurrencyRequest r, CancellationToken ct)
-        => Ok(ApiResponse.Ok(await _service.AddCurrencyAsync(payGradeId, new PayGradeCurrencyInput(r.CurrencyId, r.MinSalary, r.MaxSalary), ct)));
+        => Ok(ApiResponse.Ok(await _service.SaveCurrencyAsync(payGradeId, r.CurrencyId, new PayGradeCurrencyInput(r.CurrencyId, r.MinSalary, r.MaxSalary), ct)));
 
     [HttpPut("{payGradeId:int}/currencies/{currencyId}")]
     [LegacyApi(CurrencyApi)]
     public async Task<IActionResult> UpdateCurrency(int payGradeId, string currencyId, [FromBody] CurrencyRequest r, CancellationToken ct)
-        => Ok(ApiResponse.Ok(await _service.UpdateCurrencyAsync(payGradeId, currencyId, new PayGradeCurrencyInput(currencyId, r.MinSalary, r.MaxSalary), ct)));
+        => Ok(ApiResponse.Ok(await _service.SaveCurrencyAsync(payGradeId, r.CurrencyId ?? currencyId, new PayGradeCurrencyInput(currencyId, r.MinSalary, r.MaxSalary), ct)));
 
     [HttpDelete("{payGradeId:int}/currencies")]
     [LegacyApi(CurrencyApi)]
@@ -250,14 +260,6 @@ public sealed class PayGradesController : ControllerBase
             throw new InvalidParamApiException("ids", "Required");
         }
         return Ok(ApiResponse.Ok(await _service.DeleteCurrenciesAsync(payGradeId, r.Ids.Distinct().ToList(), ct)));
-    }
-
-    [HttpGet("{payGradeId:int}/allowed-currencies")]
-    [LegacyApi(AllowedApi)]
-    public async Task<IActionResult> AllowedCurrencies(int payGradeId, CancellationToken ct)
-    {
-        var items = await _service.AllowedCurrenciesAsync(payGradeId, ct);
-        return Ok(ApiResponse.List<NameStringView>(items, items.Count));
     }
 }
 
@@ -274,12 +276,17 @@ public sealed class WorkShiftsController : ControllerBase
         _service = service;
     }
 
-    public sealed record WorkShiftRequest(string? Name, string? StartTime, string? EndTime, IReadOnlyList<int>? EmpNumbers);
+    public sealed record WorkShiftRequest(string? Name, System.Text.Json.JsonElement? HoursPerDay, string? StartTime, string? EndTime, IReadOnlyList<int>? EmpNumbers);
+
+    /// <summary>hoursPerDay arrives as a string in the original API; a JSON number is accepted too.</summary>
+    private static string? Hours(WorkShiftRequest r) => r.HoursPerDay is { } v
+        ? (v.ValueKind == System.Text.Json.JsonValueKind.String ? v.GetString() : v.ValueKind == System.Text.Json.JsonValueKind.Number ? v.GetRawText() : null)
+        : null;
 
     [HttpGet]
     public async Task<IActionResult> List([FromQuery] string? limit, [FromQuery] string? offset, [FromQuery] string? sortField, [FromQuery] string? sortOrder, CancellationToken ct)
     {
-        var q = ListQuery.Parse(limit, offset, sortField, sortOrder, WorkShiftService.SortFields, "name", allowUnlimited: true);
+        var q = ListQuery.Parse(limit, offset, sortField, sortOrder, WorkShiftService.SortFields, "workShift.name", allowUnlimited: true);
         var page = await _service.ListAsync(q, ct);
         return Ok(ApiResponse.List<WorkShiftView>(page.Items, page.Total));
     }
@@ -289,11 +296,11 @@ public sealed class WorkShiftsController : ControllerBase
 
     [HttpPost]
     public async Task<IActionResult> Create([FromBody] WorkShiftRequest r, CancellationToken ct)
-        => Ok(ApiResponse.Ok(await _service.CreateAsync(new WorkShiftInput(r.Name, r.StartTime, r.EndTime, r.EmpNumbers), ct)));
+        => Ok(ApiResponse.Ok(await _service.CreateAsync(new WorkShiftInput(r.Name, Hours(r), r.StartTime, r.EndTime, r.EmpNumbers), ct)));
 
     [HttpPut("{id:int}")]
     public async Task<IActionResult> Update(int id, [FromBody] WorkShiftRequest r, CancellationToken ct)
-        => Ok(ApiResponse.Ok(await _service.UpdateAsync(id, new WorkShiftInput(r.Name, r.StartTime, r.EndTime, r.EmpNumbers), ct)));
+        => Ok(ApiResponse.Ok(await _service.UpdateAsync(id, new WorkShiftInput(r.Name, Hours(r), r.StartTime, r.EndTime, r.EmpNumbers), ct)));
 
     [HttpDelete]
     public async Task<IActionResult> Delete([FromBody] IdsRequest r, CancellationToken ct) => Ok(ApiResponse.Ok(await _service.DeleteAsync(IdList.Require(r.Ids), ct)));

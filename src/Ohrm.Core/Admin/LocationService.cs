@@ -6,19 +6,29 @@ using Ohrm.Domain.Entities;
 namespace Ohrm.Core.Admin;
 
 // ------------------------------------------------------------------------------------------------------------------------
-// Locations. name <= 110 (unique), countryCode required and must exist; province/city <= 60, address/note <= 255,
-// zipCode/phone/fax <= 35. Hard delete; a location with employees (ohrm_emp_locations) cannot be deleted.
+// Locations, following OrangeHRM 5.9.1 LocationAPI: name required <= 100 (NOT unique); countryCode required and must be an existing
+// country; province/city <= 50, address/note <= 250, zipCode/phone/fax <= 30; phone only digits and + - / ( ) space. Delete is a plain
+// DELETE (the database refuses when employees are assigned). List filters name/city (contains) and countryCode (exact); sort fields
+// location.name, location.city, location.phone, country.countryCode, country.countryName, noOfEmployees.
 // ------------------------------------------------------------------------------------------------------------------------
 public sealed record LocationInput(
     string? Name, string? CountryCode, string? Province, string? City, string? Address, string? ZipCode, string? Phone, string? Fax, string? Note);
 
+public sealed record LocationCountry(string CountryCode, string? Name, string? CountryName);
+
 public sealed record LocationView(
-    int Id, string Name, string CountryCode, string? CountryName, string? Province, string? City, string? Address, string? ZipCode, string? Phone, string? Fax, string? Note,
-    int NumberOfEmployees);
+    int Id, string Name, LocationCountry Country, string? Province, string? City, string? Address, string? ZipCode, string? Phone, string? Fax, string? Note,
+    int NoOfEmployees);
 
 public sealed class LocationService
 {
-    public static readonly IReadOnlyCollection<string> SortFields = new[] { "name", "city", "country" };
+    public static readonly IReadOnlyCollection<string> SortFields = new[]
+    {
+        "location.name", "location.city", "location.phone", "country.countryCode", "country.countryName", "noOfEmployees",
+    };
+
+    private static readonly System.Text.RegularExpressions.Regex PhonePattern =
+        new System.Text.RegularExpressions.Regex(@"^[0-9+\-/() ]+$", System.Text.RegularExpressions.RegexOptions.Compiled | System.Text.RegularExpressions.RegexOptions.CultureInvariant);
 
     private readonly OhrmDbContext _db;
 
@@ -30,35 +40,37 @@ public sealed class LocationService
     public async Task<PagedResult<LocationView>> ListAsync(ListQuery q, string? name, string? city, string? countryCode, CancellationToken ct = default)
     {
         IQueryable<Location> query = _db.Locations.AsNoTracking();
-        if (!string.IsNullOrWhiteSpace(name))
+        if (!string.IsNullOrEmpty(name))
         {
-            var n = name.Trim();
-            query = query.Where(l => l.Name.Contains(n));
+            query = query.Where(l => l.Name.Contains(name));
         }
-        if (!string.IsNullOrWhiteSpace(city))
+        if (!string.IsNullOrEmpty(city))
         {
-            var c = city.Trim();
-            query = query.Where(l => l.City != null && l.City.Contains(c));
+            query = query.Where(l => l.City != null && l.City.Contains(city));
         }
-        if (!string.IsNullOrWhiteSpace(countryCode))
+        if (!string.IsNullOrEmpty(countryCode))
         {
-            var cc = countryCode.Trim();
-            query = query.Where(l => l.CountryCode == cc);
+            query = query.Where(l => l.CountryCode == countryCode);
         }
         var total = await query.CountAsync(ct);
 
-        query = q.SortField switch
+        IOrderedQueryable<Location> ordered = q.SortField switch
         {
-            "city" => q.Descending ? query.OrderByDescending(l => l.City) : query.OrderBy(l => l.City),
-            "country" => q.Descending ? query.OrderByDescending(l => l.Country.CountryName) : query.OrderBy(l => l.Country.CountryName),
+            "location.city" => q.Descending ? query.OrderByDescending(l => l.City) : query.OrderBy(l => l.City),
+            "location.phone" => q.Descending ? query.OrderByDescending(l => l.Phone) : query.OrderBy(l => l.Phone),
+            "country.countryCode" => q.Descending ? query.OrderByDescending(l => l.CountryCode) : query.OrderBy(l => l.CountryCode),
+            "country.countryName" => q.Descending ? query.OrderByDescending(l => l.Country.CountryName) : query.OrderBy(l => l.Country.CountryName),
+            "noOfEmployees" => q.Descending
+                ? query.OrderByDescending(l => _db.EmpLocationses.Count(e => e.LocationId == l.Id))
+                : query.OrderBy(l => _db.EmpLocationses.Count(e => e.LocationId == l.Id)),
             _ => q.Descending ? query.OrderByDescending(l => l.Name) : query.OrderBy(l => l.Name),
         };
-        query = query.Skip(q.Offset);
+        var paged = ordered.ThenBy(l => l.Id).Skip(q.Offset);
         if (!q.Unlimited)
         {
-            query = query.Take(q.Limit);
+            paged = paged.Take(q.Limit);
         }
-        var rows = await query.Include(l => l.Country).ToListAsync(ct);
+        var rows = await paged.Include(l => l.Country).ToListAsync(ct);
         var ids = rows.Select(r => r.Id).ToList();
         var counts = await _db.EmpLocationses.Where(e => ids.Contains(e.LocationId)).GroupBy(e => e.LocationId)
             .Select(g => new { LocationId = g.Key, Count = g.Count() }).ToListAsync(ct);
@@ -79,7 +91,7 @@ public sealed class LocationService
 
     public async Task<LocationView> CreateAsync(LocationInput input, CancellationToken ct = default)
     {
-        await ValidateAsync(input, null, ct);
+        await ValidateAsync(input, ct);
         var entity = new Location();
         Apply(entity, input);
         _db.Locations.Add(entity);
@@ -94,7 +106,7 @@ public sealed class LocationService
         {
             throw new NotFoundApiException();
         }
-        await ValidateAsync(input, id, ct);
+        await ValidateAsync(input, ct);
         Apply(entity, input);
         await _db.SaveChangesAsync(ct);
         return await GetAsync(id, ct);
@@ -108,11 +120,6 @@ public sealed class LocationService
         {
             throw new NotFoundApiException();
         }
-        var inUse = await _db.EmpLocationses.AnyAsync(e => idList.Contains(e.LocationId), ct);
-        if (inUse)
-        {
-            throw new BadRequestApiException("Cannot delete: the location has employees");
-        }
         _db.Locations.RemoveRange(rows);
         try
         {
@@ -125,49 +132,48 @@ public sealed class LocationService
         return rows.Select(r => r.Id).ToList();
     }
 
-    private static string? Clean(string? s) => string.IsNullOrWhiteSpace(s) ? null : s.Trim();
-
     private static void Apply(Location e, LocationInput i)
     {
-        e.Name = i.Name!.Trim();
-        e.CountryCode = i.CountryCode!.Trim();
-        e.Province = Clean(i.Province);
-        e.City = Clean(i.City);
-        e.Address = Clean(i.Address);
-        e.ZipCode = Clean(i.ZipCode);
-        e.Phone = Clean(i.Phone);
-        e.Fax = Clean(i.Fax);
-        e.Note = Clean(i.Note);
+        e.Name = i.Name!;
+        e.CountryCode = i.CountryCode!;
+        e.Province = i.Province;
+        e.City = i.City;
+        e.Address = i.Address;
+        e.ZipCode = i.ZipCode;
+        e.Phone = i.Phone;
+        e.Fax = i.Fax;
+        e.Note = i.Note;
     }
 
     private static LocationView ToView(Location l, int employees)
     {
-        return new LocationView(l.Id, l.Name, l.CountryCode, l.Country?.CountryName, l.Province, l.City, l.Address, l.ZipCode, l.Phone, l.Fax, l.Note, employees);
+        return new LocationView(
+            l.Id, l.Name, new LocationCountry(l.CountryCode, l.Country?.Name, l.Country?.CountryName),
+            l.Province, l.City, l.Address, l.ZipCode, l.Phone, l.Fax, l.Note, employees);
     }
 
-    private async Task ValidateAsync(LocationInput i, int? ignoreId, CancellationToken ct)
+    private async Task ValidateAsync(LocationInput i, CancellationToken ct)
     {
         var errors = new FieldErrors();
-        errors.RequireString("name", i.Name, 110);
+        errors.RequireString("name", i.Name, 100);
         errors.RequireString("countryCode", i.CountryCode, 2);
-        errors.OptionalString("province", i.Province, 60);
-        errors.OptionalString("city", i.City, 60);
-        errors.OptionalString("address", i.Address, 255);
-        errors.OptionalString("zipCode", i.ZipCode, 35);
-        errors.OptionalString("phone", i.Phone, 35);
-        errors.OptionalString("fax", i.Fax, 35);
-        errors.OptionalString("note", i.Note, 255);
+        errors.OptionalString("province", i.Province, 50);
+        errors.OptionalString("city", i.City, 50);
+        errors.OptionalString("address", i.Address, 250);
+        errors.OptionalString("zipCode", i.ZipCode, 30);
+        errors.OptionalString("phone", i.Phone, 30);
+        errors.OptionalString("fax", i.Fax, 30);
+        errors.OptionalString("note", i.Note, 250);
+        if (!string.IsNullOrEmpty(i.Phone) && !PhonePattern.IsMatch(i.Phone))
+        {
+            errors.Add("phone", "Allows numbers and only + - / ( )");
+        }
         errors.ThrowIfAny();
 
-        var code = i.CountryCode!.Trim();
+        var code = i.CountryCode!;
         if (!await _db.Countries.AnyAsync(c => c.CountryCode == code, ct))
         {
             errors.Add("countryCode", "Invalid");
-        }
-        var name = i.Name!.Trim();
-        if (await _db.Locations.AnyAsync(l => l.Name == name && (ignoreId == null || l.Id != ignoreId), ct))
-        {
-            errors.Add("name", "Already exists");
         }
         errors.ThrowIfAny();
     }

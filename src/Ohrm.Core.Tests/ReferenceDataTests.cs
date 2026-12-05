@@ -30,15 +30,27 @@ public class WorkShiftTimesTests
     }
 
     [Theory]
-    [InlineData("09:00", "17:00", 8.00)]
-    [InlineData("08:00", "16:30", 8.50)]
-    [InlineData("09:00", "09:20", 0.33)]
-    [InlineData("00:00", "23:59", 23.98)]
-    public void Hours_between_two_times_are_rounded_to_two_decimals(string start, string end, double expected)
+    [InlineData("8", 8.0)]
+    [InlineData("8.50", 8.5)]
+    [InlineData(" 0.25 ", 0.25)]
+    [InlineData("99.99", 99.99)]
+    public void Hours_per_day_parses_valid_values(string text, double expected)
     {
-        WorkShiftTimes.TryParse(start, out var s);
-        WorkShiftTimes.TryParse(end, out var e);
-        Assert.Equal((decimal)expected, WorkShiftTimes.Hours(s, e));
+        Assert.True(WorkShiftTimes.TryParseHours(text, out var h));
+        Assert.Equal((decimal)expected, h);
+    }
+
+    [Theory]
+    [InlineData(null)]
+    [InlineData("")]
+    [InlineData("0")]
+    [InlineData("-1")]
+    [InlineData("100")]
+    [InlineData("8h")]
+    [InlineData("1e1")]
+    public void Hours_per_day_rejects_bad_values(string? text)
+    {
+        Assert.False(WorkShiftTimes.TryParseHours(text, out _));
     }
 
     [Fact]

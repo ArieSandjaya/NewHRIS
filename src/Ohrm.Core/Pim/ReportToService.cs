@@ -7,19 +7,21 @@ namespace Ohrm.Core.Pim;
 
 public sealed record ReportToInput(int? OtherEmpNumber, int? ReportingMethodId);
 
-public sealed record ReportToView(SupervisorRef Employee, IdName ReportingMethod, bool Terminated);
+public sealed record ReportToEmployee(int EmpNumber, string FirstName, string LastName, string? MiddleName, int? TerminationId);
+
+/// <summary>EmployeeSupervisorModel / EmployeeSubordinateModel: the other employee is nested under "supervisor" or "subordinate".</summary>
+public sealed record SupervisorLink(ReportToEmployee Supervisor, IdName ReportingMethod);
+
+public sealed record SubordinateLink(ReportToEmployee Subordinate, IdName ReportingMethod);
 
 // ------------------------------------------------------------------------------------------------------------------------
-// Supervisor / subordinate relations (hs_hr_emp_reportto). The same service serves both directions: "other" is the supervisor when
-// listing the supervisors of an employee and the subordinate when listing the subordinates.
-// Rules: both employees must exist, not be purged and (for the other side) not be terminated; no self-reporting; one relation per pair
-// (the reporting method is part of the primary key, so changing it replaces the row); no loops in the chain (checked over the whole chain,
-// stronger than a direct reverse-pair check); the reporting method must exist. Delete removes the relations with the given other employees.
+// Supervisor / subordinate relations (hs_hr_emp_reportto), following OrangeHRM 5.9.1 EmployeeSupervisorAPI and
+// EmployeeSubordinateAPI. The only checks of the original: the employee in the route and the other employee (body "empNumber") must be
+// accessible (422), reportingMethodId must be a positive number. There is no check for self, duplicates, loops or terminated employees.
+// The reporting method is part of the primary key, so changing it replaces the row. Sort fields: supervisor.lastName / subordinate.lastName.
 // ------------------------------------------------------------------------------------------------------------------------
 public sealed class ReportToService
 {
-    public static readonly IReadOnlyCollection<string> SortFields = new[] { "name", "reportingMethod" };
-
     private readonly OhrmDbContext _db;
     private readonly EmployeeAccessService _access;
 
@@ -29,79 +31,100 @@ public sealed class ReportToService
         _access = access;
     }
 
-    private static string Group(bool supervisors) => supervisors ? PimDataGroups.Supervisor : PimDataGroups.Subordinate;
+    public static string SortField(bool supervisors) => supervisors ? "supervisor.lastName" : "subordinate.lastName";
 
-    public async Task<PagedResult<ReportToView>> ListAsync(Actor actor, int empNumber, bool supervisors, ListQuery q, CancellationToken ct = default)
+    private IQueryable<ReportTo> Links(int empNumber, bool supervisors)
     {
-        await _access.RequireAsync(actor, Group(supervisors), empNumber, Operation.Read, ct);
-        IQueryable<ReportTo> query = _db.ReportTos.AsNoTracking();
-        query = supervisors ? query.Where(r => r.ErepSubEmpNumber == empNumber) : query.Where(r => r.ErepSupEmpNumber == empNumber);
-        var total = await query.CountAsync(ct);
+        var query = _db.ReportTos.AsNoTracking().AsQueryable();
+        return supervisors ? query.Where(r => r.ErepSubEmpNumber == empNumber) : query.Where(r => r.ErepSupEmpNumber == empNumber);
+    }
 
-        if (q.SortField == "reportingMethod")
-        {
-            query = q.Descending ? query.OrderByDescending(r => r.ReportingMethod.Name) : query.OrderBy(r => r.ReportingMethod.Name);
-        }
-        else if (supervisors)
-        {
-            query = q.Descending ? query.OrderByDescending(r => r.Supervisor.FirstName).ThenByDescending(r => r.Supervisor.LastName) : query.OrderBy(r => r.Supervisor.FirstName).ThenBy(r => r.Supervisor.LastName);
-        }
-        else
-        {
-            query = q.Descending ? query.OrderByDescending(r => r.Subordinate.FirstName).ThenByDescending(r => r.Subordinate.LastName) : query.OrderBy(r => r.Subordinate.FirstName).ThenBy(r => r.Subordinate.LastName);
-        }
+    public async Task<PagedResult<object>> ListAsync(Actor actor, int empNumber, bool supervisors, ListQuery q, CancellationToken ct = default)
+    {
+        await _access.RequireAccessibleAsync(actor, empNumber, "empNumber", ct);
+        var query = Links(empNumber, supervisors);
+        var total = await query.CountAsync(ct);
+        query = supervisors
+            ? (q.Descending ? query.OrderByDescending(r => r.Supervisor.LastName) : query.OrderBy(r => r.Supervisor.LastName))
+            : (q.Descending ? query.OrderByDescending(r => r.Subordinate.LastName) : query.OrderBy(r => r.Subordinate.LastName));
         query = query.Skip(q.Offset);
         if (!q.Unlimited)
         {
             query = query.Take(q.Limit);
         }
         var rows = await query.Include(r => r.Supervisor).Include(r => r.Subordinate).Include(r => r.ReportingMethod).ToListAsync(ct);
-        return new PagedResult<ReportToView>(rows.Select(r => ToView(r, supervisors)).ToList(), total);
+        return new PagedResult<object>(rows.Select(r => ToView(r, supervisors)).ToList(), total);
     }
 
-    public async Task<ReportToView> AddAsync(Actor actor, int empNumber, bool supervisors, ReportToInput input, CancellationToken ct = default)
+    public async Task<object> GetAsync(Actor actor, int empNumber, int otherEmpNumber, bool supervisors, CancellationToken ct = default)
     {
-        await _access.RequireAsync(actor, Group(supervisors), empNumber, Operation.Create, ct);
-        var other = await ValidateAsync(empNumber, supervisors, input, replacing: false, ct);
-        var (sup, sub) = supervisors ? (other, empNumber) : (empNumber, other);
+        await _access.RequireAccessibleAsync(actor, empNumber, "empNumber", ct);
+        var row = await Links(empNumber, supervisors).Include(r => r.Supervisor).Include(r => r.Subordinate).Include(r => r.ReportingMethod)
+            .FirstOrDefaultAsync(r => (supervisors ? r.ErepSupEmpNumber : r.ErepSubEmpNumber) == otherEmpNumber, ct);
+        return row == null ? throw new NotFoundApiException() : ToView(row, supervisors);
+    }
+
+    public async Task<object> AddAsync(Actor actor, int empNumber, bool supervisors, ReportToInput input, CancellationToken ct = default)
+    {
+        var errors = new FieldErrors();
+        if (input.OtherEmpNumber is null or <= 0)
+        {
+            errors.Add("empNumber", "Required");
+        }
+        if (input.ReportingMethodId is null or <= 0)
+        {
+            errors.Add("reportingMethodId", "Required");
+        }
+        errors.ThrowIfAny();
+        await _access.RequireAccessibleAsync(actor, empNumber, "empNumber", ct);
+        await _access.RequireAccessibleAsync(actor, input.OtherEmpNumber!.Value, "empNumber", ct);
+        if (!await _db.ReportingMethods.AnyAsync(m => m.Id == input.ReportingMethodId, ct))
+        {
+            throw new InvalidParamApiException("reportingMethodId", "Invalid");
+        }
+        var (sup, sub) = supervisors ? (input.OtherEmpNumber.Value, empNumber) : (empNumber, input.OtherEmpNumber.Value);
         _db.ReportTos.Add(new ReportTo { ErepSupEmpNumber = sup, ErepSubEmpNumber = sub, ErepReportingMode = input.ReportingMethodId!.Value });
-        await _db.SaveChangesAsync(ct);
-        return await GetAsync(sup, sub, supervisors, ct);
+        try
+        {
+            await _db.SaveChangesAsync(ct);
+        }
+        catch (DbUpdateException)
+        {
+            throw new BadRequestApiException("The relation already exists");
+        }
+        return await GetAsync(actor, empNumber, input.OtherEmpNumber.Value, supervisors, ct);
     }
 
-    /// <summary>Changes the reporting method of an existing relation with <paramref name="otherEmpNumber"/>.</summary>
-    public async Task<ReportToView> UpdateAsync(Actor actor, int empNumber, int otherEmpNumber, bool supervisors, int? reportingMethodId, CancellationToken ct = default)
+    /// <summary>PUT /supervisors/{id} or /subordinates/{id}: sets the reporting method of the existing relation.</summary>
+    public async Task<object> UpdateAsync(Actor actor, int empNumber, int otherEmpNumber, bool supervisors, int? reportingMethodId, CancellationToken ct = default)
     {
-        await _access.RequireAsync(actor, Group(supervisors), empNumber, Operation.Update, ct);
+        if (reportingMethodId is null or <= 0)
+        {
+            throw new InvalidParamApiException("reportingMethodId", "Required");
+        }
+        await _access.RequireAccessibleAsync(actor, empNumber, "empNumber", ct);
         var (sup, sub) = supervisors ? (otherEmpNumber, empNumber) : (empNumber, otherEmpNumber);
         var existing = await _db.ReportTos.Where(r => r.ErepSupEmpNumber == sup && r.ErepSubEmpNumber == sub).ToListAsync(ct);
         if (existing.Count == 0)
         {
             throw new NotFoundApiException();
         }
-        var errors = new FieldErrors();
-        if (reportingMethodId == null)
-        {
-            errors.Add("reportingMethodId", "Required");
-        }
-        errors.ThrowIfAny();
         if (!await _db.ReportingMethods.AnyAsync(m => m.Id == reportingMethodId, ct))
         {
             throw new InvalidParamApiException("reportingMethodId", "Invalid");
         }
-
         await using var tx = await _db.Database.BeginTransactionAsync(ct);
         _db.ReportTos.RemoveRange(existing);
         await _db.SaveChangesAsync(ct);
-        _db.ReportTos.Add(new ReportTo { ErepSupEmpNumber = sup, ErepSubEmpNumber = sub, ErepReportingMode = reportingMethodId!.Value });
+        _db.ReportTos.Add(new ReportTo { ErepSupEmpNumber = sup, ErepSubEmpNumber = sub, ErepReportingMode = reportingMethodId.Value });
         await _db.SaveChangesAsync(ct);
         await tx.CommitAsync(ct);
-        return await GetAsync(sup, sub, supervisors, ct);
+        return await GetAsync(actor, empNumber, otherEmpNumber, supervisors, ct);
     }
 
     public async Task<IReadOnlyList<int>> DeleteAsync(Actor actor, int empNumber, bool supervisors, IReadOnlyList<int> otherEmpNumbers, CancellationToken ct = default)
     {
-        await _access.RequireAsync(actor, Group(supervisors), empNumber, Operation.Delete, ct);
+        await _access.RequireAccessibleAsync(actor, empNumber, "empNumber", ct);
         var others = otherEmpNumbers.ToList();
         var rows = supervisors
             ? await _db.ReportTos.Where(r => r.ErepSubEmpNumber == empNumber && others.Contains(r.ErepSupEmpNumber)).ToListAsync(ct)
@@ -115,65 +138,22 @@ public sealed class ReportToService
         return rows.Select(r => supervisors ? r.ErepSupEmpNumber : r.ErepSubEmpNumber).Distinct().ToList();
     }
 
-    private async Task<ReportToView> GetAsync(int sup, int sub, bool supervisors, CancellationToken ct)
+    /// <summary>GET /report-to/allowed: the accessible employees minus the employee, its supervisors and its subordinates.</summary>
+    public async Task<PagedResult<EmployeeBasic>> AllowedAsync(Actor actor, int empNumber, ListQuery q, string? nameOrId, EmployeeService employees, CancellationToken ct = default)
     {
-        var row = await _db.ReportTos.AsNoTracking().Include(r => r.Supervisor).Include(r => r.Subordinate).Include(r => r.ReportingMethod)
-            .FirstAsync(r => r.ErepSupEmpNumber == sup && r.ErepSubEmpNumber == sub, ct);
-        return ToView(row, supervisors);
+        await _access.RequireAccessibleAsync(actor, empNumber, "empNumber", ct);
+        var taken = await _db.ReportTos.AsNoTracking().Where(r => r.ErepSupEmpNumber == empNumber || r.ErepSubEmpNumber == empNumber)
+            .Select(r => r.ErepSupEmpNumber == empNumber ? r.ErepSubEmpNumber : r.ErepSupEmpNumber).ToListAsync(ct);
+        taken.Add(empNumber);
+        var scope = await _access.GetScopeAsync(actor, ct);
+        return await employees.ListExcludingAsync(q, nameOrId, scope, taken, ct);
     }
 
-    private static ReportToView ToView(ReportTo r, bool supervisors)
+    private static object ToView(ReportTo r, bool supervisors)
     {
         var e = supervisors ? r.Supervisor : r.Subordinate;
-        return new ReportToView(
-            new SupervisorRef(e.EmpNumber, e.FirstName, e.MiddleName, e.LastName),
-            new IdName(r.ReportingMethod.Id, r.ReportingMethod.Name),
-            e.TerminationId != null);
-    }
-
-    private async Task<int> ValidateAsync(int empNumber, bool supervisors, ReportToInput input, bool replacing, CancellationToken ct)
-    {
-        var field = supervisors ? "supervisorEmpNumber" : "subordinateEmpNumber";
-        var errors = new FieldErrors();
-        if (input.OtherEmpNumber == null)
-        {
-            errors.Add(field, "Required");
-        }
-        if (input.ReportingMethodId == null)
-        {
-            errors.Add("reportingMethodId", "Required");
-        }
-        errors.ThrowIfAny();
-
-        var other = input.OtherEmpNumber!.Value;
-        if (other == empNumber)
-        {
-            throw new InvalidParamApiException(field, "Cannot report to self");
-        }
-        if (!await _db.Employees.AnyAsync(e => e.EmpNumber == empNumber && e.PurgedAt == null, ct))
-        {
-            throw new NotFoundApiException();
-        }
-        if (!await _db.Employees.AnyAsync(e => e.EmpNumber == other && e.PurgedAt == null && e.TerminationId == null, ct))
-        {
-            errors.Add(field, "Invalid");
-        }
-        if (!await _db.ReportingMethods.AnyAsync(m => m.Id == input.ReportingMethodId, ct))
-        {
-            errors.Add("reportingMethodId", "Invalid");
-        }
-        errors.ThrowIfAny();
-
-        var (sup, sub) = supervisors ? (other, empNumber) : (empNumber, other);
-        if (!replacing && await _db.ReportTos.AnyAsync(r => r.ErepSupEmpNumber == sup && r.ErepSubEmpNumber == sub, ct))
-        {
-            throw new InvalidParamApiException(field, "Already exists");
-        }
-        var chain = await _access.SubordinateChainAsync(sub, ct);
-        if (chain.Contains(sup))
-        {
-            throw new BadRequestApiException("Cannot create a circular reporting line");
-        }
-        return other;
+        var other = new ReportToEmployee(e.EmpNumber, e.FirstName, e.LastName, e.MiddleName, e.TerminationId);
+        var method = new IdName(r.ReportingMethod.Id, r.ReportingMethod.Name);
+        return supervisors ? new SupervisorLink(other, method) : new SubordinateLink(other, method);
     }
 }
