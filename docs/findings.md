@@ -82,3 +82,17 @@ ditulis tanpa sumber PHP di tangan, dari panjang kolom skema dan pengetahuan per
 - Location: nama unik dan tidak bisa dihapus bila punya karyawan. Organization: mengganti nama organisasi TIDAK ikut mengganti nama subunit akar.
 - Tidak ada API Admin untuk UserRole di seed; role dipilih lewat endpoint User.
 - Query generik `NamedService<T>` memakai `EF.Property`; terjemahan Pomelo belum diuji (belum ada `dotnet build`/MySQL).
+
+## 7. PIM inti (Fase 3): yang belum diverifikasi terhadap PHP
+Ditulis tanpa sumber PHP di tangan; nama API dan data group dicocokkan dengan seed (EmployeeAPI/96, EmployeePersonalDetailAPI/105, EmployeeJobDetailAPI/102,
+EmployeeTerminationAPI/109, EmployeeSupervisorAPI/117, EmployeeSubordinateAPI/118). Asumsi yang perlu dicek:
+- Pelingkupan data: izin semua role di-OR; baris `self=0` selalu berlaku, baris `self=1` ditambahkan bila target adalah karyawan si pemanggil. Supervisor melihat rantai bawahan LANGSUNG DAN TIDAK LANGSUNG.
+  Role ProjectAdmin/Interviewer/HiringManager/Reviewer belum punya cakupan karyawan sendiri (belum ada modulnya).
+- Karyawan di luar cakupan -> 403 (juga bila tidak ada, kecuali cakupan "semua": 404).
+- ID karyawan otomatis: angka tertinggi + 1, 4 digit; panjang maks ID 10 dan nama 30 (kolom lebih panjang).
+- Hapus karyawan: hard delete beserta relasi ReportTo dan catatan terminasi; tidak boleh menghapus diri sendiri; gagal 400 bila FK (misalnya user) masih menunjuk.
+- Terminasi: tidak boleh menghentikan diri sendiri; catatan maks 250; login karyawan terminasi sudah ditolak oleh LoginService.
+- ReportTo: satu relasi per pasangan (metode ikut kunci utama, jadi ganti metode = ganti baris); loop dicek pada seluruh rantai; pihak lawan harus karyawan aktif.
+- Nama parameter filter list (`empStatusId`, `supervisorEmpNumber`, ...) dan bentuk JSON respons adalah rancangan saya, belum dibandingkan dengan PHP.
+- Update personal details hanya memuat sebagian field (nama, ID, otherId, SIM, gender, status pernikahan, kewarganegaraan, tanggal lahir).
+- Belum diuji: terjemahan LINQ Pomelo (Include + ThenBy, subquery Contains, nested set), karena belum ada `dotnet build`/MySQL.

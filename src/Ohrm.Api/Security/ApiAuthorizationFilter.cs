@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc.Filters;
 using Ohrm.Core.Api;
 using Ohrm.Core.Authentication;
 using Ohrm.Core.Authorization;
+using Ohrm.Core.Pim;
 
 namespace Ohrm.Api.Security;
 
@@ -17,6 +18,13 @@ public sealed class CurrentUser
     {
         _http = http;
         _resolver = resolver;
+    }
+
+    /// <summary>The signed-in user with the computed roles, as needed by the employee data-level checks.</summary>
+    public async Task<Actor> GetActorAsync(CancellationToken ct = default)
+    {
+        var user = User ?? throw new UnauthorizedApiException();
+        return new Actor(user, await GetRoleNamesAsync(ct));
     }
 
     public AuthUser? User => SessionClaims.FromPrincipal(_http.HttpContext?.User);

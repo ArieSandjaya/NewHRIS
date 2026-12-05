@@ -1,7 +1,7 @@
 # OrangeHRM -> .NET 8 + MySQL
 
 Pembangunan ulang OrangeHRM 5.9.1 dengan ASP.NET Core dan MySQL. Urutan kerja mengikuti ketergantungan modul pada aplikasi asli:
-fondasi data -> platform Core -> master data/user -> PIM -> workflow -> modul bisnis. Status: **fondasi data, platform Core, dan master data Admin (Fase 2) selesai kecuali lampiran job specification**,
+fondasi data -> platform Core -> master data/user -> PIM -> workflow -> modul bisnis. Status: **fondasi data, platform Core, dan master data Admin (Fase 2) selesai kecuali lampiran job specification, dan PIM inti (Fase 3) sudah ditulis**,
 dengan satu catatan besar: kode C# **belum pernah dikompilasi atau dijalankan** (lingkungan pembuatnya tidak punya .NET SDK/MySQL).
 
 ## Struktur
@@ -49,6 +49,12 @@ Di balik reverse proxy, atur `ForwardedHeaders` agar pembatas laju melihat IP kl
   dan kecocokan nama API paket NuGet. `EfPermissionStore`, `EfRoleFacts`, `LoginService`, `SetupService` tidak punya tes (butuh MySQL; rencana: Testcontainers).
 - Tes paritas membandingkan C# dengan implementasi Python yang saya tulis dari pembacaan PHP yang sama, jadi menangkap kesalahan implementasi, bukan salah baca.
 
+- **Fase 3 (PIM inti)**: `/api/v2/pim/employees` (daftar terfilter role, detail, buat, hapus), `/{empNumber}/personal-details`, `/{empNumber}/job-details`,
+  `/{empNumber}/employee-termination` (GET/POST terminasi/DELETE aktifkan kembali), `/{empNumber}/supervisors` dan `/subordinates` (CRUD, deteksi loop),
+  `reporting-methods`, `termination-reasons`. Pelingkupan data: Admin semua karyawan, Supervisor diri sendiri + seluruh rantai bawahan, ESS diri sendiri.
+- **Irisan vertikal pertama** (login -> daftar karyawan terfilter role): `POST /api/v2/auth/login` lalu `GET /api/v2/pim/employees`. Sudah tersambung di kode, belum pernah dijalankan.
+
 ## Belum dikerjakan
-Lampiran spesifikasi job title (`JobSpecificationAPI`, butuh penyimpanan file), PIM (Employee, ReportTo, terminasi, pelingkupan data `self`; di sini juga endpoint Country/Province karena `CountryAPI`/`ProvinceAPI` milik PIM),
+Lampiran spesifikasi job title (`JobSpecificationAPI`, butuh penyimpanan file), sisa PIM (kontak, kontak darurat, tanggungan, imigrasi, pendidikan, skill, dll.),
+Country/Province (tidak ada API-nya di seed), daftar "allowed supervisors/subordinates", pelingkupan role selain Admin/Supervisor/ESS,
 mesin workflow, Leave/Time/Attendance/Recruitment/Performance/Claim, Buzz/Dashboard/Directory, LDAP/OIDC/OAuth, frontend React. Lihat `docs/findings.md` bagian 5 untuk yang sengaja ditunda.

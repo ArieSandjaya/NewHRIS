@@ -10,6 +10,7 @@ using Ohrm.Core.Admin;
 using Ohrm.Core.Api;
 using Ohrm.Core.Authentication;
 using Ohrm.Core.Authorization;
+using Ohrm.Core.Pim;
 using Ohrm.Core.Organization;
 using Ohrm.Core.Setup;
 using Ohrm.Domain;
@@ -47,6 +48,12 @@ builder.Services.AddScoped<LocationService>();
 builder.Services.AddScoped<PayGradeService>();
 builder.Services.AddScoped<WorkShiftService>();
 builder.Services.AddScoped<OrganizationService>();
+builder.Services.AddScoped<EmployeeAccessService>();
+builder.Services.AddScoped<EmployeeService>();
+builder.Services.AddScoped<TerminationService>();
+builder.Services.AddScoped<ReportToService>();
+builder.Services.AddScoped<ReportingMethodService>();
+builder.Services.AddScoped<TerminationReasonService>();
 builder.Services.AddScoped<UserService>();
 
 // ---- MVC: every endpoint passes through the API authorization gate; model errors use the standard 422 body ----------
