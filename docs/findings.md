@@ -110,3 +110,15 @@ Catatan dan perbedaan:
 - `PUT /leave-period` ketika periode sudah didefinisikan memanggil `ILeavePeriodChangeHandler` (strategi entitlement FIFO, `handleLeavePeriodChange`); sampai tahap 5B isinya kosong, sehingga mengubah awal periode belum menyesuaikan entitlement.
 - `leave-types/eligible` (EligibleLeaveTypeAPI) menunggu entitlement; `WorkScheduleService` menunggu tahap 5C (dipakai saat menghitung hari cuti).
 - Kueri EF dan aritmetika tanggal belum teruji dengan database/`dotnet test`.
+
+## 9. Leave 5B-1: lapisan data entitlement dan saldo (OrangeHRM 5.9.1)
+Port dari `LeaveEntitlementService`, `LeaveEntitlementDao`, `FIFOEntitlementConsumptionStrategy` (bagian periode dan batas tanggal), `FIFOEntitlementConsumptionStrategyDao`
+dan `Entitlement/LeaveBalance`. Endpoint HTTP (entitlement, saldo) menyusul di 5B-2.
+- `linkLeaveToUnusedLeaveEntitlement` di PHP MENGURANGI `days_used` sebesar hari yang ditautkan (`setDaysUsed(getDaysUsed() - daysToAssign)`), yang tampak seperti bug (nilai bisa negatif). Tes upstream untuknya dinonaktifkan (`xtest`, TODO).
+  Port ini mengikuti kode apa adanya; perlu dikonfirmasi sebelum dipakai di produksi.
+- Saldo: `taken` menjumlahkan `l.length_days` penuh untuk setiap baris `ohrm_leave_leave_entitlement` (jika satu hari cuti terbagi di dua entitlement, terhitung dua kali); itu ikut dibawa.
+- `getValidLeaveEntitlements` di PHP menggabungkan tiga syarat tumpang tindih dengan OR dan syarat lain dengan AND (urutan `andWhere`/`orWhere` Doctrine); port memakai pengelompokan yang sama.
+- Strategi konsumsi dibaca dari konfigurasi di PHP (`leave.entitlement_consumption_algorithm`); di sini hanya FIFO yang ada, jadi konfigurasi itu tidak dibaca.
+- `handleLeaveCreate` dan `handleLeaveCancel` (pemakaian entitlement saat cuti dibuat atau dibatalkan) dipindah ke tahap 5C karena hanya dipanggil oleh permohonan cuti.
+- `PUT /leave-period` kini memanggil `FifoLeavePeriodChangeHandler` (sebelumnya kosong).
+- Belum teruji dengan database/`dotnet test`.
