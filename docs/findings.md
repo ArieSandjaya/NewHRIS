@@ -99,3 +99,14 @@ Port dari `AccessFlowStateMachineService`, `AccessFlowStateMachineDao` dan metod
 - Cache item workflow berlaku selama satu service (satu request), setara cache statis PHP; `ResetCache` dipanggil setelah menyimpan atau menghapus rekaman.
 - Tidak dibawa: helper "allowed candidate/vacancy/project list" (ditandai TODO di PHP, milik modul Recruitment/Time).
 - Belum diuji dengan database: kueri EF dan perbandingan role tanpa membedakan huruf besar/kecil bergantung pada collation tabel.
+
+## 8. Leave 5A: konfigurasi (OrangeHRM 5.9.1)
+LeaveType, Holiday, WorkWeek, LeavePeriod, LeaveConfigurationService dan MenuService.enableModuleMenuItems dibaca dari kode PHP lalu disamakan.
+Catatan dan perbedaan:
+- Parameter plain `ParamRule` diperlakukan wajib (konsisten dengan fase sebelumnya): `situational`, `date`, `recurring`, `length`, semua hari `workweek`, `startMonth`, `startDay`.
+- `GET /holidays` tanpa `fromDate`/`toDate`: di PHP menjadi kesalahan tipe (500); di sini 422 "Required". Hasil tidak memakai cache seperti `HolidayService` (hasil sama).
+- `GET /leave-periods` saat periode belum didefinisikan: di PHP `ServiceException`; di sini 400 dengan pesan yang sama.
+- Tanggal akhir periode jam 00:00, sehingga pada hari terakhir periode setelah tengah malam "periode saat ini" tidak ditemukan; ini kebiasaan PHP yang ikut dibawa (ada tesnya). Waktu "sekarang" memakai UTC (PHP memakai zona waktu server).
+- `PUT /leave-period` ketika periode sudah didefinisikan memanggil `ILeavePeriodChangeHandler` (strategi entitlement FIFO, `handleLeavePeriodChange`); sampai tahap 5B isinya kosong, sehingga mengubah awal periode belum menyesuaikan entitlement.
+- `leave-types/eligible` (EligibleLeaveTypeAPI) menunggu entitlement; `WorkScheduleService` menunggu tahap 5C (dipakai saat menghitung hari cuti).
+- Kueri EF dan aritmetika tanggal belum teruji dengan database/`dotnet test`.

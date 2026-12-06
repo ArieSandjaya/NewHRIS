@@ -55,7 +55,9 @@ Di balik reverse proxy, atur `ForwardedHeaders` agar pembatas laju melihat IP kl
 - **Irisan vertikal pertama** (login -> daftar karyawan terfilter role): `POST /api/v2/auth/login` lalu `GET /api/v2/pim/employees`. Sudah tersambung di kode, belum pernah dijalankan.
 - **Fase 4 (WorkflowStateMachine)**: `Ohrm.Core/Workflow`. `WorkflowStateMachineService` (port `AccessFlowStateMachineService`/`Dao` OrangeHRM 5.9.1: aksi yang diizinkan, `IsActionAllowed`, `GetNextState`, state yang dapat ditindak,
   simpan/hapus rekaman, ganti nama role) dan `UserWorkflowService` (port bagian workflow `BasicUserRoleManager`: gabungan semua role pengguna, penyaringan role per karyawan, prioritas aksi).
-  Konstanta workflow dan aksi dicocokkan dengan entity PHP. Tidak ada endpoint HTTP (aslinya juga tidak ada); modul Leave/Time/Attendance/Recruitment/Claim memakainya nanti.
+  Konstanta workflow dan aksi dicocokkan dengan entity PHP. Tidak ada endpoint HTTP (aslinya juga tidak ada); modul sisa Leave (5B entitlement, 5C permohonan), Time/Attendance/Recruitment/Claim memakainya nanti.
+- **Fase 5A (konfigurasi Leave)**: `/api/v2/leave/leave-types` (hapus lunak, nama unik termasuk yang terhapus), `/holidays` (ekspansi hari libur berulang per tahun), `/workweek` (model default/indexed),
+  `/leave-period` dan `/leave-periods` (riwayat periode, perhitungan periode dengan aritmetika tanggal PHP, aktivasi menu Leave saat pertama didefinisikan). Dicocokkan dengan OrangeHRM 5.9.1.
 
 ## Belum dikerjakan
 Lampiran spesifikasi job title (`JobSpecificationAPI`, butuh penyimpanan file), sisa PIM (kontak, kontak darurat, tanggungan, imigrasi, pendidikan, skill, dll.),

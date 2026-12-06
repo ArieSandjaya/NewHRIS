@@ -24,6 +24,12 @@ public static class ApiResponse
         return new ApiEnvelope<T>(data, new Dictionary<string, object?>(), new List<object>());
     }
 
+    /// <summary>Success body with extra meta entries (for example leavePeriodDefined).</summary>
+    public static ApiEnvelope<T> Ok<T>(T data, IDictionary<string, object?> meta)
+    {
+        return new ApiEnvelope<T>(data, meta, new List<object>());
+    }
+
     /// <summary>List body; <c>meta.total</c> is the total number of rows ignoring limit/offset.</summary>
     public static ApiEnvelope<IReadOnlyList<T>> List<T>(IReadOnlyList<T> items, int total)
     {
