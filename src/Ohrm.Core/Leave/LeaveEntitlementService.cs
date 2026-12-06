@@ -137,7 +137,7 @@ public sealed class LeaveEntitlementService
         {
             paged = paged.Take(q.Limit);
         }
-        return new PagedResult<LeaveEntitlement>(await paged.Include(e => e.LeaveType).ToListAsync(ct), total);
+        return new PagedResult<LeaveEntitlement>(await paged.Include(e => e.LeaveType).Include(e => e.Employee).Include(e => e.EntitlementTypeNav).ToListAsync(ct), total);
     }
 
     /// <summary>Sum of the entitled days of the matching entitlements (null when there are none).</summary>
@@ -148,7 +148,7 @@ public sealed class LeaveEntitlementService
 
     public Task<LeaveEntitlement?> GetAsync(int id, CancellationToken ct = default)
     {
-        return _db.LeaveEntitlements.Include(e => e.LeaveType).FirstOrDefaultAsync(e => e.Id == (uint)id, ct);
+        return _db.LeaveEntitlements.Include(e => e.LeaveType).Include(e => e.Employee).Include(e => e.EntitlementTypeNav).FirstOrDefaultAsync(e => e.Id == (uint)id, ct);
     }
 
     public async Task<IReadOnlyList<int>> GetExistingIdsAsync(IReadOnlyList<int> ids, CancellationToken ct = default)
@@ -183,7 +183,7 @@ public sealed class LeaveEntitlementService
     /// <summary>getMatchingEntitlements: the employee's entitlements with exactly these dates and leave type.</summary>
     public async Task<List<LeaveEntitlement>> GetMatchingEntitlementsAsync(int empNumber, DateTime? fromDate, DateTime? toDate, int? leaveTypeId, CancellationToken ct = default)
     {
-        var q = _db.LeaveEntitlements.Where(e => !e.Deleted && e.EmpNumber == empNumber);
+        var q = _db.LeaveEntitlements.Include(e => e.LeaveType).Include(e => e.Employee).Include(e => e.EntitlementTypeNav).Where(e => !e.Deleted && e.EmpNumber == empNumber);
         if (fromDate != null)
         {
             q = q.Where(e => e.FromDate == fromDate);

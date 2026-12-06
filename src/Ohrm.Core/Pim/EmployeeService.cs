@@ -268,6 +268,27 @@ public sealed class EmployeeService
         return await PageAsync(await BuildQueryAsync(f, numbers, ct), q, detailed, null, ct);
     }
 
+    /// <summary>The employees matching a subunit/location filter (any scope), sorted and paged; used by the leave entitlement screens.</summary>
+    public async Task<PagedResult<EmployeeBasic>> ListFilteredAsync(ListQuery q, int? subunitId, int? locationId, CancellationToken ct = default)
+    {
+        var search = new EmployeeSearch(null, null, null, null, null, subunitId, locationId, null, null);
+        var page = await PageAsync(await BuildQueryAsync(search, null, ct), q, false, null, ct);
+        return new PagedResult<EmployeeBasic>(page.Items.Cast<EmployeeBasic>().ToList(), page.Total);
+    }
+
+    /// <summary>getEmpNumbersByFilterParams: the numbers of all matching employees (no paging).</summary>
+    public async Task<List<int>> GetEmpNumbersAsync(int? subunitId, int? locationId, CancellationToken ct = default)
+    {
+        var search = new EmployeeSearch(null, null, null, null, null, subunitId, locationId, null, null);
+        return await (await BuildQueryAsync(search, null, ct)).Select(e => e.EmpNumber).ToListAsync(ct);
+    }
+
+    public async Task<EmployeeBasic?> GetBasicAsync(int empNumber, CancellationToken ct = default)
+    {
+        var e = await _db.Employees.AsNoTracking().FirstOrDefaultAsync(x => x.EmpNumber == empNumber && x.PurgedAt == null, ct);
+        return e == null ? null : ToBasic(e);
+    }
+
     /// <summary>GET /pim/employees/count (EmployeeCountAPI): not limited to the accessible employees.</summary>
     public async Task<int> CountAsync(EmployeeSearch f, CancellationToken ct = default)
     {

@@ -60,6 +60,7 @@ builder.Services.AddScoped<HolidayService>();
 builder.Services.AddScoped<WorkWeekService>();
 builder.Services.AddScoped<ILeavePeriodChangeHandler, FifoLeavePeriodChangeHandler>();
 builder.Services.AddScoped<LeaveEntitlementService>();
+builder.Services.AddScoped<LeaveEntitlementEndpointService>();
 builder.Services.AddScoped<LeavePeriodService>();
 builder.Services.AddScoped<EmployeeService>();
 builder.Services.AddScoped<TerminationService>();

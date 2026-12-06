@@ -122,3 +122,16 @@ dan `Entitlement/LeaveBalance`. Endpoint HTTP (entitlement, saldo) menyusul di 5
 - `handleLeaveCreate` dan `handleLeaveCancel` (pemakaian entitlement saat cuti dibuat atau dibatalkan) dipindah ke tahap 5C karena hanya dipanggil oleh permohonan cuti.
 - `PUT /leave-period` kini memanggil `FifoLeavePeriodChangeHandler` (sebelumnya kosong).
 - Belum teruji dengan database/`dotnet test`.
+
+## 10. Leave 5B-2: endpoint entitlement (OrangeHRM 5.9.1)
+`LeaveEntitlementAPI`, `EmployeeLeaveEntitlementAPI` dan `ValidationLeaveEntitlementValueAPI` dibaca dari PHP lalu diport.
+- `GET /leave-entitlements`: parameter `leaveTypeDeleted` WAJIB, karena parameter tanpa `notRequiredParamRule` bersifat wajib pada validator asli (kunci `Key` Respect, mandatory); ini mengikuti kode walau tampak tidak disengaja.
+  Validator asli juga menolak parameter yang tidak dikenal (`Unexpected Parameter`); itu belum ditiru di seluruh API.
+- Entitlement milik karyawan yang tidak dapat dijangkau: 403 (`checkLeaveEntitlementAccessible`), sedangkan parameter `empNumber` yang tidak dapat dijangkau: 422 (`IN_ACCESSIBLE_EMP_NUMBERS`).
+- Update entitlement tidak memeriksa `noOfDays >= daysUsed` (itu tugas endpoint validasi, dipanggil UI); menyimpan tetap menautkan cuti tanpa entitlement (lihat bagian 9).
+- Daftar `employees/leave-entitlements`: bila satu karyawan punya dua entitlement dalam rentang, PHP melempar `LogicException` (500); port melempar `InvalidOperationException`.
+- Bila periode cuti belum didefinisikan dan tanggal tidak diberikan: PHP error (objek null), di sini 400 "Leave Period Start Date Is Not Defined.".
+- Angka (hari, saldo) dikirim sebagai `double` seperti float PHP.
+- Belum ada (menunggu mesin permohonan cuti di 5C): `LeaveBalanceAPI` dan `EmployeeLeaveBalanceAPI` (memakai `LeaveApplicationService::createLeaveObjectListForAppliedRange`), `leave-types/eligible`,
+  `handleLeaveCreate`/`handleLeaveCancel`. Layanan saldo (`GetLeaveBalanceAsync`) sudah ada dan dipakai model `summary`.
+- Belum teruji dengan database/`dotnet test`.
