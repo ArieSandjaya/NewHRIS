@@ -55,16 +55,11 @@ public class FifoPeriodChangeTests
 
     [Theory]
     [InlineData("2026-01-01", 1, 1, "2026-12-31")]   // 1 January stays 1 January: the period ends on 31 December of its year
-    [InlineData("2026-01-01", 7, 1, "2026-06-30")]   // new start 1 July: ends the day before that, in the following year -> 2027-06-30
+    [InlineData("2026-01-01", 7, 1, "2027-06-30")]   // new start 1 July: (start year + 1)-07-01 minus one day
     [InlineData("2025-07-01", 7, 1, "2026-06-30")]
     [InlineData("2025-04-01", 1, 1, "2025-12-31")]
     public void New_end_date_of_the_current_period(string periodStart, int newMonth, int newDay, string expected)
     {
-        var result = FifoLeavePeriodChangeHandler.NewEndDateForCurrentPeriod(D(periodStart), newMonth, newDay);
-        if (periodStart == "2026-01-01" && newMonth == 7)
-        {
-            expected = "2027-06-30"; // start year + 1, month 7, day 1, minus one day
-        }
-        Assert.Equal(D(expected), result);
+        Assert.Equal(D(expected), FifoLeavePeriodChangeHandler.NewEndDateForCurrentPeriod(D(periodStart), newMonth, newDay));
     }
 }
