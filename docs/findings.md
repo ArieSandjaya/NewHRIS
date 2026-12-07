@@ -135,3 +135,12 @@ dan `Entitlement/LeaveBalance`. Endpoint HTTP (entitlement, saldo) menyusul di 5
 - Belum ada (menunggu mesin permohonan cuti di 5C): `LeaveBalanceAPI` dan `EmployeeLeaveBalanceAPI` (memakai `LeaveApplicationService::createLeaveObjectListForAppliedRange`), `leave-types/eligible`,
   `handleLeaveCreate`/`handleLeaveCancel`. Layanan saldo (`GetLeaveBalanceAsync`) sudah ada dan dipakai model `summary`.
 - Belum teruji dengan database/`dotnet test`.
+
+## 11. Leave 5C-1a: mesin hari cuti (OrangeHRM 5.9.1)
+Port dari `AbstractLeaveAllocationService` (bagian hitung), `LeaveDuration`, `LeaveParameterObject`, `WorkScheduleService` dan `WorkSchedule/BasicWorkSchedule` sebagai fungsi murni yang diuji:
+`LeaveAllocationRules` (durasi, setengah hari, jam spesifik, akhir pekan, hari libur, setengah hari libur, batas jam kerja, jendela waktu untuk cek tumpang tindih) dan `WorkScheduleService`
+(shift karyawan atau shift default dari konfigurasi `admin.default_workshift_*`, minggu kerja, hari libur berulang berdasarkan bulan dan tanggal).
+- Status hari kerja berbeda antara apply dan assign: apply membiarkan hari libur menimpa akhir pekan, assign membiarkan akhir pekan menang; karena itu pemanggil memberi fungsi status (isWeekend, isHoliday, tanggal).
+- `HolidayService::isHalfDay` membandingkan panjang hari libur dengan panjang shift DEFAULT dari konfigurasi (bukan shift karyawan); ikut dibawa.
+- Jam dihitung sebagai menit penuh (detik diabaikan) seperti `dateDiffInHours`; waktu memakai `TimeSpan` (bukan `DateTime` hari ini seperti di PHP), hasilnya sama.
+- Belum ada: `LeaveRequestDao` (cek tumpang tindih, `saveLeaveRequest`), `handleLeaveCreate`/`handleLeaveCancel` FIFO, `LeaveApplicationService`/`LeaveAssignmentService`, endpoint permohonan cuti, komentar, laporan, saldo.
