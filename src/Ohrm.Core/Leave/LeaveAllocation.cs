@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using Ohrm.Core.Admin;
 using Ohrm.Domain;
 using Ohrm.Domain.Entities;
 
@@ -392,30 +393,4 @@ public sealed class BasicWorkSchedule : IWorkSchedule
     public bool IsHalfDayByHoliday(DateTime day) => HolidayOn(day) is { } h && h.Length >= WorkWeekService.HalfDay && h.Length < _defaultShiftLength;
 
     public bool IsHalfDayHoliday(DateTime day) => HolidayOn(day) is { } h && h.Length == HolidayRules.HalfDay;
-}
-
-// Add this helper class to parse work shift times from string to TimeSpan
-internal static class WorkShiftTimes
-{
-    public static bool TryParse(string? value, out TimeSpan result)
-    {
-        if (TimeSpan.TryParse(value, out result))
-        {
-            return true;
-        }
-        // Accept "HH:mm" format as fallback
-        if (!string.IsNullOrEmpty(value))
-        {
-            var parts = value.Split(':');
-            if (parts.Length == 2 &&
-                int.TryParse(parts[0], out var hours) &&
-                int.TryParse(parts[1], out var minutes))
-            {
-                result = new TimeSpan(hours, minutes, 0);
-                return true;
-            }
-        }
-        result = default;
-        return false;
-    }
 }

@@ -1,13 +1,8 @@
 # OrangeHRM -> .NET 8 + MySQL
 
-<<<<<<< HEAD
-HRMS dengan ASP.NET Core dan MySQL. Urutan kerja mengikuti ketergantungan modul pada aplikasi asli:
-fondasi data -> platform Core -> master data/user -> PIM -> workflow -> modul bisnis. Status: **fondasi data dan platform Core selesai**,
-=======
 Pembangunan ulang OrangeHRM 5.9.1 dengan ASP.NET Core dan MySQL. Urutan kerja mengikuti ketergantungan modul pada aplikasi asli:
 fondasi data -> platform Core -> master data/user -> PIM -> workflow -> modul bisnis. Status: **fondasi data, platform Core, dan master data Admin (Fase 2) selesai kecuali lampiran job specification, PIM inti (Fase 3), dan WorkflowStateMachine (Fase 4) sudah ditulis**,
->>>>>>> e5f1b52fe8cdbcf1d7558d10ad8a041eb36b8249
-dengan satu catatan besar: kode C# **belum pernah dikompilasi atau dijalankan** (lingkungan pembuatnya tidak punya .NET SDK/MySQL).
+dengan satu catatan: kode C# sudah dibangun oleh pemilik repo (perbaikan kompilasi pertama sudah masuk), tetapi `dotnet test` penuh dan kueri terhadap MySQL belum diverifikasi.
 
 ## Struktur
 | Path | Isi |
