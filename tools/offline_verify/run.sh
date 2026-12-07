@@ -6,7 +6,7 @@ cd "$(dirname "$0")"
 mkdir -p build/Tests && cd build
 python3 ../gen.py && mv Core.cs . 2>/dev/null || true
 cp ../Shim.cs ../Globals.cs .
-for f in LeaveConfigTests LeaveAllocationTests ReferenceDataTests PimLogicTests LeaveEntitlementTests UpstreamLeavePeriodTests UpstreamHolidayTests; do cp ../../../src/Ohrm.Core.Tests/$f.cs Tests/; done
+for f in LeaveConfigTests LeaveAllocationTests ReferenceDataTests PimLogicTests LeaveEntitlementTests UpstreamLeavePeriodTests UpstreamHolidayTests FifoConsumptionTests; do cp ../../../src/Ohrm.Core.Tests/$f.cs Tests/; done
 REF=$(ls -d /usr/lib/dotnet/packs/Microsoft.NETCore.App.Ref/*/ref/net8.0); REFS=$(for f in $REF/*.dll; do echo -n "-r:$f "; done)
 RUNTIME=$(ls /usr/lib/dotnet/shared/Microsoft.NETCore.App/ | head -1)
 echo "{\"runtimeOptions\":{\"tfm\":\"net8.0\",\"framework\":{\"name\":\"Microsoft.NETCore.App\",\"version\":\"$RUNTIME\"}}}" > v.runtimeconfig.json

@@ -152,3 +152,14 @@ Dua berkas tes diturunkan dari tes PHP bawaan 5.9.1 sebagai uji pembanding:
 - `UpstreamLeavePeriodTests`: data `getMaxAllowedLeavePeriodEndDateDataProvider` (6 kasus) dan `testGetListOfDates` dari `LeavePeriodServiceTest.php`.
 - `UpstreamHolidayTests`: fixture dan hasil yang diharapkan dari `HolidayServiceTest.php` (RecurringOtherYear, RecurringMultiYear, RecurringPartYear, CheckUniqueness).
 Yang belum terverifikasi dengan cara ini: semua kueri EF/MySQL, endpoint ASP.NET, dan tes PHP yang memakai database dan fixture (DAO, API).
+
+## 13. Leave 5C-1b: konsumsi entitlement FIFO dan penyimpanan permohonan (OrangeHRM 5.9.1)
+Port dari `FIFOEntitlementConsumptionStrategy::handleLeaveCreate/handleLeaveCancel` (satu loop yang sama), `LeaveRequestDao::saveLeaveRequest` dan `changeLeaveStatus`.
+- Algoritma alokasi dibuat sebagai fungsi murni (`FifoConsumption.Allocate/ForCreate`) dan diuji dengan enam kasus aktif dari `FIFOEntitlementConsumptionStrategyTest.php` ditambah kasus hitungan tangan
+  (109 tes lolos lewat `tools/offline_verify/run.sh`). Tes upstream yang diawali `xtest` (dinonaktifkan di PHP) tidak dipakai.
+- `handleLeaveCancel` memakai panjang PENUH hari cuti lain tanpa entitlement (bukan sisa), seperti di PHP.
+- `saveLeaveRequest` menolak dengan "Leave Quota will Exceed" bila `days_used` baru melebihi `no_of_days` lebih dari 0,0001; PHP juga mengunci baris entitlement (`PESSIMISTIC_WRITE`), di sini hanya transaksi (kunci baris belum ditiru).
+- Bagian "TODO: Need to update days_used here" di PHP (perubahan untuk hari cuti yang sudah ada saat menyimpan) ikut dibawa: tautan diganti tanpa mengubah `days_used`.
+- Temuan penting: tipe entitas `Leave` bertabrakan dengan namespace `Ohrm.Core.Leave` (kesalahan kompilasi CS0118, tidak terdeteksi `csharp_check.py`); dipecahkan dengan alias `LeaveRow`.
+  Ini contoh mengapa `dotnet build` penuh tetap wajib; bagian berbasis EF belum pernah dikompilasi.
+- Belum ada: `LeaveApplicationService`/`LeaveAssignmentService`, `LeaveRequestDao` sisanya (tumpang tindih, durasi total, pencarian), endpoint, komentar, laporan, saldo.
