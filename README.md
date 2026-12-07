@@ -1,7 +1,12 @@
 # OrangeHRM -> .NET 8 + MySQL
 
+<<<<<<< HEAD
 HRMS dengan ASP.NET Core dan MySQL. Urutan kerja mengikuti ketergantungan modul pada aplikasi asli:
 fondasi data -> platform Core -> master data/user -> PIM -> workflow -> modul bisnis. Status: **fondasi data dan platform Core selesai**,
+=======
+Pembangunan ulang OrangeHRM 5.9.1 dengan ASP.NET Core dan MySQL. Urutan kerja mengikuti ketergantungan modul pada aplikasi asli:
+fondasi data -> platform Core -> master data/user -> PIM -> workflow -> modul bisnis. Status: **fondasi data, platform Core, dan master data Admin (Fase 2) selesai kecuali lampiran job specification, PIM inti (Fase 3), dan WorkflowStateMachine (Fase 4) sudah ditulis**,
+>>>>>>> e5f1b52fe8cdbcf1d7558d10ad8a041eb36b8249
 dengan satu catatan besar: kode C# **belum pernah dikompilasi atau dijalankan** (lingkungan pembuatnya tidak punya .NET SDK/MySQL).
 
 ## Struktur
@@ -33,7 +38,9 @@ Untuk HTTP lokal tanpa TLS set `Session:SecureCookie` ke `false` (cookie `Secure
 - **Setup**: `SetupService` membuat organisasi, admin `0001`, user admin (perintah CLI di atas).
 - **Fase 2 (Admin)**: pohon organisasi `Subunit` (nested set; SQL-nya dibuktikan dengan 36.000 operasi acak di `tools/verify/nested_set_sim.py`),
   `JobTitle` (hapus lunak, nama bisa dipakai ulang setelah dihapus), `EmploymentStatus`, `JobCategory`, dan `User` (kebijakan password, role harus assignable,
-  hapus lunak, tidak bisa menghapus diri sendiri atau Admin aktif terakhir). Endpoint: `/api/v2/admin/{subunits,job-titles,employment-statuses,job-categories,users,nationalities}`.
+  hapus lunak, tidak bisa menghapus diri sendiri atau Admin aktif terakhir). Endpoint: `/api/v2/admin/{subunits,job-titles,employment-statuses,job-categories,users}`.
+- **Fase 2 (sisa master data)**: `nationalities`, `education`, `licenses`, `languages`, `memberships` (CRUD nama unik, `NamedService<T>`), `skills`, `locations` (filter name/city/countryCode, jumlah karyawan),
+  `pay-grades` (+ `/{id}/currencies`, `/{id}/allowed-currencies`), `work-shifts` (jam/hari dihitung server, penugasan karyawan), `organization` (GET/PUT).
 
 ## Pengerasan dibanding aplikasi PHP
 Perbandingan MD5 lama konstan-waktu dan eksak (PHP memakai `==` longgar); waktu login user tak dikenal disamakan; `sortField` whitelist dan `limit` dibatasi;
@@ -47,6 +54,19 @@ Di balik reverse proxy, atur `ForwardedHeaders` agar pembatas laju melihat IP kl
   dan kecocokan nama API paket NuGet. `EfPermissionStore`, `EfRoleFacts`, `LoginService`, `SetupService` tidak punya tes (butuh MySQL; rencana: Testcontainers).
 - Tes paritas membandingkan C# dengan implementasi Python yang saya tulis dari pembacaan PHP yang sama, jadi menangkap kesalahan implementasi, bukan salah baca.
 
+- **Fase 3 (PIM inti)**: `/api/v2/pim/employees` (daftar terfilter role, detail, buat, hapus), `/{empNumber}/personal-details`, `/{empNumber}/job-details`,
+  `/{empNumber}/terminations` (POST terminasi, DELETE aktifkan kembali, GET/PUT `/{id}`), `/{empNumber}/supervisors` dan `/subordinates` (CRUD), `/{empNumber}/report-to/allowed`, `/employees/count`,
+  `reporting-methods`, `termination-reasons`. Pelingkupan data: diri sendiri selalu boleh, Admin semua karyawan, Supervisor bawahan langsung, ESS tidak ada (422 bila ditolak). Sudah dibandingkan dengan OrangeHRM 5.9.1, lihat `docs/findings.md` bagian 6.
+- **Irisan vertikal pertama** (login -> daftar karyawan terfilter role): `POST /api/v2/auth/login` lalu `GET /api/v2/pim/employees`. Sudah tersambung di kode, belum pernah dijalankan.
+- **Fase 4 (WorkflowStateMachine)**: `Ohrm.Core/Workflow`. `WorkflowStateMachineService` (port `AccessFlowStateMachineService`/`Dao` OrangeHRM 5.9.1: aksi yang diizinkan, `IsActionAllowed`, `GetNextState`, state yang dapat ditindak,
+  simpan/hapus rekaman, ganti nama role) dan `UserWorkflowService` (port bagian workflow `BasicUserRoleManager`: gabungan semua role pengguna, penyaringan role per karyawan, prioritas aksi).
+  Konstanta workflow dan aksi dicocokkan dengan entity PHP. Tidak ada endpoint HTTP (aslinya juga tidak ada); modul sisa Leave (5C permohonan cuti, endpoint saldo, jenis cuti yang memenuhi syarat), Time/Attendance/Recruitment/Claim memakainya nanti.
+- **Fase 5A (konfigurasi Leave)**: `/api/v2/leave/leave-types` (hapus lunak, nama unik termasuk yang terhapus), `/holidays` (ekspansi hari libur berulang per tahun), `/workweek` (model default/indexed),
+  `/leave-period` dan `/leave-periods` (riwayat periode, perhitungan periode dengan aritmetika tanggal PHP, aktivasi menu Leave saat pertama didefinisikan). Dicocokkan dengan OrangeHRM 5.9.1.
+- **Fase 5B (entitlement)**: `/api/v2/leave/leave-entitlements` (daftar dengan meta `sum`, `model=default|summary`, buat satu karyawan atau massal, ubah, hapus, `{id}/validation/entitlements`),
+  `/employees/{empNumber}/leave-entitlements` dan `/employees/leave-entitlements`; layanan saldo dan penyesuaian entitlement saat periode berubah (FIFO). Dari OrangeHRM 5.9.1.
+
 ## Belum dikerjakan
-Sisa master data Admin (Location, Pay Grade, Work Shift, Skill/Education/License/Language/Membership, Organization info, Nationality tulis), lampiran spesifikasi job title, PIM (Employee, ReportTo, terminasi, pelingkupan data `self`), mesin workflow, Leave/Time/Attendance/Recruitment/Performance/Claim,
-Buzz/Dashboard/Directory, LDAP/OIDC/OAuth, frontend React. Lihat `docs/findings.md` bagian 5 untuk yang sengaja ditunda.
+Lampiran spesifikasi job title (`JobSpecificationAPI`, butuh penyimpanan file), sisa PIM (kontak, kontak darurat, tanggungan, imigrasi, pendidikan, skill, dll.),
+Country/Province (tidak ada API-nya di seed), daftar "allowed supervisors/subordinates", pelingkupan role selain Admin/Supervisor/ESS,
+Leave/Time/Attendance/Recruitment/Performance/Claim, Buzz/Dashboard/Directory, LDAP/OIDC/OAuth, frontend React. Lihat `docs/findings.md` bagian 5 untuk yang sengaja ditunda.

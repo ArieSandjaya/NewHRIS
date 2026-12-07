@@ -77,8 +77,6 @@ public sealed class EmploymentStatusesController : ControllerBase
         _service = service;
     }
 
-    public sealed record NameRequest(string? Name);
-
     [HttpGet]
     [LegacyApi(Api)]
     public async Task<IActionResult> List([FromQuery] string? limit, [FromQuery] string? offset, [FromQuery] string? sortField, [FromQuery] string? sortOrder, CancellationToken ct)
@@ -131,8 +129,6 @@ public sealed class JobCategoriesController : ControllerBase
     {
         _service = service;
     }
-
-    public sealed record NameRequest(string? Name);
 
     [HttpGet]
     [LegacyApi(Api)]

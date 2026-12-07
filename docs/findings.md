@@ -72,3 +72,83 @@ Data per-instans dibuat oleh wizard setup (bukan seed); `SetupService` di .NET h
 - 36 screen tanpa route halaman (aksi legacy seperti `deleteJobTitle`): dipertahankan sampai dibuktikan tidak dipakai.
 - Tiga kolom `array` (`ohrm_mail_queue`) berisi `serialize()` PHP; disimpan LONGTEXT.
 - 19 tabel di migrasi tanpa entity: 17 sisa era 3.x, `ohrm_migration_log` (infrastruktur installer), dan satu join table yang dijadikan entity sintetis.
+
+## 6. Perbandingan dengan OrangeHRM 5.9.1 (sisa Fase 2 dan Fase 3)
+Sisa master data Admin dan PIM inti pertama kali ditulis tanpa sumber PHP, lalu dibandingkan dan diperbaiki terhadap kode OrangeHRM 5.9.1
+(`src/plugins/orangehrmAdminPlugin` dan `orangehrmPimPlugin`). Yang sudah disamakan: rute, nama parameter, alias `sortField` (misalnya `n.name`,
+`location.name`, `employee.lastName`), panjang maksimum, aturan validasi, bentuk JSON model, upsert mata uang pay grade, `hoursPerDay` dari klien,
+Organization (GET kosong, PUT membuat baris, nama subunit akar ikut berubah), Location (nama tidak unik, regex telepon), pelingkupan akses karyawan
+(`IN_ACCESSIBLE_EMP_NUMBERS`: diri sendiri, Admin semua, Supervisor bawahan LANGSUNG, selain itu tidak ada; kegagalan 422), gerbang workflow
+`FLOW_EMPLOYEE` untuk buat/hapus karyawan, terminasi sebagai sumber daya `/terminations`, ReportTo hanya dengan pemeriksaan yang ada di PHP.
+
+Perbedaan yang sengaja dipertahankan atau belum selesai:
+- Layanan fase sebelumnya (Subunit, JobTitle, EmploymentStatus, JobCategory, User) belum dibandingkan ulang dan masih memakai `sortField` nama pendek.
+- `limit` dibatasi 1000 dan `limit=0` hanya untuk daftar referensi kecil (pengerasan lama); daftar karyawan tidak menerima `limit=0`.
+- Pemeriksaan keberadaan id (job title, status, kategori, subunit, lokasi, kewarganegaraan, reporting method) mengembalikan 422; di PHP itu menjadi kesalahan FK.
+- Hapus karyawan membersihkan ReportTo dan catatan terminasi sendiri karena `db/schema.sql` hanya punya 4 `ON DELETE`; database OrangeHRM asli memiliki lebih banyak CASCADE/SET NULL. Perlu dicek ulang pembangkit skema.
+- Belum ada: field personal details yang bergantung konfigurasi (nickname, smoker, military service, SSN, SIN), foto karyawan, event (joined date changed, dll.), meta pada `/employees/count`,
+  lampiran spesifikasi job title, endpoint PIM lainnya.
+- Counter `hs_hr_unique_id` dinaikkan satu per karyawan baru (meniru `incrementId`); kolom `emp_number` diasumsikan AUTO_INCREMENT.
+- Terjemahan LINQ Pomelo belum diuji (belum ada `dotnet build`/MySQL).
+
+## 7. WorkflowStateMachine (Fase 4)
+Port dari `AccessFlowStateMachineService`, `AccessFlowStateMachineDao` dan metode workflow `BasicUserRoleManager` (OrangeHRM 5.9.1).
+- Koreksi Fase 3: workflow Leave adalah `4` (bukan `0`), sehingga ESS dipetakan ke "ESS User" di semua workflow kecuali Leave. Seed memang memakai `ESS` untuk workflow 4.
+- Nama role dibandingkan oleh database (tidak peka huruf besar/kecil), seperti PHP; seed menyimpan `ADMIN`, `SUPERVISOR`, `ESS USER`, `HIRING MANAGER`.
+- Penyaringan role per karyawan: Supervisor hanya bila karyawan itu bawahan LANGSUNG pengguna, ESS hanya untuk catatan sendiri (seperti `filterRoles`).
+- Cache item workflow berlaku selama satu service (satu request), setara cache statis PHP; `ResetCache` dipanggil setelah menyimpan atau menghapus rekaman.
+- Tidak dibawa: helper "allowed candidate/vacancy/project list" (ditandai TODO di PHP, milik modul Recruitment/Time).
+- Belum diuji dengan database: kueri EF dan perbandingan role tanpa membedakan huruf besar/kecil bergantung pada collation tabel.
+
+## 8. Leave 5A: konfigurasi (OrangeHRM 5.9.1)
+LeaveType, Holiday, WorkWeek, LeavePeriod, LeaveConfigurationService dan MenuService.enableModuleMenuItems dibaca dari kode PHP lalu disamakan.
+Catatan dan perbedaan:
+- Parameter plain `ParamRule` diperlakukan wajib (konsisten dengan fase sebelumnya): `situational`, `date`, `recurring`, `length`, semua hari `workweek`, `startMonth`, `startDay`.
+- `GET /holidays` tanpa `fromDate`/`toDate`: di PHP menjadi kesalahan tipe (500); di sini 422 "Required". Hasil tidak memakai cache seperti `HolidayService` (hasil sama).
+- `GET /leave-periods` saat periode belum didefinisikan: di PHP `ServiceException`; di sini 400 dengan pesan yang sama.
+- Tanggal akhir periode jam 00:00, sehingga pada hari terakhir periode setelah tengah malam "periode saat ini" tidak ditemukan; ini kebiasaan PHP yang ikut dibawa (ada tesnya). Waktu "sekarang" memakai UTC (PHP memakai zona waktu server).
+- `PUT /leave-period` ketika periode sudah didefinisikan memanggil `ILeavePeriodChangeHandler` (strategi entitlement FIFO, `handleLeavePeriodChange`); sampai tahap 5B isinya kosong, sehingga mengubah awal periode belum menyesuaikan entitlement.
+- `leave-types/eligible` (EligibleLeaveTypeAPI) menunggu entitlement; `WorkScheduleService` menunggu tahap 5C (dipakai saat menghitung hari cuti).
+- Kueri EF dan aritmetika tanggal belum teruji dengan database/`dotnet test`.
+
+## 9. Leave 5B-1: lapisan data entitlement dan saldo (OrangeHRM 5.9.1)
+Port dari `LeaveEntitlementService`, `LeaveEntitlementDao`, `FIFOEntitlementConsumptionStrategy` (bagian periode dan batas tanggal), `FIFOEntitlementConsumptionStrategyDao`
+dan `Entitlement/LeaveBalance`. Endpoint HTTP (entitlement, saldo) menyusul di 5B-2.
+- `linkLeaveToUnusedLeaveEntitlement` di PHP MENGURANGI `days_used` sebesar hari yang ditautkan (`setDaysUsed(getDaysUsed() - daysToAssign)`), yang tampak seperti bug (nilai bisa negatif). Tes upstream untuknya dinonaktifkan (`xtest`, TODO).
+  Port ini mengikuti kode apa adanya; perlu dikonfirmasi sebelum dipakai di produksi.
+- Saldo: `taken` menjumlahkan `l.length_days` penuh untuk setiap baris `ohrm_leave_leave_entitlement` (jika satu hari cuti terbagi di dua entitlement, terhitung dua kali); itu ikut dibawa.
+- `getValidLeaveEntitlements` di PHP menggabungkan tiga syarat tumpang tindih dengan OR dan syarat lain dengan AND (urutan `andWhere`/`orWhere` Doctrine); port memakai pengelompokan yang sama.
+- Strategi konsumsi dibaca dari konfigurasi di PHP (`leave.entitlement_consumption_algorithm`); di sini hanya FIFO yang ada, jadi konfigurasi itu tidak dibaca.
+- `handleLeaveCreate` dan `handleLeaveCancel` (pemakaian entitlement saat cuti dibuat atau dibatalkan) dipindah ke tahap 5C karena hanya dipanggil oleh permohonan cuti.
+- `PUT /leave-period` kini memanggil `FifoLeavePeriodChangeHandler` (sebelumnya kosong).
+- Belum teruji dengan database/`dotnet test`.
+
+## 10. Leave 5B-2: endpoint entitlement (OrangeHRM 5.9.1)
+`LeaveEntitlementAPI`, `EmployeeLeaveEntitlementAPI` dan `ValidationLeaveEntitlementValueAPI` dibaca dari PHP lalu diport.
+- `GET /leave-entitlements`: parameter `leaveTypeDeleted` WAJIB, karena parameter tanpa `notRequiredParamRule` bersifat wajib pada validator asli (kunci `Key` Respect, mandatory); ini mengikuti kode walau tampak tidak disengaja.
+  Validator asli juga menolak parameter yang tidak dikenal (`Unexpected Parameter`); itu belum ditiru di seluruh API.
+- Entitlement milik karyawan yang tidak dapat dijangkau: 403 (`checkLeaveEntitlementAccessible`), sedangkan parameter `empNumber` yang tidak dapat dijangkau: 422 (`IN_ACCESSIBLE_EMP_NUMBERS`).
+- Update entitlement tidak memeriksa `noOfDays >= daysUsed` (itu tugas endpoint validasi, dipanggil UI); menyimpan tetap menautkan cuti tanpa entitlement (lihat bagian 9).
+- Daftar `employees/leave-entitlements`: bila satu karyawan punya dua entitlement dalam rentang, PHP melempar `LogicException` (500); port melempar `InvalidOperationException`.
+- Bila periode cuti belum didefinisikan dan tanggal tidak diberikan: PHP error (objek null), di sini 400 "Leave Period Start Date Is Not Defined.".
+- Angka (hari, saldo) dikirim sebagai `double` seperti float PHP.
+- Belum ada (menunggu mesin permohonan cuti di 5C): `LeaveBalanceAPI` dan `EmployeeLeaveBalanceAPI` (memakai `LeaveApplicationService::createLeaveObjectListForAppliedRange`), `leave-types/eligible`,
+  `handleLeaveCreate`/`handleLeaveCancel`. Layanan saldo (`GetLeaveBalanceAsync`) sudah ada dan dipakai model `summary`.
+- Belum teruji dengan database/`dotnet test`.
+
+## 11. Leave 5C-1a: mesin hari cuti (OrangeHRM 5.9.1)
+Port dari `AbstractLeaveAllocationService` (bagian hitung), `LeaveDuration`, `LeaveParameterObject`, `WorkScheduleService` dan `WorkSchedule/BasicWorkSchedule` sebagai fungsi murni yang diuji:
+`LeaveAllocationRules` (durasi, setengah hari, jam spesifik, akhir pekan, hari libur, setengah hari libur, batas jam kerja, jendela waktu untuk cek tumpang tindih) dan `WorkScheduleService`
+(shift karyawan atau shift default dari konfigurasi `admin.default_workshift_*`, minggu kerja, hari libur berulang berdasarkan bulan dan tanggal).
+- Status hari kerja berbeda antara apply dan assign: apply membiarkan hari libur menimpa akhir pekan, assign membiarkan akhir pekan menang; karena itu pemanggil memberi fungsi status (isWeekend, isHoliday, tanggal).
+- `HolidayService::isHalfDay` membandingkan panjang hari libur dengan panjang shift DEFAULT dari konfigurasi (bukan shift karyawan); ikut dibawa.
+- Jam dihitung sebagai menit penuh (detik diabaikan) seperti `dateDiffInHours`; waktu memakai `TimeSpan` (bukan `DateTime` hari ini seperti di PHP), hasilnya sama.
+- Belum ada: `LeaveRequestDao` (cek tumpang tindih, `saveLeaveRequest`), `handleLeaveCreate`/`handleLeaveCancel` FIFO, `LeaveApplicationService`/`LeaveAssignmentService`, endpoint permohonan cuti, komentar, laporan, saldo.
+
+## 12. Verifikasi terhadap tes bawaan OrangeHRM
+`dotnet build` penuh belum bisa dijalankan di lingkungan pembuatan (NuGet tidak terjangkau), tetapi kompiler C# dan runtime .NET 8 bisa dipasang dari apt.
+`tools/offline_verify/run.sh` mengompilasi hanya kelas logika murni (tanpa EF) dengan xunit tiruan kecil dan menjalankan tesnya (99 tes lolos saat ditulis).
+Dua berkas tes diturunkan dari tes PHP bawaan 5.9.1 sebagai uji pembanding:
+- `UpstreamLeavePeriodTests`: data `getMaxAllowedLeavePeriodEndDateDataProvider` (6 kasus) dan `testGetListOfDates` dari `LeavePeriodServiceTest.php`.
+- `UpstreamHolidayTests`: fixture dan hasil yang diharapkan dari `HolidayServiceTest.php` (RecurringOtherYear, RecurringMultiYear, RecurringPartYear, CheckUniqueness).
+Yang belum terverifikasi dengan cara ini: semua kueri EF/MySQL, endpoint ASP.NET, dan tes PHP yang memakai database dan fixture (DAO, API).
