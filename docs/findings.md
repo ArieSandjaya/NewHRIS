@@ -144,3 +144,11 @@ Port dari `AbstractLeaveAllocationService` (bagian hitung), `LeaveDuration`, `Le
 - `HolidayService::isHalfDay` membandingkan panjang hari libur dengan panjang shift DEFAULT dari konfigurasi (bukan shift karyawan); ikut dibawa.
 - Jam dihitung sebagai menit penuh (detik diabaikan) seperti `dateDiffInHours`; waktu memakai `TimeSpan` (bukan `DateTime` hari ini seperti di PHP), hasilnya sama.
 - Belum ada: `LeaveRequestDao` (cek tumpang tindih, `saveLeaveRequest`), `handleLeaveCreate`/`handleLeaveCancel` FIFO, `LeaveApplicationService`/`LeaveAssignmentService`, endpoint permohonan cuti, komentar, laporan, saldo.
+
+## 12. Verifikasi terhadap tes bawaan OrangeHRM
+`dotnet build` penuh belum bisa dijalankan di lingkungan pembuatan (NuGet tidak terjangkau), tetapi kompiler C# dan runtime .NET 8 bisa dipasang dari apt.
+`tools/offline_verify/run.sh` mengompilasi hanya kelas logika murni (tanpa EF) dengan xunit tiruan kecil dan menjalankan tesnya (99 tes lolos saat ditulis).
+Dua berkas tes diturunkan dari tes PHP bawaan 5.9.1 sebagai uji pembanding:
+- `UpstreamLeavePeriodTests`: data `getMaxAllowedLeavePeriodEndDateDataProvider` (6 kasus) dan `testGetListOfDates` dari `LeavePeriodServiceTest.php`.
+- `UpstreamHolidayTests`: fixture dan hasil yang diharapkan dari `HolidayServiceTest.php` (RecurringOtherYear, RecurringMultiYear, RecurringPartYear, CheckUniqueness).
+Yang belum terverifikasi dengan cara ini: semua kueri EF/MySQL, endpoint ASP.NET, dan tes PHP yang memakai database dan fixture (DAO, API).
