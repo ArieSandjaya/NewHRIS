@@ -60,7 +60,7 @@ public sealed class SetupService
         await using var tx = await _db.Database.BeginTransactionAsync(ct);
 
         // 1. organization info
-        _db.Organizations.Add(new Organization { Name = request.OrganizationName, Country = request.CountryCode });
+        _db.Organizations.Add(new Ohrm.Domain.Entities.Organization { Name = request.OrganizationName, Country = request.CountryCode });
 
         // 2. the root of the organization tree (nested set, level 0) carries the organization name
         var root = await _db.Subunits.FirstAsync(s => s.Level == (ushort)0, ct);

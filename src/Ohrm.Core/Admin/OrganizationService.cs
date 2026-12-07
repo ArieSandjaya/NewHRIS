@@ -70,7 +70,7 @@ public sealed class OrganizationService
         var row = await _db.Organizations.OrderBy(o => o.Id).FirstOrDefaultAsync(ct);
         if (row == null)
         {
-            row = new Organization();
+            row = new Ohrm.Domain.Entities.Organization();
             _db.Organizations.Add(row);
         }
         row.Name = i.Name!;
@@ -96,7 +96,7 @@ public sealed class OrganizationService
         return ToView(row);
     }
 
-    private static OrganizationView ToView(Organization o)
+    private static OrganizationView ToView(Ohrm.Domain.Entities.Organization o)
     {
         return new OrganizationView(o.Name, o.TaxId, o.RegistrationNumber, o.Phone, o.Fax, o.Email, o.Country, o.Province, o.City, o.ZipCode, o.Street1, o.Street2, o.Note);
     }
