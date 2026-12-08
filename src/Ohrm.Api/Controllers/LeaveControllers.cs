@@ -311,3 +311,112 @@ public sealed class EmployeeLeaveEntitlementsController : ControllerBase
         return Ok(ApiResponse.List<EmployeeEntitlementView>(page.Items, page.Total));
     }
 }
+
+public sealed record DurationRequest(string? Type, string? FromTime, string? ToTime);
+
+public sealed record LeaveRequestBody(
+    int? LeaveTypeId, string? FromDate, string? ToDate, string? Comment, DurationRequest? Duration, DurationRequest? EndDuration, string? PartialOption, int? EmpNumber);
+
+/// <summary>Shared by the two leave request controllers (EmployeeLeaveRequestAPI is the base of MyLeaveRequestAPI in the original).</summary>
+public abstract class LeaveRequestControllerBase : ControllerBase
+{
+    private readonly LeaveRequestEndpointService _service;
+    private readonly CurrentUser _current;
+    private readonly bool _mine;
+
+    protected LeaveRequestControllerBase(LeaveRequestEndpointService service, CurrentUser current, bool mine)
+    {
+        _service = service;
+        _current = current;
+        _mine = mine;
+    }
+
+    public sealed record ActionBody(string? Action);
+
+    protected static string CheckModel(string? model)
+    {
+        if (model != null && !LeaveRequestEndpointService.Models.Contains(model))
+        {
+            throw new InvalidParamApiException("model", "Should be one of: " + string.Join(", ", LeaveRequestEndpointService.Models));
+        }
+        return model ?? "default";
+    }
+
+    private static LeaveRequestInput ToInput(LeaveRequestBody b) => new LeaveRequestInput(
+        b.LeaveTypeId, b.FromDate, b.ToDate, b.Comment,
+        b.Duration == null ? null : new DurationInput(b.Duration.Type, b.Duration.FromTime, b.Duration.ToTime),
+        b.EndDuration == null ? null : new DurationInput(b.EndDuration.Type, b.EndDuration.FromTime, b.EndDuration.ToTime), b.PartialOption);
+
+    protected async Task<IActionResult> ListCore(
+        string? limit, string? offset, string? sortField, string? sortOrder, int? empNumber, string? includeEmployees, int[]? statuses, int[]? statusesBracket,
+        int? subunitId, int? leaveTypeId, string? fromDate, string? toDate, CancellationToken ct)
+    {
+        var q = ListQuery.Parse(limit, offset, sortField, sortOrder, LeaveRequestService.SortFields, "leave.date", defaultDescending: true);
+        var all = (statuses ?? Array.Empty<int>()).Concat(statusesBracket ?? Array.Empty<int>()).ToList();
+        var filter = new RequestListFilter(empNumber, includeEmployees, all.Count == 0 ? null : all, subunitId, leaveTypeId, fromDate, toDate);
+        var (page, emp) = await _service.ListAsync(await _current.GetActorAsync(ct), q, filter, _mine, ct);
+        var meta = new Dictionary<string, object?> { ["total"] = page.Total };
+        if (_mine)
+        {
+            meta["empNumber"] = emp;
+        }
+        return Ok(new ApiEnvelope<IReadOnlyList<LeaveRequestDetailedView>>(page.Items, meta, new List<object>()));
+    }
+
+    [HttpGet("{id:int}")]
+    public async Task<IActionResult> Get(int id, [FromQuery] string? model, CancellationToken ct)
+        => Ok(ApiResponse.Ok(await _service.GetOneAsync(await _current.GetActorAsync(ct), id, CheckModel(model), _mine, ct)));
+
+    [HttpPut("{id:int}")]
+    public async Task<IActionResult> Update(int id, [FromBody] ActionBody body, [FromQuery] string? model, CancellationToken ct)
+        => Ok(ApiResponse.Ok(await _service.UpdateAsync(await _current.GetActorAsync(ct), id, body.Action, CheckModel(model), _mine, ct)));
+
+    [HttpDelete]
+    public IActionResult Delete() => StatusCode(StatusCodes.Status501NotImplemented);
+
+    protected async Task<IActionResult> CreateCore(LeaveRequestBody body, string? model, CancellationToken ct)
+    {
+        var actor = await _current.GetActorAsync(ct);
+        var m = CheckModel(model);
+        var input = ToInput(body);
+        return Ok(ApiResponse.Ok(_mine ? await _service.ApplyAsync(actor, input, m, ct) : await _service.AssignAsync(actor, body.EmpNumber, input, m, ct)));
+    }
+}
+
+/// <summary>MyLeaveRequestAPI: the signed-in employee applies for leave and sees their own requests.</summary>
+[ApiController]
+[Route("api/v2/leave/leave-requests")]
+[LegacyApi(@"OrangeHRM\Leave\Api\MyLeaveRequestAPI")]
+public sealed class MyLeaveRequestsController : LeaveRequestControllerBase
+{
+    public MyLeaveRequestsController(LeaveRequestEndpointService service, CurrentUser current) : base(service, current, true) { }
+
+    [HttpGet]
+    public Task<IActionResult> List(
+        [FromQuery] string? limit, [FromQuery] string? offset, [FromQuery] string? sortField, [FromQuery] string? sortOrder, [FromQuery] string? includeEmployees,
+        [FromQuery(Name = "statuses")] int[]? statuses, [FromQuery(Name = "statuses[]")] int[]? statusesBracket, [FromQuery] int? leaveTypeId,
+        [FromQuery] string? fromDate, [FromQuery] string? toDate, CancellationToken ct)
+        => ListCore(limit, offset, sortField, sortOrder, null, includeEmployees, statuses, statusesBracket, null, leaveTypeId, fromDate, toDate, ct);
+
+    [HttpPost]
+    public Task<IActionResult> Create([FromBody] LeaveRequestBody body, [FromQuery] string? model, CancellationToken ct) => CreateCore(body, model, ct);
+}
+
+/// <summary>EmployeeLeaveRequestAPI: leave requests of the employees the user can reach, and assigning leave.</summary>
+[ApiController]
+[Route("api/v2/leave/employees/leave-requests")]
+[LegacyApi(@"OrangeHRM\Leave\Api\EmployeeLeaveRequestAPI")]
+public sealed class EmployeeLeaveRequestsController : LeaveRequestControllerBase
+{
+    public EmployeeLeaveRequestsController(LeaveRequestEndpointService service, CurrentUser current) : base(service, current, false) { }
+
+    [HttpGet]
+    public Task<IActionResult> List(
+        [FromQuery] string? limit, [FromQuery] string? offset, [FromQuery] string? sortField, [FromQuery] string? sortOrder, [FromQuery] int? empNumber,
+        [FromQuery] string? includeEmployees, [FromQuery(Name = "statuses")] int[]? statuses, [FromQuery(Name = "statuses[]")] int[]? statusesBracket,
+        [FromQuery] int? subunitId, [FromQuery] int? leaveTypeId, [FromQuery] string? fromDate, [FromQuery] string? toDate, CancellationToken ct)
+        => ListCore(limit, offset, sortField, sortOrder, empNumber, includeEmployees, statuses, statusesBracket, subunitId, leaveTypeId, fromDate, toDate, ct);
+
+    [HttpPost]
+    public Task<IActionResult> Create([FromBody] LeaveRequestBody body, [FromQuery] string? model, CancellationToken ct) => CreateCore(body, model, ct);
+}

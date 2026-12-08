@@ -3,7 +3,7 @@ import os
 SRC=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','src')+'/'
 def extract(path,name):
     s=open(SRC+path).read()
-    m=re.search(r'^(?:/// .*\n)*public (?:static |sealed )?(?:class|record|interface) %s\b'%re.escape(name),s,re.M)
+    m=re.search(r'^(?:/// .*\n)*(?:public|internal) (?:static |sealed )?(?:class|record|interface) %s\b'%re.escape(name),s,re.M)
     assert m,(path,name)
     i=m.start()
     # find end: record without body ends at ';' before any '{'
@@ -32,19 +32,22 @@ parts={
   ('Ohrm.Core/Leave/LeaveAllocation.cs',['LeaveDuration','LeaveParameter','LeaveDay','IWorkSchedule','LeaveAllocationRules','BasicWorkSchedule']),
   ('Ohrm.Core/Leave/LeaveEntitlementService.cs',['LeaveStatuses','EntitlementTypes','LeaveBalanceMath']),
   ('Ohrm.Core/Leave/LeaveRequestQueries.cs',['LeaveOverlapRules']),
+  ('Ohrm.Core/Leave/LeaveRequestEndpoints.cs',['DurationInput','LeaveRequestInput','LeaveRequestParams']),
+  ('Ohrm.Core/Leave/LeaveRequestService.cs',['LeaveRequestRules']),
   ('Ohrm.Core/Leave/FifoConsumption.cs',['EntitlementState','LeaveDateItem','CurrentAndChange','FifoConsumption']),
   ('Ohrm.Core/Leave/WorkShiftHelpers.cs',[]),
  ],
  'Ohrm.Core.Admin':[('Ohrm.Core/Admin/WorkShiftService.cs',['WorkShiftTimes'])],
  'Ohrm.Core.Pim':[('Ohrm.Core/Pim/EmployeeService.cs',['EmployeeRules']),('Ohrm.Core/Pim/EmployeeAccess.cs',['EmployeeScope'])],
 }
-out=['using System;using System.Collections.Generic;using System.Linq;using System.Globalization;']
+out=['using System;using System.Collections.Generic;using System.Linq;using System.Globalization;using System.Text.RegularExpressions;using Ohrm.Core.Authorization;']
 for ns,items in parts.items():
     out.append('namespace %s {'%ns)
     for path,names in items:
         for n in names: out.append(extract(path,n))
     out.append('}')
 # stubs
+# RoleNames stub
 out.append('''
 namespace Ohrm.Core.Leave {
  public sealed record WorkWeekView(int Monday,int Tuesday,int Wednesday,int Thursday,int Friday,int Saturday,int Sunday);
@@ -60,6 +63,7 @@ namespace Ohrm.Core.Leave {
  }
  public static class LeaveEntitlementService { public static bool IsDeletable(Ohrm.Domain.Entities.LeaveEntitlement e)=>!(e.DaysUsed>0); }
 }
+namespace Ohrm.Core.Authorization { public static class RoleNames { public const string Ess = "ESS"; public const string Admin="Admin"; public const string Supervisor="Supervisor"; } }
 namespace Ohrm.Domain.Entities { public class LeaveEntitlement { public decimal DaysUsed {get;set;} } }
 ''')
 open('Core.cs','w').write('\n'.join(out))

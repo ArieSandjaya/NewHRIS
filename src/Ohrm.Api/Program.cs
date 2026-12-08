@@ -63,6 +63,8 @@ builder.Services.AddScoped<WorkScheduleService>();
 builder.Services.AddScoped<LeaveRequestQueries>();
 builder.Services.AddScoped<LeaveConsumptionService>();
 builder.Services.AddScoped<LeaveAllocationService>();
+builder.Services.AddScoped<LeaveRequestService>();
+builder.Services.AddScoped<LeaveRequestEndpointService>();
 builder.Services.AddScoped<LeaveEntitlementService>();
 builder.Services.AddScoped<LeaveEntitlementEndpointService>();
 builder.Services.AddScoped<LeavePeriodService>();

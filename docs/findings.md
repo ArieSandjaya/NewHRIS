@@ -174,3 +174,15 @@ Port dari `LeaveRequestDao` (getOverlappingLeave, getTotalLeaveDuration, markApp
 - Pemeriksaan "melewati tanggal akhir periode maksimum" dilewati bila periode cuti belum didefinisikan (di PHP pembandingan dengan null bernilai salah).
 - Event `LeaveApply`/`LeaveAssign` (email dan notifikasi) belum dikirim. Setiap kegagalan saat menyimpan menjadi "Leave Quota will Exceed", seperti di PHP.
 - Belum ada: endpoint `leave-requests` dan lainnya (daftar, aksi setuju/tolak/batal, komentar, laporan, saldo).
+
+## 15. Leave 5C-2a: endpoint permohonan cuti (OrangeHRM 5.9.1)
+Port dari `MyLeaveRequestAPI`, `EmployeeLeaveRequestAPI` (induknya), `LeaveRequestParamHelperTrait`, `LeaveRequestService`, `DetailedLeaveRequest` dan model `LeaveRequestModel`/`LeaveRequestDetailedModel`.
+Rute: `/api/v2/leave/leave-requests` (milik sendiri: ajukan, daftar, satu, aksi) dan `/api/v2/leave/employees/leave-requests` (karyawan yang dapat dijangkau, assign).
+- Daftar: hari cuti disaring dulu (tanggal, status), dikelompokkan per permohonan, diurutkan menurut tanggal cuti pertama yang cocok (bawaan terbaru dulu), lalu nama belakang dan depan.
+  Bawaan "milik saya": karyawan yang sudah keluar ikut dan semua lima status; bawaan "karyawan": hanya karyawan aktif dan status Pending Approval. `statuses` adalah angka (-1,0,1,2,3).
+- Aksi (PUT): permohonan harus dapat dijangkau (403 bagi "milik saya" bila bukan milik sendiri), hanya satu status (400 "Leave request has multiple statuses" menurut kode saya, pesan PHP persisnya belum dicocokkan),
+  aksi harus termasuk item workflow yang diizinkan untuk status tunggal (400 "Performed action not allowed"). Pada permohonan sendiri hanya role ESS yang dihitung. Status "LEAVE TYPE DELETED " memberi awalan pada state.
+- Pemeriksaan parameter durasi mengikuti trait (full_day tidak boleh dengan opsi parsial, specify_time perlu jam mulai < jam selesai, endDuration hanya untuk start_end). Waktu `H:i[:s]` diparsing sendiri.
+- `ListQuery.Parse` mendapat opsi `defaultDescending` (daftar cuti bawaan terbaru dulu).
+- `DELETE` mengembalikan 501 seperti di PHP. Event email belum dikirim. 168 tes logika murni lolos lewat `tools/offline_verify/run.sh`.
+- Belum ada: aksi massal (`EmployeeBulkLeaveRequestAPI`, `BulkLeaveAPI`), `LeaveAPI`/`EmployeeLeaveAPI` (per hari cuti), komentar, `LeaveOverlapAPI`, laporan, endpoint saldo, `leave-types/eligible`.

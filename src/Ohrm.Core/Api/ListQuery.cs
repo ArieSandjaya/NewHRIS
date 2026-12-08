@@ -38,7 +38,8 @@ public sealed class ListQuery
         string? sortOrder,
         IReadOnlyCollection<string> allowedSortFields,
         string defaultSortField,
-        bool allowUnlimited = false)
+        bool allowUnlimited = false,
+        bool defaultDescending = false)
     {
         var errors = new Dictionary<string, string[]>();
 
@@ -78,7 +79,7 @@ public sealed class ListQuery
             }
         }
 
-        var descending = false;
+        var descending = defaultDescending;
         if (!string.IsNullOrEmpty(sortOrder))
         {
             if (string.Equals(sortOrder, "DESC", StringComparison.OrdinalIgnoreCase))
