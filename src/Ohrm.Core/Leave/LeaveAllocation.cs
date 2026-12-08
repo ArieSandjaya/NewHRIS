@@ -121,6 +121,16 @@ public static class LeaveAllocationRules
         return new LeaveDuration(LeaveDuration.FullDay);
     }
 
+    /// <summary>The status of a day: apply lets a holiday override a weekend; assign lets the weekend win; otherwise the workflow's resulting state.</summary>
+    public static int StatusOf(bool apply, bool isWeekend, bool isHoliday, int workflowStatus)
+    {
+        if (apply)
+        {
+            return isHoliday ? LeaveStatuses.Holiday : isWeekend ? LeaveStatuses.Weekend : workflowStatus;
+        }
+        return isWeekend ? LeaveStatuses.Weekend : isHoliday ? LeaveStatuses.Holiday : workflowStatus;
+    }
+
     /// <summary>isHalfDay of the allocation service: a half-day holiday or a half working day.</summary>
     public static bool IsHalfDay(IWorkSchedule schedule, DateTime day) => schedule.IsHalfDayByHoliday(day) || schedule.IsNonWorkingDay(day, false);
 

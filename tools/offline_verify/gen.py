@@ -31,6 +31,7 @@ parts={
   ('Ohrm.Core/Leave/HolidayService.cs',['HolidayRules']),
   ('Ohrm.Core/Leave/LeaveAllocation.cs',['LeaveDuration','LeaveParameter','LeaveDay','IWorkSchedule','LeaveAllocationRules','BasicWorkSchedule']),
   ('Ohrm.Core/Leave/LeaveEntitlementService.cs',['LeaveStatuses','EntitlementTypes','LeaveBalanceMath']),
+  ('Ohrm.Core/Leave/LeaveRequestQueries.cs',['LeaveOverlapRules']),
   ('Ohrm.Core/Leave/FifoConsumption.cs',['EntitlementState','LeaveDateItem','CurrentAndChange','FifoConsumption']),
   ('Ohrm.Core/Leave/WorkShiftHelpers.cs',[]),
  ],

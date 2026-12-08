@@ -163,3 +163,14 @@ Port dari `FIFOEntitlementConsumptionStrategy::handleLeaveCreate/handleLeaveCanc
 - Temuan penting: tipe entitas `Leave` bertabrakan dengan namespace `Ohrm.Core.Leave` (kesalahan kompilasi CS0118, tidak terdeteksi `csharp_check.py`); dipecahkan dengan alias `LeaveRow`.
   Ini contoh mengapa `dotnet build` penuh tetap wajib; bagian berbasis EF belum pernah dikompilasi.
 - Belum ada: `LeaveApplicationService`/`LeaveAssignmentService`, `LeaveRequestDao` sisanya (tumpang tindih, durasi total, pencarian), endpoint, komentar, laporan, saldo.
+
+## 14. Leave 5C-1c: tumpang tindih, apply dan assign (OrangeHRM 5.9.1)
+Port dari `LeaveRequestDao` (getOverlappingLeave, getTotalLeaveDuration, markApprovedLeaveAsTaken, getLeavesByEmpNumberAndDates), `LeaveRequestService::getLeaveStatusByName`,
+`LeaveApplicationService` dan `LeaveAssignmentService` (`LeaveAllocationService.ApplyAsync/AssignAsync`).
+- Aturan tumpang tindih (`LeaveOverlapRules.Overlaps`) diuji dengan 38 kasus dari `LeaveRequestDaoTest.php` (fixture `LeaveRequestDao.yml`): semua hasil cocok (`UpstreamOverlapTests`, dibangkitkan dari tes PHP).
+  Kueri SQL asli membandingkan string tanggal+waktu; versi ini memuat kandidat dari database (karyawan, status, rentang tanggal) lalu menerapkan aturan yang sama di memori.
+- Apply memakai nomor karyawan PENGGUNA yang login untuk entitlement (`getAuthUser()->getEmpNumber()`), assign memakai karyawan sasaran; `LeaveRequest.dateApplied` diisi tanggal AWAL cuti (bukan hari ini), seperti di PHP.
+- Status hari kerja: item workflow `APPLY`/`ASSIGN` (workflow Leave '4', state INITIAL, entitas karyawan sasaran) lalu nama status resulting_state ke angka; bawaan 1 (apply) dan 2 (assign). Apply: hari libur menimpa akhir pekan, assign sebaliknya.
+- Pemeriksaan "melewati tanggal akhir periode maksimum" dilewati bila periode cuti belum didefinisikan (di PHP pembandingan dengan null bernilai salah).
+- Event `LeaveApply`/`LeaveAssign` (email dan notifikasi) belum dikirim. Setiap kegagalan saat menyimpan menjadi "Leave Quota will Exceed", seperti di PHP.
+- Belum ada: endpoint `leave-requests` dan lainnya (daftar, aksi setuju/tolak/batal, komentar, laporan, saldo).
