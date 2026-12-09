@@ -1,5 +1,6 @@
 using System.Globalization;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Storage;
 using Ohrm.Core.Api;
 using Ohrm.Domain;
 using Ohrm.Domain.Entities;
@@ -199,6 +200,12 @@ public sealed class LeaveConsumptionService
         _entitlements = entitlements;
     }
 
+    /// <summary>Starts a transaction unless one is already running (bulk actions wrap several changes in one); null means "someone else commits".</summary>
+    private async Task<IDbContextTransaction?> BeginAsync(CancellationToken ct)
+    {
+        return _db.Database.CurrentTransaction != null ? null : await _db.Database.BeginTransactionAsync(ct);
+    }
+
     /// <summary>
     /// handleLeaveCreate: null unless the days fit the entitlements (and something is allocated), or <paramref name="allowNoEntitlements"/> is set.
     /// Leave days without length are skipped when the date range for the entitlement search is taken.
@@ -260,7 +267,7 @@ public sealed class LeaveConsumptionService
     /// </summary>
     public async Task<LeaveRequest> SaveLeaveRequestAsync(LeaveRequest request, IReadOnlyList<LeaveDay> days, CurrentAndChange entitlements, CancellationToken ct = default)
     {
-        await using var tx = await _db.Database.BeginTransactionAsync(ct);
+        var tx = await BeginAsync(ct);
         try
         {
             _db.LeaveRequests.Add(request);
@@ -316,13 +323,23 @@ public sealed class LeaveConsumptionService
                 }
                 await _db.SaveChangesAsync(ct);
             }
-            await tx.CommitAsync(ct);
+            if (tx != null)
+            {
+                await tx.CommitAsync(ct);
+            }
             return request;
         }
         catch
         {
-            await tx.RollbackAsync(ct);
+            if (tx != null)
+            {
+                await tx.RollbackAsync(ct);
+            }
             throw;
+        }
+        finally
+        {
+            tx?.Dispose();
         }
     }
 
@@ -332,7 +349,7 @@ public sealed class LeaveConsumptionService
     /// </summary>
     public async Task ChangeLeaveStatusAsync(LeaveRow leave, CurrentAndChange? entitlementChanges, bool removeLinkedEntitlements, CancellationToken ct = default)
     {
-        await using var tx = await _db.Database.BeginTransactionAsync(ct);
+        var tx = await BeginAsync(ct);
         try
         {
             if (removeLinkedEntitlements)
@@ -373,12 +390,22 @@ public sealed class LeaveConsumptionService
                     await _db.SaveChangesAsync(ct);
                 }
             }
-            await tx.CommitAsync(ct);
+            if (tx != null)
+            {
+                await tx.CommitAsync(ct);
+            }
         }
         catch
         {
-            await tx.RollbackAsync(ct);
+            if (tx != null)
+            {
+                await tx.RollbackAsync(ct);
+            }
             throw;
+        }
+        finally
+        {
+            tx?.Dispose();
         }
     }
 }

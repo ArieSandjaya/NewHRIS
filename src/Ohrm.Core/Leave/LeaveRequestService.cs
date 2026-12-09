@@ -314,26 +314,42 @@ public sealed class LeaveRequestService
 
     // ---- workflow ------------------------------------------------------------------------------------------------------
 
-    private async Task<List<WorkflowStateMachine>> AllowedWorkflowsAsync(Actor actor, LeaveRequest request, string statusName, CancellationToken ct)
+    private Task<List<WorkflowStateMachine>> AllowedWorkflowsAsync(Actor actor, LeaveRequest request, string statusName, CancellationToken ct)
+        => GetAllowedWorkflowsAsync(actor, request.EmpNumber, request.LeaveType.Deleted, statusName, ct);
+
+    /// <summary>getLeaveRequestAllowedWorkflows: the workflow items of the leave workflow the user may use for the employee, leave type and status.</summary>
+    public async Task<List<WorkflowStateMachine>> GetAllowedWorkflowsAsync(Actor actor, int empNumber, bool leaveTypeDeleted, string statusName, CancellationToken ct = default)
     {
-        var state = LeaveRequestRules.WorkflowState(statusName, request.LeaveType.Deleted);
-        var include = LeaveRequestRules.IncludeRoles(request.EmpNumber, actor.OwnEmpNumber);
-        var items = await _workflow.GetAllowedActionsAsync(actor, Flows.Leave, state, null, include, request.EmpNumber, ct);
+        var state = LeaveRequestRules.WorkflowState(statusName, leaveTypeDeleted);
+        var include = LeaveRequestRules.IncludeRoles(empNumber, actor.OwnEmpNumber);
+        var items = await _workflow.GetAllowedActionsAsync(actor, Flows.Leave, state, null, include, empNumber, ct);
         return items.Values.ToList();
+    }
+
+    public async Task<IReadOnlyDictionary<int, string>> GetStatusNamesAsync(CancellationToken ct = default) => await StatusNamesAsync(ct);
+
+    /// <summary>The balance of the leave period that holds the date, as asked from the first leave of the request.</summary>
+    public async Task<LeaveBalanceWithPeriodView> BalanceForLeaveAsync(int empNumber, int leaveTypeId, DateTime leaveDate, DateTime firstLeaveOfRequest, CancellationToken ct = default)
+    {
+        var period = await _periods.GetCurrentLeavePeriodByDateAsync(leaveDate, ct) ?? throw new BadRequestApiException("Leave Period Start Date Is Not Defined.");
+        var b = await _entitlements.GetLeaveBalanceAsync(empNumber, leaveTypeId, firstLeaveOfRequest, period.EndDate, ct);
+        return new LeaveBalanceWithPeriodView(
+            new LeavePeriodView(period.YmdStartDate, period.YmdEndDate),
+            new LeaveBalanceView((double)b.Entitled, (double)b.Used, (double)b.Scheduled, (double)b.Pending, (double)b.Taken, (double)b.Balance, b.YmdAsAtDate, b.YmdEndDate));
     }
 
     /// <summary>
     /// PUT of a leave request (update): the request must be accessible (403), have a single status (400), and the action must be allowed (400);
     /// then every leave day takes the resulting state of the workflow item.
     /// </summary>
-    public async Task ChangeStatusAsync(Actor actor, LeaveRequest request, string action, CancellationToken ct = default)
+    public async Task ChangeStatusAsync(Actor actor, LeaveRequest request, string action, CancellationToken ct = default, string multipleStatusMessage = "Leave request has multiple statuses")
     {
         var leaves = await _db.Leaves.AsNoTracking().Where(l => l.LeaveRequestId == request.Id).OrderBy(l => l.Date).ToListAsync(ct);
         var names = await StatusNamesAsync(ct);
         var breakdown = LeaveRequestRules.Breakdown(leaves.Select(l => ((int)(l.Status ?? 0), (double)(l.LengthDays ?? 0m)))).ToList();
         if (breakdown.Count > 1)
         {
-            throw new BadRequestApiException("Leave request has multiple statuses");
+            throw new BadRequestApiException(multipleStatusMessage);
         }
         var statusName = breakdown.Count == 1 ? LeaveRequestRules.TitleCase(names[breakdown[0].Status]) : null;
         var workflow = statusName == null ? null : (await AllowedWorkflowsAsync(actor, request, statusName, ct)).FirstOrDefault(w => w.Action == action);

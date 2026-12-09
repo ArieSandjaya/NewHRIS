@@ -420,3 +420,104 @@ public sealed class EmployeeLeaveRequestsController : LeaveRequestControllerBase
     [HttpPost]
     public Task<IActionResult> Create([FromBody] LeaveRequestBody body, [FromQuery] string? model, CancellationToken ct) => CreateCore(body, model, ct);
 }
+
+public sealed record BulkLeaveItem(int? LeaveId, string? Action);
+
+public sealed record BulkLeaveRequestItem(int? LeaveRequestId, string? Action);
+
+public sealed record BulkLeaveBody(IReadOnlyList<BulkLeaveItem>? Data);
+
+public sealed record BulkLeaveRequestBody(IReadOnlyList<BulkLeaveRequestItem>? Data);
+
+public sealed record CommentBody(string? Comment);
+
+/// <summary>The leave days of a request and actions on single days (LeaveAPI, BulkLeaveAPI).</summary>
+[ApiController]
+public sealed class LeavesController : ControllerBase
+{
+    private readonly LeaveItemService _service;
+    private readonly CurrentUser _current;
+
+    public LeavesController(LeaveItemService service, CurrentUser current)
+    {
+        _service = service;
+        _current = current;
+    }
+
+    public sealed record ActionBody(string? Action);
+
+    [HttpGet("api/v2/leave/leave-requests/{leaveRequestId:int}/leaves")]
+    [LegacyApi(@"OrangeHRM\Leave\Api\LeaveAPI")]
+    public async Task<IActionResult> List(int leaveRequestId, [FromQuery] string? limit, [FromQuery] string? offset, [FromQuery] string? sortField, [FromQuery] string? sortOrder, CancellationToken ct)
+    {
+        var q = ListQuery.Parse(limit, offset, sortField, sortOrder, LeaveItemService.LeaveSortFields, "leave.date");
+        var r = await _service.ListLeavesAsync(await _current.GetActorAsync(ct), leaveRequestId, q, ct);
+        var meta = new Dictionary<string, object?> { ["total"] = r.Page.Total, ["employee"] = r.Employee, ["startDate"] = r.StartDate, ["endDate"] = r.EndDate };
+        return Ok(new ApiEnvelope<IReadOnlyList<LeaveDetailedView>>(r.Page.Items, meta, new List<object>()));
+    }
+
+    [HttpPut("api/v2/leave/leaves/{leaveId:int}")]
+    [LegacyApi(@"OrangeHRM\Leave\Api\LeaveAPI")]
+    public async Task<IActionResult> Update(int leaveId, [FromBody] ActionBody body, CancellationToken ct)
+        => Ok(ApiResponse.Ok(await _service.ChangeLeaveAsync(await _current.GetActorAsync(ct), leaveId, body.Action, ct)));
+
+    [HttpPut("api/v2/leave/leaves/bulk")]
+    [LegacyApi(@"OrangeHRM\Leave\Api\BulkLeaveAPI")]
+    public async Task<IActionResult> Bulk([FromBody] BulkLeaveBody body, CancellationToken ct)
+    {
+        var items = (body.Data ?? throw new InvalidParamApiException("data", "Required")).Select(i => new BulkAction(i.LeaveId ?? 0, i.Action)).ToList();
+        var result = await _service.BulkLeavesAsync(await _current.GetActorAsync(ct), items, ct);
+        return Ok(ApiResponse.List<LeaveView>(result, result.Count));
+    }
+
+    [HttpPut("api/v2/leave/employees/leave-requests/bulk")]
+    [LegacyApi(@"OrangeHRM\Leave\Api\EmployeeBulkLeaveRequestAPI")]
+    public async Task<IActionResult> BulkRequests([FromBody] BulkLeaveRequestBody body, CancellationToken ct)
+    {
+        var items = (body.Data ?? throw new InvalidParamApiException("data", "Required")).Select(i => new BulkAction(i.LeaveRequestId ?? 0, i.Action)).ToList();
+        var result = await _service.BulkRequestsAsync(await _current.GetActorAsync(ct), items, ct);
+        return Ok(ApiResponse.List<LeaveRequestView>(result, result.Count));
+    }
+}
+
+/// <summary>Comments of a leave request (LeaveRequestCommentAPI) and of a single leave day (LeaveCommentAPI).</summary>
+[ApiController]
+public sealed class LeaveCommentsController : ControllerBase
+{
+    private readonly LeaveItemService _service;
+    private readonly CurrentUser _current;
+
+    public LeaveCommentsController(LeaveItemService service, CurrentUser current)
+    {
+        _service = service;
+        _current = current;
+    }
+
+    [HttpGet("api/v2/leave/leave-requests/{leaveRequestId:int}/leave-comments")]
+    [LegacyApi(@"OrangeHRM\Leave\Api\LeaveRequestCommentAPI")]
+    public async Task<IActionResult> ListForRequest(int leaveRequestId, [FromQuery] string? limit, [FromQuery] string? offset, [FromQuery] string? sortField, [FromQuery] string? sortOrder, CancellationToken ct)
+    {
+        var q = ListQuery.Parse(limit, offset, sortField, sortOrder, LeaveItemService.RequestCommentSortFields, "leaveRequestComment.createdAt");
+        var page = await _service.ListRequestCommentsAsync(await _current.GetActorAsync(ct), leaveRequestId, q, ct);
+        return Ok(ApiResponse.List<CommentView>(page.Items, page.Total));
+    }
+
+    [HttpPost("api/v2/leave/leave-requests/{leaveRequestId:int}/leave-comments")]
+    [LegacyApi(@"OrangeHRM\Leave\Api\LeaveRequestCommentAPI")]
+    public async Task<IActionResult> AddForRequest(int leaveRequestId, [FromBody] CommentBody body, CancellationToken ct)
+        => Ok(ApiResponse.Ok(await _service.AddRequestCommentAsync(await _current.GetActorAsync(ct), leaveRequestId, body.Comment, ct)));
+
+    [HttpGet("api/v2/leave/leaves/{leaveId:int}/leave-comments")]
+    [LegacyApi(@"OrangeHRM\Leave\Api\LeaveCommentAPI")]
+    public async Task<IActionResult> ListForLeave(int leaveId, [FromQuery] string? limit, [FromQuery] string? offset, [FromQuery] string? sortField, [FromQuery] string? sortOrder, CancellationToken ct)
+    {
+        var q = ListQuery.Parse(limit, offset, sortField, sortOrder, LeaveItemService.LeaveCommentSortFields, "leaveComment.createdAt");
+        var page = await _service.ListLeaveCommentsAsync(await _current.GetActorAsync(ct), leaveId, q, ct);
+        return Ok(ApiResponse.List<CommentView>(page.Items, page.Total));
+    }
+
+    [HttpPost("api/v2/leave/leaves/{leaveId:int}/leave-comments")]
+    [LegacyApi(@"OrangeHRM\Leave\Api\LeaveCommentAPI")]
+    public async Task<IActionResult> AddForLeave(int leaveId, [FromBody] CommentBody body, CancellationToken ct)
+        => Ok(ApiResponse.Ok(await _service.AddLeaveCommentAsync(await _current.GetActorAsync(ct), leaveId, body.Comment, ct)));
+}

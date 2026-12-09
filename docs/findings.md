@@ -186,3 +186,15 @@ Rute: `/api/v2/leave/leave-requests` (milik sendiri: ajukan, daftar, satu, aksi)
 - `ListQuery.Parse` mendapat opsi `defaultDescending` (daftar cuti bawaan terbaru dulu).
 - `DELETE` mengembalikan 501 seperti di PHP. Event email belum dikirim. 168 tes logika murni lolos lewat `tools/offline_verify/run.sh`.
 - Belum ada: aksi massal (`EmployeeBulkLeaveRequestAPI`, `BulkLeaveAPI`), `LeaveAPI`/`EmployeeLeaveAPI` (per hari cuti), komentar, `LeaveOverlapAPI`, laporan, endpoint saldo, `leave-types/eligible`.
+
+## 16. Leave 5C-2b: aksi massal, hari cuti, komentar (OrangeHRM 5.9.1)
+Port dari `LeaveAPI`, `BulkLeaveAPI`, `EmployeeBulkLeaveRequestAPI`, `LeaveRequestCommentAPI`, `LeaveCommentAPI` (dan model terkait).
+Rute: `GET /leave-requests/{id}/leaves`, `PUT /leaves/{leaveId}`, `PUT /leaves/bulk`, `PUT /employees/leave-requests/bulk`, `GET|POST /leave-requests/{id}/leave-comments`, `GET|POST /leaves/{id}/leave-comments`.
+- Koreksi bagian 15: pesan aksi pada satu permohonan memang "Leave request has multiple statuses" (EmployeeLeaveRequestAPI), tetapi aksi massal memakai "Leave request have multiple status" (EmployeeBulkLeaveRequestAPI); keduanya kini sesuai.
+- Aksi massal memeriksa semuanya dahulu (404 bila ada id yang tidak ada, 403, 400 "Performed action not allowed", 400 "Multiple actions defined for the ... id: N") lalu menjalankannya dalam satu transaksi.
+  `LeaveConsumptionService` ikut transaksi yang sedang berjalan (tidak membuat transaksi bersarang).
+- Aksi massal per hari cuti: item workflow dari hari cuti pertama pada tiap kelompok aksi dipakai untuk seluruh kelompok, seperti di PHP.
+- Model `LeaveModel` hanya mengisi `startTime`/`endTime` untuk durasi `specify_time`, sedangkan `LeaveDetailedModel` mengisinya untuk semua durasi selain hari penuh (mengikuti masing-masing kode PHP).
+  Saldo pada hari cuti dihitung dari tanggal cuti pertama PERMOHONAN sebagai "as at".
+- Komentar: wajib, maksimal 255 karakter, urut `createdAt` naik; komentar membawa karyawan pembuat (empNumber, nama, id, terminationId).
+- Belum ada: `GET /employees/leaves` (EmployeeLeaveAPI), `LeaveOverlapAPI`, laporan, endpoint saldo, `leave-types/eligible`, email.
