@@ -79,6 +79,19 @@ public sealed class LeaveItemService
         return c == null ? null : new LastCommentView(c.Id, c.Comment, Ymd(c.CreatedAt ?? default), (c.CreatedAt ?? default).ToString("HH:mm", CultureInfo.InvariantCulture));
     }
 
+    /// <summary>OverlapLeaveModel: a leave day; without its own comment, the last comment of its leave request is shown.</summary>
+    public async Task<LeaveView> ToOverlapViewAsync(int leaveId, CancellationToken ct = default)
+    {
+        var leave = await FindLeaveAsync(leaveId, ct) ?? throw new NotFoundApiException();
+        var view = await ToViewAsync(leave, ct);
+        if (view.LastComment != null)
+        {
+            return view;
+        }
+        var c = await _db.LeaveRequestComments.AsNoTracking().Where(x => x.LeaveRequestId == leave.LeaveRequestId).OrderByDescending(x => x.CreatedAt).FirstOrDefaultAsync(ct);
+        return c == null ? view : view with { LastComment = new LastCommentView(c.Id, c.Comment, Ymd(c.CreatedAt ?? default), (c.CreatedAt ?? default).ToString("HH:mm", CultureInfo.InvariantCulture)) };
+    }
+
     // ---- LeaveAPI ------------------------------------------------------------------------------------------------------
 
     private async Task<LeaveDetailedView> ToDetailedAsync(Actor actor, LeaveRow leave, DateTime firstLeaveOfRequest, CancellationToken ct)

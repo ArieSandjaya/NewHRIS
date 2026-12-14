@@ -34,6 +34,7 @@ parts={
   ('Ohrm.Core/Leave/LeaveRequestQueries.cs',['LeaveOverlapRules']),
   ('Ohrm.Core/Leave/LeaveRequestEndpoints.cs',['DurationInput','LeaveRequestInput','LeaveRequestParams']),
   ('Ohrm.Core/Leave/LeaveRequestService.cs',['LeaveRequestRules']),
+  ('Ohrm.Core/Leave/LeaveBalanceEndpoints.cs',['LeaveBalanceBreakdownRules']),
   ('Ohrm.Core/Leave/FifoConsumption.cs',['EntitlementState','LeaveDateItem','CurrentAndChange','FifoConsumption']),
   ('Ohrm.Core/Leave/WorkShiftHelpers.cs',[]),
  ],

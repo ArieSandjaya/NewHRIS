@@ -198,3 +198,15 @@ Rute: `GET /leave-requests/{id}/leaves`, `PUT /leaves/{leaveId}`, `PUT /leaves/b
   Saldo pada hari cuti dihitung dari tanggal cuti pertama PERMOHONAN sebagai "as at".
 - Komentar: wajib, maksimal 255 karakter, urut `createdAt` naik; komentar membawa karyawan pembuat (empNumber, nama, id, terminationId).
 - Belum ada: `GET /employees/leaves` (EmployeeLeaveAPI), `LeaveOverlapAPI`, laporan, endpoint saldo, `leave-types/eligible`, email.
+
+## 17. Leave 5C-3a: saldo, jenis cuti yang memenuhi syarat, cuti tumpang tindih (OrangeHRM 5.9.1)
+Port dari `LeaveBalanceAPI`, `EmployeeLeaveBalanceAPI`, `EligibleLeaveTypeAPI` dan `LeaveOverlapAPI`.
+Rute: `GET /leave-balance/leave-type/{leaveTypeId}`, `GET /employees/leave-balances`, `GET /leave-types/eligible` (POST/DELETE 501), `GET /overlap-leaves`.
+- `includeAllocated` pada `leave-types/eligible` WAJIB (parameter tanpa `notRequiredParamRule`), seperti catatan bagian 10.
+- Saldo satu jenis cuti tanpa tanggal: `{ balance }`; dengan `fromDate` dan `toDate` (dan durasi/opsi parsial lewat query, bentuk `duration[type]`): rincian per periode cuti dengan saldo berjalan per hari.
+  Hari akhir pekan dan libur panjangnya 0 dan membawa status; periode tanpa data (tanggal sebelum periode pertama) membuat `negative = true`.
+  Batas tanggal saldo periode: hari pertama dan terakhir permohonan di periode itu; untuk periode dengan SATU hari, tanggal akhirnya tetap akhir periode (kebiasaan PHP `array_pop` setelah `array_shift`). Ada tesnya.
+- Saldo semua jenis cuti per karyawan: jenis cuti yang tidak terhapus, diurutkan nama, hanya jenis yang punya cuti atau entitlement dalam rentang yang dihitung (entitlement diseleksi menurut `fromDate >= dari` dan `toDate <= sampai`, tanpa memfilter entitlement terhapus, seperti di PHP);
+  `fromDate` tanpa `toDate` (atau sebaliknya) adalah kesalahan; tanpa keduanya dipakai periode cuti saat ini.
+- Cuti tumpang tindih: bila ada yang tumpang tindih, itu yang ditampilkan; bila tidak, dicek jam kerja terlampaui dan hari-hari itu yang ditampilkan (`isWorkShiftLengthExceeded` di meta). Komentar terakhir permohonan dipakai bila hari cuti tak punya komentar sendiri.
+- Belum ada: `GET /employees/leaves` (`EmployeeLeaveAPI`, dipakai dashboard), laporan, email. 173 tes logika murni lolos.

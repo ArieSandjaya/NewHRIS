@@ -521,3 +521,74 @@ public sealed class LeaveCommentsController : ControllerBase
     public async Task<IActionResult> AddForLeave(int leaveId, [FromBody] CommentBody body, CancellationToken ct)
         => Ok(ApiResponse.Ok(await _service.AddLeaveCommentAsync(await _current.GetActorAsync(ct), leaveId, body.Comment, ct)));
 }
+
+/// <summary>Leave balances (LeaveBalanceAPI, EmployeeLeaveBalanceAPI), eligible leave types (EligibleLeaveTypeAPI) and overlapping leave (LeaveOverlapAPI).</summary>
+[ApiController]
+public sealed class LeaveBalancesController : ControllerBase
+{
+    private readonly LeaveBalanceEndpointService _service;
+    private readonly CurrentUser _current;
+
+    public LeaveBalancesController(LeaveBalanceEndpointService service, CurrentUser current)
+    {
+        _service = service;
+        _current = current;
+    }
+
+    /// <summary>Reads <c>duration[type]</c>, <c>duration[fromTime]</c>, <c>duration[toTime]</c> (or the dotted form) from the query string.</summary>
+    private DurationInput? Duration(string name)
+    {
+        string? Read(string key) => Request.Query.TryGetValue(name + "[" + key + "]", out var v) ? v.ToString()
+            : Request.Query.TryGetValue(name + "." + key, out var d) ? d.ToString() : null;
+        var type = Read("type");
+        var from = Read("fromTime");
+        var to = Read("toTime");
+        return type == null && from == null && to == null ? null : new DurationInput(type, from, to);
+    }
+
+    private LeaveRequestInput RangeInput(int? leaveTypeId, string? fromDate, string? toDate, string? partialOption)
+        => new LeaveRequestInput(leaveTypeId, fromDate, toDate, null, Duration("duration"), Duration("endDuration"), partialOption);
+
+    [HttpGet("api/v2/leave/leave-balance/leave-type/{leaveTypeId:int}")]
+    [LegacyApi(@"OrangeHRM\Leave\Api\LeaveBalanceAPI")]
+    public async Task<IActionResult> Balance(int leaveTypeId, [FromQuery] int? empNumber, [FromQuery] string? fromDate, [FromQuery] string? toDate, [FromQuery] string? partialOption, CancellationToken ct)
+    {
+        var r = await _service.BalanceOfTypeAsync(await _current.GetActorAsync(ct), leaveTypeId, empNumber, RangeInput(leaveTypeId, fromDate, toDate, partialOption), ct);
+        var meta = new Dictionary<string, object?> { ["employee"] = r.Employee, ["leaveType"] = r.LeaveType };
+        return Ok(ApiResponse.Ok(r.Result, meta));
+    }
+
+    [HttpGet("api/v2/leave/employees/leave-balances")]
+    [LegacyApi(@"OrangeHRM\Leave\Api\EmployeeLeaveBalanceAPI")]
+    public async Task<IActionResult> EmployeeBalances(
+        [FromQuery] string? limit, [FromQuery] string? offset, [FromQuery] string? sortField, [FromQuery] string? sortOrder,
+        [FromQuery] int? empNumber, [FromQuery] string? fromDate, [FromQuery] string? toDate, CancellationToken ct)
+    {
+        var q = ListQuery.Parse(limit, offset, sortField, sortOrder, new[] { "leaveType.name" }, "leaveType.name");
+        var (items, total, emp) = await _service.EmployeeBalancesAsync(await _current.GetActorAsync(ct), empNumber, fromDate, toDate, q, ct);
+        var meta = new Dictionary<string, object?> { ["total"] = total, ["empNumber"] = emp };
+        return Ok(new ApiEnvelope<IReadOnlyList<EmployeeTypeBalance>>(items, meta, new List<object>()));
+    }
+
+    [HttpGet("api/v2/leave/leave-types/eligible")]
+    [LegacyApi(@"OrangeHRM\Leave\Api\EligibleLeaveTypeAPI")]
+    public async Task<IActionResult> Eligible([FromQuery] int? empNumber, [FromQuery] bool? includeAllocated, CancellationToken ct)
+    {
+        var (items, emp) = await _service.EligibleAsync(await _current.GetActorAsync(ct), empNumber, includeAllocated, ct);
+        return Ok(new ApiEnvelope<IReadOnlyList<LeaveTypeView>>(items, new Dictionary<string, object?> { ["empNumber"] = emp }, new List<object>()));
+    }
+
+    [HttpPost("api/v2/leave/leave-types/eligible")]
+    [HttpDelete("api/v2/leave/leave-types/eligible")]
+    [LegacyApi(@"OrangeHRM\Leave\Api\EligibleLeaveTypeAPI")]
+    public IActionResult EligibleNotImplemented() => StatusCode(StatusCodes.Status501NotImplemented);
+
+    [HttpGet("api/v2/leave/overlap-leaves")]
+    [LegacyApi(@"OrangeHRM\Leave\Api\LeaveOverlapAPI")]
+    public async Task<IActionResult> Overlap([FromQuery] int? empNumber, [FromQuery] string? fromDate, [FromQuery] string? toDate, [FromQuery] string? partialOption, CancellationToken ct)
+    {
+        var r = await _service.OverlapAsync(await _current.GetActorAsync(ct), empNumber, RangeInput(null, fromDate, toDate, partialOption), ct);
+        var meta = new Dictionary<string, object?> { ["empNumber"] = r.EmpNumber, ["isWorkShiftLengthExceeded"] = r.IsWorkShiftLengthExceeded };
+        return Ok(new ApiEnvelope<IReadOnlyList<LeaveView>>(r.Leaves, meta, new List<object>()));
+    }
+}
