@@ -456,6 +456,19 @@ public sealed class LeavesController : ControllerBase
         return Ok(new ApiEnvelope<IReadOnlyList<LeaveDetailedView>>(r.Page.Items, meta, new List<object>()));
     }
 
+    [HttpGet("api/v2/leave/employees/leaves")]
+    [LegacyApi(@"OrangeHRM\Leave\Api\EmployeeLeaveAPI")]
+    public async Task<IActionResult> EmployeeLeaves(
+        [FromQuery] string? limit, [FromQuery] string? offset, [FromQuery] string? sortField, [FromQuery] string? sortOrder, [FromQuery] int? empNumber,
+        [FromQuery] string? fromDate, [FromQuery] string? toDate, [FromQuery] string? includeEmployees,
+        [FromQuery(Name = "statuses")] int[]? statuses, [FromQuery(Name = "statuses[]")] int[]? statusesBracket, CancellationToken ct)
+    {
+        var q = ListQuery.Parse(limit, offset, sortField, sortOrder, LeaveItemService.LeaveSortFields, "leave.date");
+        var all = (statuses ?? Array.Empty<int>()).Concat(statusesBracket ?? Array.Empty<int>()).ToList();
+        var (page, _) = await _service.ListEmployeeLeavesAsync(await _current.GetActorAsync(ct), empNumber, fromDate, toDate, includeEmployees, all.Count == 0 ? null : all, q, ct);
+        return Ok(ApiResponse.List<EmployeeLeaveView>(page.Items, page.Total));
+    }
+
     [HttpPut("api/v2/leave/leaves/{leaveId:int}")]
     [LegacyApi(@"OrangeHRM\Leave\Api\LeaveAPI")]
     public async Task<IActionResult> Update(int leaveId, [FromBody] ActionBody body, CancellationToken ct)
@@ -590,5 +603,62 @@ public sealed class LeaveBalancesController : ControllerBase
         var r = await _service.OverlapAsync(await _current.GetActorAsync(ct), empNumber, RangeInput(null, fromDate, toDate, partialOption), ct);
         var meta = new Dictionary<string, object?> { ["empNumber"] = r.EmpNumber, ["isWorkShiftLengthExceeded"] = r.IsWorkShiftLengthExceeded };
         return Ok(new ApiEnvelope<IReadOnlyList<LeaveView>>(r.Leaves, meta, new List<object>()));
+    }
+}
+
+/// <summary>Leave reports (LeaveReportAPI, LeaveReportDataAPI).</summary>
+[ApiController]
+public sealed class LeaveReportsController : ControllerBase
+{
+    private readonly LeaveReportService _service;
+    private readonly CurrentUser _current;
+
+    public LeaveReportsController(LeaveReportService service, CurrentUser current)
+    {
+        _service = service;
+        _current = current;
+    }
+
+    [HttpGet("api/v2/leave/reports")]
+    [LegacyApi(@"OrangeHRM\Leave\Api\LeaveReportAPI")]
+    public async Task<IActionResult> Definition([FromQuery] string? name, CancellationToken ct)
+    {
+        var d = await _service.GetDefinitionAsync(await _current.GetActorAsync(ct), name, ct);
+        var data = new Dictionary<string, object?>
+        {
+            ["headers"] = d.Headers.Select(h => new { name = h.Name, prop = h.Prop, size = h.Size, pin = h.Pin, cellProperties = h.CellProperties }).ToList(),
+            ["filters"] = new List<object>(),
+        };
+        return Ok(ApiResponse.Ok(data, new Dictionary<string, object?> { ["headers"] = null, ["filters"] = null }));
+    }
+
+    [HttpGet("api/v2/leave/reports/data")]
+    [LegacyApi(@"OrangeHRM\Leave\Api\LeaveReportDataAPI")]
+    public async Task<IActionResult> Data(
+        [FromQuery] string? name, [FromQuery] string? limit, [FromQuery] string? offset, [FromQuery] string? sortField, [FromQuery] string? sortOrder,
+        [FromQuery] int? empNumber, [FromQuery] int? leaveTypeId, [FromQuery] int? jobTitleId, [FromQuery] int? subunitId, [FromQuery] int? locationId,
+        [FromQuery] string? includeEmployees, [FromQuery] string? fromDate, [FromQuery] string? toDate, CancellationToken ct)
+    {
+        if (string.IsNullOrEmpty(name))
+        {
+            throw new InvalidParamApiException("name", "Required");
+        }
+        if (LeaveReportRules.Definition(name) == null)
+        {
+            throw new BadRequestApiException("Invalid report name");
+        }
+        var actor = await _current.GetActorAsync(ct);
+        ReportDataResult r;
+        if (name == LeaveReportRules.LeaveTypeReport)
+        {
+            var q = ListQuery.Parse(limit, offset, sortField, sortOrder, LeaveReportRules.EmployeeSortFields, "employee.lastName");
+            r = await _service.LeaveTypeDataAsync(actor, leaveTypeId, jobTitleId, subunitId, locationId, includeEmployees, fromDate, toDate, q, ct);
+        }
+        else
+        {
+            var q = ListQuery.Parse(limit, offset, sortField, sortOrder, LeaveReportRules.TypeSortFields, "leaveType.name", allowUnlimited: true);
+            r = await _service.EmployeeDataAsync(actor, name, empNumber, fromDate, toDate, q, ct);
+        }
+        return Ok(new ApiEnvelope<IReadOnlyList<Dictionary<string, object?>>>(r.Rows, r.Meta, new List<object>()));
     }
 }

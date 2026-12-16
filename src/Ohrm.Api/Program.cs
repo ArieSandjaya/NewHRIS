@@ -67,6 +67,7 @@ builder.Services.AddScoped<LeaveRequestService>();
 builder.Services.AddScoped<LeaveRequestEndpointService>();
 builder.Services.AddScoped<LeaveItemService>();
 builder.Services.AddScoped<LeaveBalanceEndpointService>();
+builder.Services.AddScoped<LeaveReportService>();
 builder.Services.AddScoped<LeaveEntitlementService>();
 builder.Services.AddScoped<LeaveEntitlementEndpointService>();
 builder.Services.AddScoped<LeavePeriodService>();

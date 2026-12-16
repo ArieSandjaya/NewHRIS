@@ -18,6 +18,11 @@ public sealed record LeaveView(
 
 public sealed record LeaveRequestIdView(int Id);
 
+/// <summary>EmployeeLeaveModel: the leave model without the last comment.</summary>
+public sealed record EmployeeLeaveView(
+    int Id, string Date, double LengthHours, double LengthDays, LeaveStatusView Status, LeaveRequestIdView LeaveRequest, EntitlementLeaveType LeaveType,
+    string? StartTime, string? EndTime, LeaveDurationTypeView DurationType);
+
 /// <summary>LeaveDetailedModel.</summary>
 public sealed record LeaveDetailedView(
     int Id, LeaveDatesView Dates, double LengthHours, LeaveBalanceWithPeriodView LeaveBalance, LeaveStatusLength LeaveStatus,
@@ -45,10 +50,12 @@ public sealed class LeaveItemService
     private readonly OhrmDbContext _db;
     private readonly LeaveRequestService _requests;
     private readonly EmployeeAccessService _access;
+    private readonly LeaveRequestQueries _queries;
     private readonly TimeProvider _clock;
 
-    public LeaveItemService(OhrmDbContext db, LeaveRequestService requests, EmployeeAccessService access, TimeProvider? clock = null)
+    public LeaveItemService(OhrmDbContext db, LeaveRequestService requests, EmployeeAccessService access, LeaveRequestQueries queries, TimeProvider? clock = null)
     {
+        _queries = queries;
         _db = db;
         _requests = requests;
         _access = access;
@@ -90,6 +97,105 @@ public sealed class LeaveItemService
         }
         var c = await _db.LeaveRequestComments.AsNoTracking().Where(x => x.LeaveRequestId == leave.LeaveRequestId).OrderByDescending(x => x.CreatedAt).FirstOrDefaultAsync(ct);
         return c == null ? view : view with { LastComment = new LastCommentView(c.Id, c.Comment, Ymd(c.CreatedAt ?? default), (c.CreatedAt ?? default).ToString("HH:mm", CultureInfo.InvariantCulture)) };
+    }
+
+    /// <summary>
+    /// GET /employees/leaves (EmployeeLeaveAPI): the leave days of one employee (the user's own by default; a given employee must be accessible or the
+    /// user), between the dates (either may be missing), for current/past employees and the statuses (default pending approval, current employees).
+    /// </summary>
+    public async Task<(PagedResult<EmployeeLeaveView> Page, int EmpNumber)> ListEmployeeLeavesAsync(
+        Actor actor, int? empNumber, string? fromDate, string? toDate, string? includeEmployees, IReadOnlyList<int>? statuses, ListQuery q, CancellationToken ct = default)
+    {
+        var errors = new Dictionary<string, string[]>();
+        DateTime? from = null, to = null;
+        if (fromDate != null)
+        {
+            if (EmployeeRules.TryParseDate(fromDate, out var f))
+            {
+                from = f;
+            }
+            else
+            {
+                errors["fromDate"] = new[] { "Should be a date in yyyy-MM-dd format" };
+            }
+        }
+        if (toDate != null)
+        {
+            if (EmployeeRules.TryParseDate(toDate, out var t))
+            {
+                to = t;
+            }
+            else
+            {
+                errors["toDate"] = new[] { "Should be a date in yyyy-MM-dd format" };
+            }
+        }
+        if (includeEmployees != null && !EmployeeRules.IncludeModes.Contains(includeEmployees))
+        {
+            errors["includeEmployees"] = new[] { "Should be one of: " + string.Join(", ", EmployeeRules.IncludeModes) };
+        }
+        if (statuses != null && statuses.Any(x => !LeaveRequestService.AllStatuses.Contains(x)))
+        {
+            errors["statuses"] = new[] { "Should be one of: " + string.Join(", ", LeaveRequestService.AllStatuses) };
+        }
+        if (errors.Count == 0 && from != null && to != null && from > to)
+        {
+            errors["fromDate"] = new[] { "Invalid" };
+            errors["toDate"] = new[] { "Invalid" };
+        }
+        if (errors.Count > 0)
+        {
+            throw new InvalidParamApiException(errors);
+        }
+        int emp;
+        if (empNumber != null)
+        {
+            await _access.RequireAccessibleAsync(actor, empNumber.Value, "empNumber", ct);
+            emp = empNumber.Value;
+        }
+        else
+        {
+            emp = actor.OwnEmpNumber ?? throw new InvalidOperationException("The user has no employee record.");
+        }
+
+        await _queries.MarkApprovedLeaveAsTakenAsync(ct);
+        var query = _db.Leaves.AsNoTracking().Include(l => l.LeaveType).Include(l => l.Employee).Where(l => l.EmpNumber == emp);
+        if (from != null)
+        {
+            var f0 = from.Value;
+            query = query.Where(l => l.Date >= f0);
+        }
+        if (to != null)
+        {
+            var t0 = to.Value;
+            query = query.Where(l => l.Date <= t0);
+        }
+        var mode = includeEmployees ?? "onlyCurrent";
+        if (mode == "onlyCurrent")
+        {
+            query = query.Where(l => l.Employee.TerminationId == null);
+        }
+        else if (mode == "onlyPast")
+        {
+            query = query.Where(l => l.Employee.TerminationId != null);
+        }
+        var wanted = (statuses ?? new[] { LeaveStatuses.PendingApproval }).Select(x => (short?)x).ToList();
+        query = query.Where(l => wanted.Contains(l.Status));
+
+        var total = await query.CountAsync(ct);
+        var ordered = q.Descending ? query.OrderByDescending(l => l.Date) : query.OrderBy(l => l.Date);
+        var paged = ordered.ThenBy(l => l.Id).Skip(q.Offset);
+        if (!q.Unlimited)
+        {
+            paged = paged.Take(q.Limit);
+        }
+        var views = new List<EmployeeLeaveView>();
+        foreach (var leave in await paged.ToListAsync(ct))
+        {
+            var v = await ToViewAsync(leave, ct);
+            views.Add(new EmployeeLeaveView(v.Id, v.Date, v.LengthHours, v.LengthDays, v.Status, v.LeaveRequest, v.LeaveType, v.StartTime, v.EndTime, v.DurationType));
+        }
+        return (new PagedResult<EmployeeLeaveView>(views, total), emp);
     }
 
     // ---- LeaveAPI ------------------------------------------------------------------------------------------------------

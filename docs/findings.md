@@ -210,3 +210,13 @@ Rute: `GET /leave-balance/leave-type/{leaveTypeId}`, `GET /employees/leave-balan
   `fromDate` tanpa `toDate` (atau sebaliknya) adalah kesalahan; tanpa keduanya dipakai periode cuti saat ini.
 - Cuti tumpang tindih: bila ada yang tumpang tindih, itu yang ditampilkan; bila tidak, dicek jam kerja terlampaui dan hari-hari itu yang ditampilkan (`isWorkShiftLengthExceeded` di meta). Komentar terakhir permohonan dipakai bila hari cuti tak punya komentar sendiri.
 - Belum ada: `GET /employees/leaves` (`EmployeeLeaveAPI`, dipakai dashboard), laporan, email. 173 tes logika murni lolos.
+
+## 18. Leave 5C-3b: cuti karyawan dan laporan Leave (OrangeHRM 5.9.1)
+Port dari `EmployeeLeaveAPI` dan laporan Leave (`LeaveReportAPI`, `LeaveReportDataAPI`, `EmployeeLeaveEntitlementUsageReport`, `MyLeaveEntitlementUsageReport`, `LeaveTypeLeaveEntitlementUsageReport` dan data-datanya).
+Rute: `GET /employees/leaves`, `GET /reports?name=` (definisi kolom), `GET /reports/data?name=` dengan nama `employee_leave_entitlements_and_usage`, `my_leave_entitlements_and_usage`, `leave_type_leave_entitlements_and_usage`.
+- `GET /employees/leaves`: hari cuti satu karyawan (default milik sendiri; karyawan lain harus dapat dijangkau, 422), `statuses` bawaan [1] dan karyawan aktif; urut `leave.date` naik; model tanpa komentar terakhir.
+- Laporan: izin dibaca dari data group laporan (403), laporan karyawan dan "my" memerlukan periode cuti terdefinisi (400 "Leave period is not defined"); laporan "my" selalu milik karyawan yang login.
+  Angka diformat dua desimal dengan pemisah ribuan `,` (setara `number_format`, pembulatan setengah ke atas). Jenis cuti situasional hanya muncul bila karyawan punya entitlement yang beririsan dengan rentang; jenis cuti terhapus diberi akhiran " (Deleted)".
+  Laporan per jenis cuti memakai karyawan yang dapat dijangkau (tanpa catatan sendiri), filter subunit (termasuk anak), lokasi, job title dan `includeEmployees`; karyawan yang sudah keluar diberi " (Past Employee)".
+- Kerangka laporan generik inti (`ReportAPI` untuk laporan PIM dinamis dan filter lainnya) belum dibangun; yang ada hanya yang dibutuhkan tiga laporan Leave. Daftar filter di definisi laporan dikembalikan kosong, seperti pada ketiga laporan itu di PHP.
+- Belum ada: email notifikasi Leave; 183 tes logika murni lolos lewat `tools/offline_verify/run.sh`.
