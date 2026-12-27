@@ -7,12 +7,33 @@ def extract(path,name):
     assert m,(path,name)
     i=m.start()
     # find end: record without body ends at ';' before any '{'
-    j=s.index('\n',m.end())
-    head_end=m.end()
-    k=head_end
+    k=m.end()
     depth=0;started=False;paren=0
-    while k<len(s):
+    n=len(s)
+    while k<n:
         c=s[k]
+        if c=='/' and k+1<n and s[k+1]=='/':
+            k=s.index('\n',k); continue
+        if c=='@' and k+1<n and s[k+1]=='"':
+            k+=2
+            while True:
+                if s[k]=='"':
+                    if k+1<n and s[k+1]=='"': k+=2; continue
+                    break
+                k+=1
+            k+=1; continue
+        if c=='"':
+            k+=1
+            while s[k]!='"':
+                if s[k]=='\\': k+=1
+                k+=1
+            k+=1; continue
+        if c=="'":
+            k+=1
+            while s[k]!="'":
+                if s[k]=='\\': k+=1
+                k+=1
+            k+=1; continue
         if c=='(':paren+=1
         elif c==')':paren-=1
         elif c=='{' and paren==0:
@@ -40,9 +61,10 @@ parts={
   ('Ohrm.Core/Leave/WorkShiftHelpers.cs',[]),
  ],
  'Ohrm.Core.Admin':[('Ohrm.Core/Admin/WorkShiftService.cs',['WorkShiftTimes'])],
+ 'Ohrm.Core.Mailing':[('Ohrm.Core/Mailing/TemplateRenderer.cs',['TemplateRenderer','PhpSerializer'])],
  'Ohrm.Core.Pim':[('Ohrm.Core/Pim/EmployeeService.cs',['EmployeeRules']),('Ohrm.Core/Pim/EmployeeAccess.cs',['EmployeeScope'])],
 }
-out=['using System;using System.Collections.Generic;using System.Linq;using System.Globalization;using System.Text.RegularExpressions;using Ohrm.Core.Authorization;']
+out=['using System;using System.Collections.Generic;using System.Linq;using System.Globalization;using System.Text.RegularExpressions;using Ohrm.Core.Authorization;using System.Collections;using System.Text;']
 for ns,items in parts.items():
     out.append('namespace %s {'%ns)
     for path,names in items:
